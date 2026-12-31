@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teleion CAD-Morph Ideation Lab // Iterative Morphogenesis &amp; 8-Style Studio</title>
+<style>
+  :root {
+    --bg: #080d14;
+    --panel: #0e1622;
+    --panel-2: #121d2d;
+    --border: #203247;
+    --border-hi: #35587c;
+    --text: #dce9f5;
+    --muted: #84a0bc;
+    --cyan: #5cc8ff;
+    --amber: #f5b041;
+    --green: #4cd98c;
+    --rose: #f06d7d;
+    --violet: #a78bfa;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    display: grid;
+    grid-template-rows: 46px 1fr;
+    height: 100vh; width: 100vw;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px;
+    background: linear-gradient(90deg, #0b1420 0%, #101e30 55%, #0c1522 100%);
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.06em; font-size: 12.5px;
+  }
+  .brand-mark {
+    width: 24px; height: 24px; border-radius: 5px;
+    background: linear-gradient(135deg, #2d8cff, #5cc8ff 58%, #f5b041);
+    display: grid; place-items: center; color: #071019; font-weight: 900; font-size: 12px;
+  }
+  .brand-sub { color: var(--muted); font-weight: 500; font-size: 11px; }
+  .top-badges { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; }
+  .pill {
+    padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border-hi);
+    background: rgba(20, 38, 58, 0.7); color: var(--cyan); white-space: nowrap;
+  }
+  .pill.ok { border-color: rgba(76, 217, 140, 0.5); color: var(--green); background: rgba(16, 52, 36, 0.55); }
+  .pill.warn { border-color: rgba(245, 176, 65, 0.55); color: var(--amber); background: rgba(58, 40, 14, 0.5); }
+  .workspace {
+    display: grid;
+    grid-template-columns: 288px 1fr 296px;
+    min-height: 0;
+  }
+  .dock {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 10px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .dock.right { border-right: none; border-left: 1px solid var(--border); }
+  .card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 7px; padding: 9px 10px;
+  }
+  .card-title {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan);
+    margin: 0 0 8px 0; display: flex; justify-content: space-between; align-items: center;
+  }
+  .card-title span.tag { color: var(--muted); font-weight: 500; font-size: 9.5px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  button, select {
+    font-family: var(--font-mono); font-size: 11px; color: var(--text);
+    background: #162436; border: 1px solid var(--border-hi);
+    border-radius: 5px; padding: 6px 7px; cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, transform 0.08s;
+  }
+  button:hover { background: #1e324a; border-color: var(--cyan); }
+  button:active { transform: translateY(1px); }
+  button.active { background: #1c4268; border-color: var(--cyan); color: #ffffff; box-shadow: inset 0 0 0 1px rgba(92,200,255,0.35); }
+  button.primary {
+    background: linear-gradient(135deg, #1b5c8c, #2778b3);
+    border-color: #6fd0ff; color: #fff; font-weight: 700;
+  }
+  button.primary:hover { background: linear-gradient(135deg, #216da6, #328ed0); }
+  button.amber {
+    background: linear-gradient(135deg, #7d4e15, #a96a1c);
+    border-color: var(--amber); color: #fff7e6; font-weight: 700;
+  }
+  button.amber:hover { background: linear-gradient(135deg, #925b19, #c47d24); }
+  button.subtle { background: #111b28; border-color: var(--border); color: var(--muted); }
+  select { width: 100%; margin-top: 5px; padding: 5px 6px; }
+  .op-btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    padding: 6px 8px; text-align: left;
+  }
+  .op-btn .op-sub { font-size: 9.5px; color: var(--muted); }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 6px; border-radius: 5px; background: #0e1825;
+    border: 1px solid var(--border); margin-bottom: 5px;
+    font-family: var(--font-mono); font-size: 11px;
+  }
+  .toggle-row label { display: flex; align-items: center; gap: 7px; cursor: pointer; flex: 1; }
+  .toggle-row input[type="checkbox"] { accent-color: var(--cyan); cursor: pointer; }
+  .slider-block { margin-top: 6px; }
+  .slider-hdr {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-bottom: 3px;
+  }
+  .slider-hdr strong { color: var(--amber); }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+  .center-pane {
+    display: grid;
+    grid-template-rows: 38px 1fr auto auto;
+    min-width: 0; min-height: 0; background: #070b11;
+  }
+  .viewport-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 10px; background: #0c141f; border-bottom: 1px solid var(--border);
+    gap: 8px; font-family: var(--font-mono); font-size: 11px;
+  }
+  .cam-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+  .cam-btns button { padding: 3px 7px; font-size: 10px; }
+  .canvas-wrap {
+    position: relative; min-height: 0; width: 100%; height: 100%; overflow: hidden;
+  }
+  canvas#mainCanvas {
+    width: 100%; height: 100%; display: block; cursor: grab;
+  }
+  canvas#mainCanvas:active { cursor: grabbing; }
+  .hud-overlay {
+    position: absolute; left: 12px; top: 10px; pointer-events: none;
+    font-family: var(--font-mono); font-size: 11px; line-height: 1.5;
+    background: rgba(8, 14, 22, 0.72); border: 1px solid rgba(92, 200, 255, 0.28);
+    border-radius: 6px; padding: 6px 9px; color: #dbeeff;
+    backdrop-filter: blur(4px);
+  }
+  .hud-overlay .hud-accent { color: var(--amber); font-weight: 700; }
+  .hud-bottom-right {
+    position: absolute; right: 12px; bottom: 10px; pointer-events: none;
+    font-family: var(--font-mono); font-size: 10px;
+    background: rgba(8, 14, 22, 0.74); border: 1px solid rgba(92, 200, 255, 0.22);
+    border-radius: 5px; padding: 4px 8px; color: var(--muted);
+  }
+  .style-strip {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px;
+    padding: 7px 10px; background: #0c1420; border-top: 1px solid var(--border);
+  }
+  .style-chip {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    padding: 6px 7px; border-radius: 6px; border: 1px solid var(--border);
+    background: #121e2e; cursor: pointer; text-align: left;
+  }
+  .style-chip .swatch {
+    width: 100%; height: 5px; border-radius: 3px;
+  }
+  .style-chip .sname { font-size: 10px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+  .style-chip.active { border-color: var(--amber); background: #1c2f47; }
+  .action-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 10px; background: #0a1019; border-top: 1px solid var(--border);
+    gap: 8px; flex-wrap: wrap;
+  }
+  .action-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .stat-box {
+    background: #0c1420; border: 1px solid var(--border); border-radius: 5px;
+    padding: 6px 7px; font-family: var(--font-mono);
+  }
+  .stat-box .k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; }
+  .stat-box .v { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 1px; }
+  .stat-box .v.cyan { color: var(--cyan); }
+  .stat-box .v.green { color: var(--green); }
+  .stat-box .v.amber { color: var(--amber); }
+  canvas#sparkCanvas {
+    width: 100%; height: 96px; display: block; background: #0a111b;
+    border: 1px solid var(--border); border-radius: 5px;
+  }
+  .qa-check {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 10px; padding: 3px 0;
+    border-bottom: 1px dashed rgba(53, 88, 124, 0.35);
+  }
+  .qa-check:last-child { border-bottom: none; }
+  .qa-pass { color: var(--green); font-weight: 700; }
+  .qa-warn { color: var(--amber); font-weight: 700; }
+  .qa-note { font-size: 10.5px; color: var(--muted); line-height: 1.4; margin-top: 6px; }
+  .ledger {
+    max-height: 165px; overflow-y: auto; font-family: var(--font-mono); font-size: 10px;
+    background: #0a111b; border: 1px solid var(--border); border-radius: 5px; padding: 5px 6px;
+  }
+  .ledger-row {
+    display: flex; justify-content: space-between; gap: 6px; padding: 2px 0;
+    border-bottom: 1px solid rgba(32, 50, 71, 0.4);
+  }
+  .ledger-row:last-child { border-bottom: none; }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(4, 8, 14, 0.82);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(1160px, 95vw); max-height: 90vh; overflow-y: auto;
+    background: #0e1623; border: 1px solid var(--border-hi); border-radius: 10px;
+    padding: 14px 16px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  }
+  .modal-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+  .modal-hdr h2 { margin: 0; font-family: var(--font-mono); font-size: 14px; color: var(--cyan); }
+  .var-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .var-card {
+    background: #121d2e; border: 1px solid var(--border-hi); border-radius: 7px;
+    padding: 8px; cursor: pointer; transition: border-color 0.14s, transform 0.12s;
+  }
+  .var-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+  .var-card canvas { width: 100%; height: 180px; display: block; border-radius: 5px; background: #091018; }
+  .var-meta {
+    margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .var-sub { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+  @media (max-width: 1120px) {
+    .workspace { grid-template-columns: 245px 1fr 245px; }
+    .style-strip { grid-template-columns: repeat(4, 1fr); }
+    .var-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">CM</div>
+      <div>
+        <div>TELEION CAD-MORPH IDEATION LAB</div>
+        <div class="brand-sub">Iterative Box-to-Real Morphogenesis · Smart CAD/Iso Snapping · 8-Style Anti-Collapse Studio</div>
+      </div>
+    </div>
+    <div class="top-badges">
+      <span id="serverBadge" class="pill">OFFLINE ENGINE</span>
+      <span id="dnaBadge" class="pill">DNA CONTOURS: BUILT-IN</span>
+      <span id="apBadge" class="pill ok">AP-R08 READY</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT DOCK: SEEDS, TARGETS, TOPOLOGY OPS, CAD SNAPS -->
+    <aside class="dock">
+      <section class="card">
+        <h3 class="card-title">1. Primitive Seed <span class="tag">STEP 0</span></h3>
+        <div class="grid-3" id="seedButtons">
+          <button data-seed="square">Square</button>
+          <button data-seed="box">Box</button>
+          <button data-seed="cube" class="active">Cube</button>
+          <button data-seed="triangle">Triangle</button>
+          <button data-seed="pyramid">Pyramid</button>
+          <button data-seed="isometric_prism">Iso Prism</button>
+        </div>
+        <button id="btnRealContourSeed" style="width:100%;margin-top:5px;" data-seed="real_contour">Real Contour Seed (DNA Bank)</button>
+        <select id="refContourSelect" title="Select reference contour from DNA bank"></select>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">2. Target Real Envelope <span class="tag">CONVERGENCE</span></h3>
+        <div class="grid-2" id="targetButtons">
+          <button data-target="sr71_stealth_chine" class="active">SR-71 Chine</button>
+          <button data-target="human_anatomy">Human Anatomy</button>
+          <button data-target="mythic_fox_silhouette">Fox Guardian</button>
+          <button data-target="gothic_cathedral_arch">Gothic Arch</button>
+        </div>
+        <button id="btnUseDnaTarget" style="width:100%;margin-top:5px;">Use Selected DNA Contour as Target</button>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">3. Topological Operators <span class="tag">ITERATIVE</span></h3>
+        <div class="grid-2">
+          <button class="op-btn" data-op="ADD_VERTEX"><strong>+1 VERTEX</strong><span class="op-sub">Max-error edge split</span></button>
+          <button class="op-btn" data-op="ADD_EDGE_LOOP"><strong>+EDGE LOOP</strong><span class="op-sub">Full rib ring cut</span></button>
+          <button class="op-btn" data-op="EXTRUDE_INSET"><strong>EXTRUDE / INSET</strong><span class="op-sub">AP-R08 &gt;= 0.15m</span></button>
+          <button class="op-btn" data-op="BEVEL_CHAMFER"><strong>BEVEL / CHAMFER</strong><span class="op-sub">Mitered CAD fillet</span></button>
+          <button class="op-btn" data-op="LAYER_SHELL"><strong>+SHELL LAYER</strong><span class="op-sub">Outer armor/canopy</span></button>
+          <button class="op-btn" data-op="SUBDIVIDE_CURVATURE"><strong>SUBDIVIDE</strong><span class="op-sub">Catmull-Clark smooth</span></button>
+        </div>
+        <div class="grid-2" style="margin-top:6px;">
+          <button id="btnAutoMorph" class="primary">AUTO-MORPH 12 STEPS</button>
+          <div class="grid-2">
+            <button id="btnUndo" class="subtle">UNDO</button>
+            <button id="btnReset" class="subtle">RESET</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">4. Live CAD &amp; Iso Smart-Snap <span class="tag">REALTIME</span></h3>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkSnapReal" checked /> SNAP TO REAL</label>
+          <span style="color:var(--green);font-size:9.5px;">ENVELOPE</span>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkSnapCurve" /> SNAP TO CURVE (G²)</label>
+          <span style="color:var(--violet);font-size:9.5px;">BEZIER</span>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkSnapIso" /> SNAP TO ISO 30°</label>
+          <select id="isoModeSelect" style="width:82px;margin:0;padding:2px 4px;font-size:9.5px;">
+            <option value="iso30">30° ISO</option>
+            <option value="dimetric">2:1 DIM</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chkSnapSym" checked /> SYMMETRY LOCK</label>
+          <span style="color:var(--amber);font-size:9.5px;">MIRROR</span>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-hdr"><span>Snap Strength</span><strong id="lblSnapStrength">0.65</strong></div>
+          <input type="range" id="rngSnapStrength" min="0" max="1" step="0.02" value="0.65" />
+        </div>
+        <div class="slider-block">
+          <div class="slider-hdr"><span>Asymmetry Break (Organic/Scar)</span><strong id="lblAsymBreak">6%</strong></div>
+          <input type="range" id="rngAsymBreak" min="0" max="0.20" step="0.01" value="0.06" />
+        </div>
+        <div class="grid-2" style="margin-top:7px;">
+          <button id="btnApplySnapNow">APPLY SNAPS NOW</button>
+          <button id="btnToggleTargetGhost" class="active">TARGET GHOST</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER PANE: VIEWPORT + 8-STYLE BAR + ACTION BAR -->
+    <section class="center-pane">
+      <div class="viewport-bar">
+        <div class="cam-btns">
+          <button data-cam="iso30" class="active">ISO 30°</button>
+          <button data-cam="dimetric">2:1 DIMETRIC</button>
+          <button data-cam="hero">3/4 HERO</button>
+          <button data-cam="front">FRONT</button>
+          <button data-cam="top">TOP</button>
+          <button id="btnAutoOrbit">AUTO-ORBIT</button>
+        </div>
+        <div id="viewportStatus" style="color:var(--muted);">Drag to orbit · Scroll to zoom · Click operators to morph</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="mainCanvas"></canvas>
+        <div class="hud-overlay" id="hudOverlay"></div>
+        <div class="hud-bottom-right" id="hudRight">Projection: True 30° Isometric · Zero External CDNs</div>
+      </div>
+
+      <div class="style-strip" id="styleStrip"></div>
+
+      <div class="action-bar">
+        <div class="action-group">
+          <button id="btnMintVariants" class="amber">MINT 6 ANTI-COLLAPSE VARIATIONS</button>
+          <button id="btnPlayStepByStep">REPLAY STEP 0→12</button>
+        </div>
+        <div class="action-group">
+          <button id="btnExportObj">EXPORT .OBJ</button>
+          <button id="btnExportSvg">EXPORT .SVG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT DOCK: LIVE METRICS, CONVERGENCE CHART, STYLE QA, LEDGER -->
+    <aside class="dock right">
+      <section class="card">
+        <h3 class="card-title">Live Morphogenesis Telemetry <span class="tag" id="lblStepBadge">STEP 0</span></h3>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="k">Vertices</div><div class="v cyan" id="stVerts">8</div></div>
+          <div class="stat-box"><div class="k">Faces / Tris</div><div class="v" id="stFaces">6 / 12</div></div>
+          <div class="stat-box"><div class="k">Chamfer Err</div><div class="v amber" id="stChamfer">0.507</div></div>
+          <div class="stat-box"><div class="k">Error Cut</div><div class="v green" id="stErrCut">0.0%</div></div>
+          <div class="stat-box"><div class="k">Hausdorff</div><div class="v" id="stHaus">1.009</div></div>
+          <div class="stat-box"><div class="k">Shell Layers</div><div class="v cyan" id="stLayers">1</div></div>
+          <div class="stat-box"><div class="k">AP-R08 Recess</div><div class="v" id="stRecess">0.00m</div></div>
+          <div class="stat-box"><div class="k">Iso 30° Align</div><div class="v" id="stIso">100%</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Hausdorff / Chamfer Convergence <span class="tag">LIVE PLOT</span></h3>
+        <canvas id="sparkCanvas" width="264" height="96"></canvas>
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;color:var(--muted);margin-top:4px;">
+          <span style="color:var(--cyan);">— Chamfer</span>
+          <span style="color:var(--amber);">— Hausdorff</span>
+          <span id="stSmoothSym">G² 0.50 · Sym 1.00</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Style-Aware QA Allowance <span class="tag" id="qaScoreBadge">100/100</span></h3>
+        <div id="qaStyleHeader" style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--amber);margin-bottom:5px;"></div>
+        <div id="qaChecksList"></div>
+        <div class="qa-note" id="qaNote"></div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Topology Operation Ledger <span class="tag">TRACE</span></h3>
+        <div class="ledger" id="opLedger"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<!-- 6 ANTI-COLLAPSE VARIATIONS MODAL -->
+<div class="modal-backdrop" id="varModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div>
+        <h2>ANTI-COLLAPSE IDEATION MUTATOR // 6 MULTI-STYLE VARIATIONS</h2>
+        <div id="varSummary" style="font-family:var(--font-mono);font-size:11px;color:var(--green);margin-top:3px;"></div>
+      </div>
+      <button id="btnCloseVarModal">CLOSE</button>
+    </div>
+    <div class="var-grid" id="varGrid"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // -------------------------------------------------------------------------
+  // 8 Multi-Style Render Allowances
+  // -------------------------------------------------------------------------
+  const STYLES = [
+    {
+      id: "photoreal_ar_cinema",
+      name: "Photoreal AR Cinema",
+      short: "AR Cinema",
+      swatch: "linear-gradient(90deg,#16202c,#788594,#d49a56)",
+      pal: { bgTop: "#0c131d", bgBot: "#1c2837", grid: "#243548", fill: "#7d8b9b", sec: "#3a4959", shell: "#a6b3c0", recess: "#131b24", stroke: "#182330", accent: "#d49a56", callout: "#d5e3f0" },
+      f90Cap: 0.88, chromaCap: 0.15, minRecess: 0.15, minLayers: 1, minFaces: 16,
+      note: "AgX filmic tone mapping with AR Fresnel F90 <= 0.88 grazing rolloff, volumetric mist, and AP-R08 recess >= 0.15m.",
+      vec: [0.95, 0.12, 0.48, 0.10]
+    },
+    {
+      id: "cad_technical_iso",
+      name: "CAD Technical Iso",
+      short: "CAD Iso",
+      swatch: "linear-gradient(90deg,#0b131e,#1c4268,#7bd0ff)",
+      pal: { bgTop: "#0a121d", bgBot: "#0f1c2d", grid: "#1b334d", fill: "#16304a", sec: "#102336", shell: "#244c70", recess: "#091725", stroke: "#7bd0ff", accent: "#f5b041", callout: "#b2e4ff" },
+      f90Cap: 0.40, chromaCap: 0.24, minRecess: 0.0, minLayers: 1, minFaces: 4,
+      note: "Precision dark CAD drafting with hidden dashed rear edges, 30-deg iso dimension arrows, and live target snap vectors.",
+      vec: [0.15, 0.96, 0.18, 0.08]
+    },
+    {
+      id: "blueprint_cutaway",
+      name: "Blueprint Cutaway",
+      short: "Blueprint",
+      swatch: "linear-gradient(90deg,#08203b,#19528a,#d8f0ff)",
+      pal: { bgTop: "#07203b", bgBot: "#0e355f", grid: "#1f548a", fill: "#154678", sec: "#0e3257", shell: "#2d74b3", recess: "#05172b", stroke: "#d9f2ff", accent: "#5ce1e6", callout: "#ffffff" },
+      f90Cap: 0.50, chromaCap: 0.26, minRecess: 0.10, minLayers: 2, minFaces: 10,
+      note: "Prussian cyanotype cutaway exposing inner core shells and ribs with translucent shroud & 45-deg section hatching.",
+      vec: [0.22, 0.88, 0.10, 0.55]
+    },
+    {
+      id: "stylized_cel_pbr",
+      name: "Stylized Cel-PBR",
+      short: "Cel-PBR",
+      swatch: "linear-gradient(90deg,#252d4d,#5a8ec9,#e37e5b)",
+      pal: { bgTop: "#1a2138", bgBot: "#2c3657", grid: "#3d4970", fill: "#5a8ec9", sec: "#355185", shell: "#e37e5b", recess: "#1b2440", stroke: "#0b0f1c", accent: "#ffd166", callout: "#f5f8ff" },
+      f90Cap: 0.82, chromaCap: 0.25, minRecess: 0.12, minLayers: 1, minFaces: 12,
+      note: "Hard 3-band cel diffuse quantization fused with PBR edge-feathered specular streaks and crisp ink contours.",
+      vec: [0.70, 0.72, 0.65, 0.12]
+    },
+    {
+      id: "clay_sculpt_maquette",
+      name: "Clay Sculpt Maquette",
+      short: "Clay Sculpt",
+      swatch: "linear-gradient(90deg,#231f1b,#9e8570,#d9c4b0)",
+      pal: { bgTop: "#1c1916", bgBot: "#2c2620", grid: "#3c342d", fill: "#c7b09a", sec: "#9e8570", shell: "#dbc6b2", recess: "#594738", stroke: "#4a3b2e", accent: "#e8c8a2", callout: "#eadcc9" },
+      f90Cap: 0.35, chromaCap: 0.09, minRecess: 0.15, minLayers: 1, minFaces: 12,
+      note: "Pure warm matte sculptor's clay lighting (zero metalness, chroma <= 0.09) for pure silhouette & edge-flow critique.",
+      vec: [0.88, 0.22, 0.85, 0.05]
+    },
+    {
+      id: "voxel_ssvdag_hybrid",
+      name: "Voxel SSVDAG Hybrid",
+      short: "Voxel Hybrid",
+      swatch: "linear-gradient(90deg,#16202a,#587d8c,#d4844a)",
+      pal: { bgTop: "#10171f", bgBot: "#1a2531", grid: "#28384a", fill: "#587d8c", sec: "#37525e", shell: "#d4844a", recess: "#16232c", stroke: "#101b24", accent: "#64e8c4", callout: "#d7f0f9" },
+      f90Cap: 0.78, chromaCap: 0.22, minRecess: 0.08, minLayers: 1, minFaces: 8,
+      note: "Quantized isometric 3D voxel step-blocks fused directly with smooth bevelled outer mechanical armor shells.",
+      vec: [0.55, 0.65, 0.42, 0.92]
+    },
+    {
+      id: "sumi_ink_editorial",
+      name: "Sumi-Ink Editorial",
+      short: "Sumi-Ink",
+      swatch: "linear-gradient(90deg,#f3ebdb,#8d8476,#c6963a)",
+      pal: { bgTop: "#f4ecdc", bgBot: "#e6dac2", grid: "#d5c7ad", fill: "#ddd2bd", sec: "#8f8678", shell: "#efe5d1", recess: "#34302a", stroke: "#1a1714", accent: "#c6963a", callout: "#231e19" },
+      f90Cap: 0.30, chromaCap: 0.14, minRecess: 0.0, minLayers: 1, minFaces: 6,
+      note: "Variable-weight calligraphic brush contours over warm washi parchment grain with kintsugi gold bevel accents.",
+      vec: [0.30, 0.95, 0.92, 0.15]
+    },
+    {
+      id: "exploded_subassembly",
+      name: "Exploded Sub-Assembly",
+      short: "Exploded CAD",
+      swatch: "linear-gradient(90deg,#111824,#4a6580,#f4a261)",
+      pal: { bgTop: "#0e151f", bgBot: "#182332", grid: "#24354a", fill: "#4a6580", sec: "#2e4257", shell: "#cf8746", recess: "#2a9d8f", stroke: "#dce9f7", accent: "#f4a261", callout: "#f0f7ff" },
+      f90Cap: 0.70, chromaCap: 0.22, minRecess: 0.12, minLayers: 2, minFaces: 12,
+      note: "Concentric shells & recessed apertures exploded along CAD axes with dashed leader lines & numbered BOM callouts.",
+      vec: [0.45, 0.82, 0.55, 0.98]
+    }
+  ];
+  const STYLE_BY_ID = Object.fromEntries(STYLES.map((s) => [s.id, s]));
+
+  // Built-in fallback contours (replaced live when /api/references responds)
+  let dnaReferences = [
+    {
+      id: "ref_sr71_cycles_moe",
+      label: "SR-71 Blackbird Cycles MoE Plate",
+      aspect_ratio: 1.7778,
+      contour_polyline: [0.432,0.823,0.777,0.489,0.277,0.181,0.149,0.14,0.14,0.14,0.14,0.14,0.14,0.176,0.274,0.369,0.574,0.604,0.657,0.453,0.421,0.377,0.228,0.192,0.173,0.171,0.169,0.183,0.200,0.196,0.181,0.222]
+    },
+    {
+      id: "ref_qa_fox_gallop",
+      label: "Anatomical Fox Gallop 3D Reference",
+      aspect_ratio: 1.7778,
+      contour_polyline: [0.78,0.74,0.64,0.56,0.52,0.48,0.58,0.62,0.50,0.42,0.38,0.44,0.55,0.68,0.82,0.88,0.80,0.66,0.52,0.44,0.40,0.38,0.42,0.48,0.46,0.44,0.48,0.54,0.60,0.66,0.72,0.76]
+    },
+    {
+      id: "ref_blood_voxtrace_cathedral",
+      label: "Cathedral Vault Silhouette Reference",
+      aspect_ratio: 1.7778,
+      contour_polyline: [0.58,0.54,0.52,0.56,0.64,0.74,0.84,0.92,0.96,0.92,0.84,0.74,0.64,0.56,0.52,0.54,0.58,0.62,0.66,0.68,0.70,0.72,0.74,0.76,0.78,0.76,0.74,0.72,0.70,0.68,0.66,0.62]
+    }
+  ];
+
+  // -------------------------------------------------------------------------
+  // Vector Math Helpers
+  // -------------------------------------------------------------------------
+  const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0 || 1e-9), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const vAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const vSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const vMul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const vDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const vCross = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+  const vLen = (a) => Math.hypot(a[0], a[1], a[2]);
+  const vDist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const vNorm = (a) => {
+    const m = vLen(a);
+    return m < 1e-9 ? [0, 0, 1] : [a[0] / m, a[1] / m, a[2] / m];
+  };
+  const vLerp = (a, b, t) => [
+    a[0] + (b[0] - a[0]) * t,
+    a[1] + (b[1] - a[1]) * t,
+    a[2] + (b[2] - a[2]) * t
+  ];
+
+  function hexToRgb(h) {
+    const s = h.replace("#", "");
+    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16)];
+  }
+  function shadeHex(hex, mult, add = 0) {
+    const [r, g, b] = hexToRgb(hex);
+    const rr = clamp(Math.round(r * mult + add), 0, 255);
+    const gg = clamp(Math.round(g * mult + add), 0, 255);
+    const bb = clamp(Math.round(b * mult + add), 0, 255);
+    return `rgb(${rr},${gg},${bb})`;
+  }
+
+  // -------------------------------------------------------------------------
+  // Real Target Envelopes (Mirrors cad_morph_engine.py)
+  // -------------------------------------------------------------------------
+  function catmullRomPeriodic(samples, phase) {
+    const n = samples.length;
+    if (!n) return 0.5;
+    const p = ((phase % 1) + 1) % 1;
+    const u = p * n;
+    const i1 = Math.floor(u) % n;
+    const t = u - Math.floor(u);
+    const p0 = samples[(i1 - 1 + n) % n];
+    const p1 = samples[i1];
+    const p2 = samples[(i1 + 1) % n];
+    const p3 = samples[(i1 + 2) % n];
+    const t2 = t * t, t3 = t2 * t;
+    const v = 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+    return Math.max(0.08, v);
+  }
+
+  function evalTargetSurface(targetName, uVal, theta) {
+    const t = clamp(uVal, 0, 1);
+    const ct = Math.cos(theta), st = Math.sin(theta);
+
+    if (targetName === "human_anatomy") {
+      const y = -1.20 + 2.40 * t;
+      if (t >= 0.83) {
+        const u = clamp((t - 0.83) / 0.17, 0, 1);
+        const dome = Math.pow(Math.max(0, Math.sin(Math.PI * u)), 0.72);
+        return [0.205 * dome * (0.86 + 0.18 * u) * ct, y, 0.225 * dome * (0.90 + 0.12 * (1 - Math.abs(u - 0.45))) * st + 0.02 * Math.sin(Math.PI * u)];
+      }
+      if (t >= 0.77) {
+        const u = (t - 0.77) / 0.06;
+        return [(0.115 + 0.045 * (1 - u) * (1 - u)) * ct, y, (0.115 + 0.03 * (1 - u)) * st];
+      }
+      if (t >= 0.40) {
+        const u = (t - 0.40) / 0.37;
+        const sh = Math.exp(-Math.pow((u - 0.86) / 0.22, 2));
+        const wa = Math.exp(-Math.pow((u - 0.28) / 0.20, 2));
+        const hp = Math.exp(-Math.pow((u - 0.04) / 0.18, 2));
+        let rx = 0.31 + 0.27 * sh - 0.075 * wa + 0.085 * hp;
+        if (u > 0.90) {
+          const sl = smoothstep(0.90, 1.0, u);
+          rx = rx * (1 - 0.62 * sl) + 0.14 * sl;
+        }
+        const ch = Math.exp(-Math.pow((u - 0.74) / 0.26, 2));
+        const rz = 0.19 + 0.075 * ch - 0.03 * wa + 0.035 * hp;
+        const zOff = 0.03 * Math.sin(Math.PI * u) + (st > 0 ? 0.025 * ch : -0.015 * wa);
+        return [rx * ct, y, rz * st + zOff];
+      }
+      const u = clamp(t / 0.40, 0, 1);
+      const side = ct >= 0 ? 1 : -1;
+      const split = (1 - smoothstep(0.65, 1.0, u)) * (0.17 + 0.11 * (1 - u));
+      const lrx = 0.105 + 0.085 * Math.pow(u, 0.75) + 0.15 * smoothstep(0.72, 1.0, u);
+      const lrz = 0.115 + 0.095 * Math.pow(u, 0.70);
+      const loc = clamp(split > 0.04 ? ct * 2 - side : ct, -1, 1);
+      return [side * split + lrx * (0.55 * ct + 0.45 * loc), y, lrz * st + (st > 0 ? 0.04 * (1 - u) : 0)];
+    }
+
+    if (targetName === "mythic_fox_silhouette") {
+      const x = -1.22 + 2.40 * t;
+      let yc, ry, rz;
+      if (t < 0.30) {
+        const u = clamp(t / 0.30, 0, 1);
+        yc = 0.48 * Math.pow(Math.max(0, 1 - u), 1.35) + 0.06 * Math.sin(Math.PI * u);
+        const s0 = Math.pow(Math.max(0, Math.sin(Math.PI * clamp(u, 0.04, 0.96))), 0.75);
+        ry = 0.07 + 0.19 * s0; rz = 0.07 + 0.16 * s0;
+      } else if (t < 0.74) {
+        const u = clamp((t - 0.30) / 0.44, 0, 1);
+        yc = 0.04 + 0.14 * Math.sin(Math.PI * u);
+        const ha = Math.exp(-Math.pow((u - 0.16) / 0.18, 2));
+        const ch = Math.exp(-Math.pow((u - 0.78) / 0.22, 2));
+        const wa = Math.exp(-Math.pow((u - 0.46) / 0.15, 2));
+        ry = 0.25 + 0.14 * ha + 0.17 * ch - 0.065 * wa;
+        rz = 0.19 + 0.09 * ha + 0.10 * ch - 0.04 * wa;
+        if (ct < -0.35) ry += 0.26 * (ha + ch) * ((-ct - 0.35) / 0.65);
+      } else {
+        const u = clamp((t - 0.74) / 0.26, 0, 1);
+        yc = 0.24 + 0.14 * Math.sin(Math.PI * Math.min(1, u * 1.1)) - 0.06 * u * u;
+        ry = 0.24 * (1 - 0.74 * Math.pow(u, 1.25)) + 0.03;
+        rz = 0.20 * (1 - 0.72 * Math.pow(u, 1.25)) + 0.025;
+        if (ct > 0.25) {
+          const earS = Math.exp(-Math.pow((u - 0.34) / 0.10, 2));
+          const earL = Math.exp(-Math.pow((Math.abs(st) - 0.55) / 0.35, 2));
+          ry += 0.34 * earS * earL * ct;
+        }
+      }
+      return [x, yc + ry * ct, rz * st];
+    }
+
+    if (targetName === "gothic_cathedral_arch") {
+      const y = -1.15 + 2.45 * t;
+      const sx = Math.pow(Math.abs(ct), 0.72) * (ct >= 0 ? 1 : -1);
+      const sz = Math.pow(Math.abs(st), 0.72) * (st >= 0 ? 1 : -1);
+      let rx, rz;
+      if (t < 0.12) { rx = 0.94; rz = 0.56; }
+      else if (t < 0.58) {
+        const u = (t - 0.12) / 0.46;
+        rx = 0.58 + 0.28 * (1 - 0.55 * smoothstep(0.28, 0.40, u) - 0.45 * smoothstep(0.70, 0.85, u));
+        rz = 0.48 - 0.06 * u;
+      } else {
+        const u = clamp((t - 0.58) / 0.42, 0, 1);
+        const arch = Math.pow(Math.max(0, 1 - u), 1.38);
+        rx = 0.03 + 0.62 * arch; rz = 0.03 + 0.42 * arch;
+      }
+      const x = rx * sx;
+      let z = rz * sz;
+      if (st > 0.35 && t >= 0.12 && t <= 0.62) {
+        z -= 0.09 * Math.exp(-Math.pow(x / 0.22, 2)) * Math.sin(Math.PI * (t - 0.12) / 0.50) * st;
+      }
+      return [x, y, z];
+    }
+
+    if (targetName.startsWith("dna_ref:")) {
+      const rid = targetName.slice(8);
+      const ref = dnaReferences.find((r) => r.id === rid) || dnaReferences[0];
+      const poly = ref.contour_polyline;
+      const asp = ref.aspect_ratio || 1.4;
+      const sx = clamp(Math.pow(asp, 0.28), 0.78, 1.24), sy = 1 / sx;
+      const maxR = Math.max(0.25, ...poly), sc = 1.02 / maxR;
+      const lat = (t - 0.5) * Math.PI, ring = Math.cos(lat);
+      const phase = ((theta / (2 * Math.PI)) % 1 + 1) % 1;
+      const rc = catmullRomPeriodic(poly, phase) * sc;
+      return [rc * ring * Math.cos(theta) * sx, rc * ring * Math.sin(theta) * sy, 0.38 * Math.sin(lat) * (0.68 + 0.32 * (rc / 1.05))];
+    }
+
+    // Default: sr71_stealth_chine
+    const y = -1.22 + 2.54 * t;
+    let rx;
+    if (t > 0.72) rx = 0.025 + 0.255 * Math.pow(clamp((1 - t) / 0.28, 0, 1), 1.22);
+    else if (t > 0.48) rx = 0.28 + 0.16 * smoothstep(0, 1, (0.72 - t) / 0.24);
+    else if (t > 0.14) rx = 0.44 + 0.64 * Math.pow(clamp((0.48 - t) / 0.34, 0, 1), 1.15);
+    else rx = 0.56 + 0.52 * smoothstep(0, 1, t / 0.14);
+    const x = rx * ct;
+    const chine = Math.pow(Math.abs(st), 1.48) * (st >= 0 ? 1 : -1);
+    let z = (0.05 + 0.14 * Math.pow(Math.max(0, Math.sin(Math.PI * t)), 0.75)) * chine;
+    const nacX = Math.exp(-Math.pow((Math.abs(x) - 0.44) / 0.14, 2));
+    const nacT = smoothstep(0.03, 0.14, t) * (1 - smoothstep(0.42, 0.56, t));
+    if (st > 0) {
+      const can = Math.exp(-Math.pow((t - 0.72) / 0.095, 2)) * Math.exp(-Math.pow(x / 0.15, 2));
+      z += 0.125 * can * st + 0.115 * nacX * nacT * (0.5 + 0.5 * st);
+      const finT = Math.exp(-Math.pow((t - 0.16) / 0.105, 2));
+      const finX = Math.exp(-Math.pow((Math.abs(x) - 0.43) / 0.095, 2));
+      z += 0.19 * finT * finX * Math.pow(st, 0.8);
+    } else {
+      z -= 0.065 * nacX * nacT * Math.abs(st);
+    }
+    return [x, y, z];
+  }
+
+  const targetCloudCache = {};
+  function getTargetCloud(targetName) {
+    if (targetCloudCache[targetName]) return targetCloudCache[targetName];
+    const pts = [];
+    for (let iu = 0; iu < 14; iu++) {
+      const u = (iu + 0.5) / 14;
+      for (let it = 0; it < 14; it++) {
+        const th = -Math.PI + (2 * Math.PI) * (it + 0.5 * (iu % 2)) / 14;
+        pts.push(evalTargetSurface(targetName, u, th));
+      }
+    }
+    targetCloudCache[targetName] = pts;
+    return pts;
+  }
+
+  function projectToTarget(pos, bounds, targetName) {
+    const [bmin, bmax] = bounds;
+    const sx = Math.max(0.25, bmax[0] - bmin[0]);
+    const sy = Math.max(0.25, bmax[1] - bmin[1]);
+    const sz = Math.max(0.25, bmax[2] - bmin[2]);
+    const nx = clamp((pos[0] - bmin[0]) / sx, 0, 1);
+    const ny = clamp((pos[1] - bmin[1]) / sy, 0, 1);
+    const nz = clamp((pos[2] - bmin[2]) / sz, 0, 1);
+    if (targetName === "mythic_fox_silhouette") {
+      const cy = 0.5 * (bmin[1] + bmax[1]), cz = 0.5 * (bmin[2] + bmax[2]);
+      return evalTargetSurface(targetName, nx, Math.atan2((pos[2] - cz) / Math.max(0.2, sz), (pos[1] - cy) / Math.max(0.2, sy)));
+    }
+    if (targetName.startsWith("dna_ref:")) {
+      const cx = 0.5 * (bmin[0] + bmax[0]), cy = 0.5 * (bmin[1] + bmax[1]);
+      return evalTargetSurface(targetName, clamp(0.10 + 0.80 * nz, 0.04, 0.96), Math.atan2((pos[1] - cy) / Math.max(0.2, sy), (pos[0] - cx) / Math.max(0.2, sx)));
+    }
+    const cx = 0.5 * (bmin[0] + bmax[0]), cz = 0.5 * (bmin[2] + bmax[2]);
+    return evalTargetSurface(targetName, ny, Math.atan2((pos[2] - cz) / Math.max(0.2, sz), (pos[0] - cx) / Math.max(0.2, sx)));
+  }
+
+  // -------------------------------------------------------------------------
+  // Core Mesh Helpers & Topological Operators (JS Real-Time Mirror)
+  // -------------------------------------------------------------------------
+  function cloneMesh(m) {
+    return JSON.parse(JSON.stringify(m));
+  }
+  function meshBounds(m, layerFilter = null) {
+    let pts = m.vertices.filter((v) => layerFilter === null || (v.layer || 0) === layerFilter).map((v) => v.pos);
+    if (!pts.length) pts = m.vertices.map((v) => v.pos);
+    if (!pts.length) return [[-1, -1, -1], [1, 1, 1]];
+    const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+    for (const p of pts) {
+      for (let k = 0; k < 3; k++) {
+        if (p[k] < mn[k]) mn[k] = p[k];
+        if (p[k] > mx[k]) mx[k] = p[k];
+      }
+    }
+    return [mn, mx];
+  }
+  function faceCentroid(m, f) {
+    const vs = f.verts;
+    let x = 0, y = 0, z = 0;
+    for (const id of vs) { const p = m.vertices[id].pos; x += p[0]; y += p[1]; z += p[2]; }
+    const n = vs.length || 1;
+    return [x / n, y / n, z / n];
+  }
+  function faceNormal(m, f) {
+    const vs = f.verts, n = vs.length;
+    if (n < 3) return [0, 0, 1];
+    let nx = 0, ny = 0, nz = 0;
+    for (let i = 0; i < n; i++) {
+      const p1 = m.vertices[vs[i]].pos, p2 = m.vertices[vs[(i + 1) % n]].pos;
+      nx += (p1[1] - p2[1]) * (p1[2] + p2[2]);
+      ny += (p1[2] - p2[2]) * (p1[0] + p2[0]);
+      nz += (p1[0] - p2[0]) * (p1[1] + p2[1]);
+    }
+    return vNorm([nx, ny, nz]);
+  }
+  function faceArea(m, f) {
+    const vs = f.verts;
+    if (vs.length < 3) return 0;
+    const p0 = m.vertices[vs[0]].pos;
+    let a = 0;
+    for (let i = 1; i < vs.length - 1; i++) {
+      a += 0.5 * vLen(vCross(vSub(m.vertices[vs[i]].pos, p0), vSub(m.vertices[vs[i + 1]].pos, p0)));
+    }
+    return a;
+  }
+  function vertexNormals(m) {
+    const acc = m.vertices.map(() => [0, 0, 0]);
+    for (const f of m.faces) {
+      const n = faceNormal(m, f), area = Math.max(1e-4, faceArea(m, f));
+      for (const vid of f.verts) {
+        acc[vid][0] += n[0] * area; acc[vid][1] += n[1] * area; acc[vid][2] += n[2] * area;
+      }
+    }
+    return acc.map((a, i) => (vLen(a) < 1e-7 ? vNorm(m.vertices[i].pos) : vNorm(a)));
+  }
+  function buildEdgeMap(m) {
+    const emap = new Map();
+    for (let fi = 0; fi < m.faces.length; fi++) {
+      const vs = m.faces[fi].verts, n = vs.length;
+      for (let i = 0; i < n; i++) {
+        const a = vs[i], b = vs[(i + 1) % n];
+        if (a === b) continue;
+        const k = a < b ? `${a}:${b}` : `${b}:${a}`;
+        if (!emap.has(k)) emap.set(k, { u: Math.min(a, b), v: Math.max(a, b), faces: [] });
+        emap.get(k).faces.push(fi);
+      }
+    }
+    return emap;
+  }
+  function maxLayer(m) {
+    let ml = 0;
+    for (const f of m.faces) if ((f.layer || 0) > ml) ml = f.layer;
+    return ml;
+  }
+
+  function makeBoxGeom(hx, hy, hz) {
+    const coords = [[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]];
+    const verts = coords.map((pos) => ({ pos, layer: 0, tag: "seed" }));
+    const quads = [[4,5,6,7],[1,0,3,2],[5,1,2,6],[0,4,7,3],[7,6,2,3],[0,1,5,4]];
+    const faces = quads.map((vertsIdx) => ({ verts: vertsIdx, layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 }));
+    return { verts, faces };
+  }
+
+  function createSeedMesh(seedName, targetName, refId) {
+    let verts = [], faces = [];
+    if (seedName === "square") {
+      verts = [[-0.85,-0.85,0],[0.85,-0.85,0],[0.85,0.85,0],[-0.85,0.85,0]].map((pos) => ({ pos, layer: 0, tag: "seed" }));
+      faces = [{ verts: [0,1,2,3], layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 }];
+    } else if (seedName === "triangle") {
+      verts = [[0,0.95,0],[-0.82,-0.475,0],[0.82,-0.475,0]].map((pos) => ({ pos, layer: 0, tag: "seed" }));
+      faces = [{ verts: [0,1,2], layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 }];
+    } else if (seedName === "box") {
+      ({ verts, faces } = makeBoxGeom(1.02, 0.78, 0.62));
+    } else if (seedName === "pyramid") {
+      verts = [[-0.88,-0.78,-0.88],[0.88,-0.78,-0.88],[0.88,-0.78,0.88],[-0.88,-0.78,0.88],[0,1.05,0]].map((pos) => ({ pos, layer: 0, tag: "seed" }));
+      faces = [[0,1,2,3],[3,2,4],[2,1,4],[1,0,4],[0,3,4]].map((v, idx) => ({ verts: v, layer: 0, role: idx === 0 ? "base" : "hull", material_slot: "primary_body", recess_depth: 0 }));
+    } else if (seedName === "isometric_prism") {
+      for (const sy of [-0.88, 0.88]) {
+        for (let k = 0; k < 6; k++) {
+          const ang = (30 + 60 * k) * Math.PI / 180;
+          verts.push({ pos: [0.86 * Math.cos(ang), sy, 0.86 * Math.sin(ang)], layer: 0, tag: "seed" });
+        }
+      }
+      for (let k = 0; k < 6; k++) {
+        const kn = (k + 1) % 6;
+        faces.push({ verts: [k, kn, 6 + kn, 6 + k], layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 });
+      }
+      faces.push({ verts: [6,7,8,9,10,11], layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 });
+      faces.push({ verts: [5,4,3,2,1,0], layer: 0, role: "base", material_slot: "primary_body", recess_depth: 0 });
+    } else if (seedName === "real_contour") {
+      const ref = dnaReferences.find((r) => r.id === refId) || dnaReferences[0];
+      const poly = ref.contour_polyline;
+      const asp = ref.aspect_ratio || 1.4;
+      const sx = clamp(Math.pow(asp, 0.28), 0.78, 1.24), sy = 1 / sx;
+      const sc = 0.96 / Math.max(0.25, ...poly);
+      const nR = 16, hz = 0.26;
+      for (const zv of [hz, -hz]) {
+        for (let k = 0; k < nR; k++) {
+          const ph = k / nR, ang = 2 * Math.PI * ph;
+          const r = catmullRomPeriodic(poly, ph) * sc;
+          verts.push({ pos: [r * Math.cos(ang) * sx, r * Math.sin(ang) * sy, zv], layer: 0, tag: "contour" });
+        }
+      }
+      verts.push({ pos: [0, 0, hz * 1.18], layer: 0, tag: "contour" });
+      verts.push({ pos: [0, 0, -hz * 1.18], layer: 0, tag: "contour" });
+      const fc = 2 * nR, bc = 2 * nR + 1;
+      for (let k = 0; k < nR; k++) {
+        const kn = (k + 1) % nR;
+        faces.push({ verts: [fc, k, kn], layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 });
+        faces.push({ verts: [bc, nR + kn, nR + k], layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 });
+        faces.push({ verts: [k, nR + k, nR + kn, kn], layer: 0, role: "rib", material_slot: "chamfer_trim", recess_depth: 0 });
+      }
+    } else {
+      ({ verts, faces } = makeBoxGeom(0.84, 0.84, 0.84));
+    }
+
+    const mesh = {
+      seed_name: seedName,
+      target_name: targetName,
+      step: 0,
+      vertices: verts,
+      faces,
+      snap_state: { ...state.snap },
+      bezier_guides: [],
+      history: [],
+      initial_chamfer: null,
+      initial_hausdorff: null
+    };
+    const m0 = evalConvergence(mesh);
+    mesh.initial_chamfer = m0.chamfer_distance;
+    mesh.initial_hausdorff = m0.hausdorff_distance;
+    mesh.history.push({ step: 0, op: `SEED:${seedName.toUpperCase()}`, verts: m0.vertex_count, faces: m0.face_count, chamfer: m0.chamfer_distance, hausdorff: m0.hausdorff_distance, errCut: 0 });
+    return mesh;
+  }
+
+  function opAddVertex(m) {
+    const emap = buildEdgeMap(m);
+    const bounds = meshBounds(m, 0);
+    let best = null, bestScore = -1, bestProj = [0, 0, 0];
+    for (const e of emap.values()) {
+      const pu = m.vertices[e.u].pos, pv = m.vertices[e.v].pos;
+      const elen = vDist(pu, pv);
+      if (elen < 0.04) continue;
+      const mid = vLerp(pu, pv, 0.5);
+      const proj = projectToTarget(mid, bounds, m.target_name);
+      const err = vDist(mid, proj);
+      let curv = 0.25;
+      if (e.faces.length === 2) curv = 1 - clamp(vDot(faceNormal(m, m.faces[e.faces[0]]), faceNormal(m, m.faces[e.faces[1]])), -1, 1);
+      const sc = elen * (0.45 + 1.45 * err + 0.65 * curv);
+      if (sc > bestScore) { bestScore = sc; best = e; bestProj = proj; }
+    }
+    if (!best) return;
+    const mid = vLerp(m.vertices[best.u].pos, m.vertices[best.v].pos, 0.5);
+    const pull = m.snap_state.snap_to_real ? 0.42 * m.snap_state.snap_strength : 0.08;
+    const nid = m.vertices.length;
+    m.vertices.push({ pos: vLerp(mid, bestProj, pull), layer: Math.max(m.vertices[best.u].layer || 0, m.vertices[best.v].layer || 0), tag: "inserted" });
+    const nextFaces = [];
+    for (const f of m.faces) {
+      const vs = f.verts, ring = [];
+      let hit = false;
+      for (let i = 0; i < vs.length; i++) {
+        const a = vs[i], b = vs[(i + 1) % vs.length];
+        ring.push(a);
+        if ((a === best.u && b === best.v) || (a === best.v && b === best.u)) { ring.push(nid); hit = true; }
+      }
+      if (!hit || ring.length <= 4) {
+        nextFaces.push({ ...f, verts: ring });
+      } else {
+        const idx = ring.indexOf(nid);
+        const rot = ring.slice(idx).concat(ring.slice(0, idx));
+        const opp = Math.floor(rot.length / 2);
+        nextFaces.push({ ...f, verts: rot.slice(0, opp + 1) });
+        nextFaces.push({ ...f, verts: [rot[0]].concat(rot.slice(opp)) });
+      }
+    }
+    m.faces = nextFaces;
+  }
+
+  function opAddEdgeLoop(m) {
+    const [bmin, bmax] = meshBounds(m);
+    const spans = [bmax[0] - bmin[0], bmax[1] - bmin[1], bmax[2] - bmin[2]];
+    const loops = m.history.filter((h) => String(h.op).includes("EDGE_LOOP")).length;
+    const order = m.target_name === "mythic_fox_silhouette" ? [0, 1, 0, 2] : [1, 0, 1, 2];
+    let ax = order[loops % order.length];
+    if (spans[ax] < 0.08) ax = spans.indexOf(Math.max(...spans));
+    const coords = [...new Set(m.vertices.map((v) => Math.round(v.pos[ax] * 1000) / 1000))].sort((a, b) => a - b);
+    let cutVal = 0.5 * (bmin[ax] + bmax[ax]);
+    if (coords.length >= 2) {
+      let bestGap = -1;
+      for (let i = 0; i < coords.length - 1; i++) {
+        if (coords[i + 1] - coords[i] > bestGap) { bestGap = coords[i + 1] - coords[i]; cutVal = 0.5 * (coords[i] + coords[i + 1]); }
+      }
+    }
+    const edgeVert = new Map();
+    const getCut = (a, b) => {
+      const k = a < b ? `${a}:${b}` : `${b}:${a}`;
+      if (edgeVert.has(k)) return edgeVert.get(k);
+      const pa = m.vertices[a].pos, pb = m.vertices[b].pos;
+      const denom = pb[ax] - pa[ax];
+      const t = Math.abs(denom) < 1e-8 ? 0.5 : clamp((cutVal - pa[ax]) / denom, 0.12, 0.88);
+      const vid = m.vertices.length;
+      m.vertices.push({ pos: vLerp(pa, pb, t), layer: Math.max(m.vertices[a].layer || 0, m.vertices[b].layer || 0), tag: "loop" });
+      edgeVert.set(k, vid);
+      return vid;
+    };
+    const nextFaces = [];
+    const eps = 1e-5;
+    let splitCnt = 0;
+    const dedup = (arr) => {
+      const o = [];
+      for (const x of arr) if (!o.length || o[o.length - 1] !== x) o.push(x);
+      if (o.length > 1 && o[0] === o[o.length - 1]) o.pop();
+      return o;
+    };
+    for (const f of m.faces) {
+      const vs = f.verts;
+      const sides = vs.map((id) => m.vertices[id].pos[ax] - cutVal);
+      if (!(sides.some((s) => s > eps) && sides.some((s) => s < -eps))) { nextFaces.push(f); continue; }
+      const pr = [], nr = [];
+      for (let i = 0; i < vs.length; i++) {
+        const a = vs[i], b = vs[(i + 1) % vs.length], sa = sides[i], sb = sides[(i + 1) % vs.length];
+        if (sa >= -eps) pr.push(a);
+        if (sa <= eps) nr.push(a);
+        if ((sa > eps && sb < -eps) || (sa < -eps && sb > eps)) {
+          const cv = getCut(a, b); pr.push(cv); nr.push(cv);
+        }
+      }
+      const p1 = dedup(pr), n1 = dedup(nr);
+      if (p1.length >= 3 && n1.length >= 3) {
+        nextFaces.push({ ...f, verts: p1 });
+        nextFaces.push({ ...f, verts: n1, role: f.role === "hull" && splitCnt % 3 === 0 ? "rib" : f.role });
+        splitCnt++;
+      } else nextFaces.push(f);
+    }
+    m.faces = nextFaces;
+  }
+
+  function opExtrudeInset(m) {
+    const [bmin, bmax] = meshBounds(m);
+    if (bmax[2] - bmin[2] < 0.05 && m.faces.length <= 4) {
+      const origN = m.vertices.length, th = 0.42;
+      for (let i = 0; i < origN; i++) m.vertices[i].pos[2] = th * 0.5;
+      for (let i = 0; i < origN; i++) {
+        const p = m.vertices[i].pos;
+        m.vertices.push({ pos: [p[0], p[1], -th * 0.5], layer: 0, tag: "extrude" });
+      }
+      const origF = m.faces.slice();
+      const nextF = origF.slice();
+      for (const f of origF) nextF.push({ ...f, verts: f.verts.slice().reverse().map((v) => v + origN) });
+      for (const f of origF) {
+        const vs = f.verts;
+        for (let i = 0; i < vs.length; i++) {
+          const a = vs[i], b = vs[(i + 1) % vs.length];
+          nextF.push({ verts: [a, a + origN, b + origN, b], layer: 0, role: "hull", material_slot: "primary_body", recess_depth: 0 });
+        }
+      }
+      m.faces = nextF;
+      return;
+    }
+    const cands = [];
+    m.faces.forEach((f, fi) => {
+      if ((f.role === "hull" || f.role === "rib") && f.verts.length >= 3) {
+        const area = faceArea(m, f);
+        if (area >= 0.04) {
+          const n = faceNormal(m, f);
+          cands.push([area * (1 + 0.45 * Math.max(0, n[2]) + 0.25 * Math.max(0, n[1])), fi]);
+        }
+      }
+    });
+    cands.sort((a, b) => b[0] - a[0]);
+    const chosen = new Set(cands.slice(0, 2).map((c) => c[1]));
+    const recessDepth = 0.18, insetRatio = 0.27;
+    const nextFaces = [];
+    m.faces.forEach((f, fi) => {
+      if (!chosen.has(fi)) { nextFaces.push(f); return; }
+      const vs = f.verts, c = faceCentroid(m, f), n = faceNormal(m, f), fl = f.layer || 0;
+      const lips = [], inners = [];
+      for (const vid of vs) {
+        const p = m.vertices[vid].pos;
+        lips.push(m.vertices.push({ pos: vLerp(p, c, insetRatio), layer: fl, tag: "inset_lip" }) - 1);
+        inners.push(m.vertices.push({ pos: vSub(vLerp(p, c, insetRatio + 0.07), vMul(n, recessDepth)), layer: fl, tag: "inset" }) - 1);
+      }
+      for (let i = 0; i < vs.length; i++) {
+        const j = (i + 1) % vs.length;
+        nextFaces.push({ verts: [vs[i], vs[j], lips[j], lips[i]], layer: fl, role: "hull", material_slot: f.material_slot, recess_depth: 0 });
+        nextFaces.push({ verts: [lips[i], lips[j], inners[j], inners[i]], layer: fl, role: "aperture_wall", material_slot: "chamfer_trim", recess_depth: recessDepth });
+      }
+      nextFaces.push({ verts: inners, layer: fl, role: "aperture_recess", material_slot: "recess_interior", recess_depth: recessDepth });
+    });
+    m.faces = nextFaces;
+  }
+
+  function opBevelChamfer(m) {
+    const w = 0.16;
+    if (m.faces.length > 48) {
+      const scored = m.faces.map((f, fi) => [f.role === "hull" || f.role === "rib" || f.role === "shell" ? faceArea(m, f) : -1, fi]).filter((x) => x[0] > 0);
+      scored.sort((a, b) => b[0] - a[0]);
+      const chosen = new Set(scored.slice(0, 20).map((x) => x[1]));
+      const nf = [];
+      m.faces.forEach((f, fi) => {
+        if (!chosen.has(fi)) { nf.push(f); return; }
+        const vs = f.verts, c = faceCentroid(m, f), n = faceNormal(m, f), fl = f.layer || 0;
+        const ins = vs.map((vid) => m.vertices.push({ pos: vAdd(vLerp(m.vertices[vid].pos, c, w), vMul(n, 0.025)), layer: fl, tag: "bevel" }) - 1);
+        for (let i = 0; i < vs.length; i++) {
+          const j = (i + 1) % vs.length;
+          nf.push({ verts: [vs[i], vs[j], ins[j], ins[i]], layer: fl, role: "bevel", material_slot: "chamfer_trim", recess_depth: f.recess_depth || 0 });
+        }
+        nf.push({ ...f, verts: ins });
+      });
+      m.faces = nf;
+      return;
+    }
+    const newVerts = [], fcMap = new Map(), vInc = new Map(), newFaces = [];
+    m.faces.forEach((f, fi) => {
+      const vs = f.verts, c = faceCentroid(m, f), fl = f.layer || 0, ring = [];
+      for (let i = 0; i < vs.length; i++) {
+        const vid = vs[i], p = m.vertices[vid].pos;
+        const pPrev = m.vertices[vs[(i - 1 + vs.length) % vs.length]].pos;
+        const pNext = m.vertices[vs[(i + 1) % vs.length]].pos;
+        let bp = vAdd(p, vAdd(vMul(vSub(pPrev, p), w), vMul(vSub(pNext, p), w)));
+        bp = vLerp(bp, c, 0.08);
+        const nid = newVerts.push({ pos: bp, layer: fl, tag: "bevel" }) - 1;
+        fcMap.set(`${fi}:${vid}`, nid);
+        if (!vInc.has(vid)) vInc.set(vid, []);
+        vInc.get(vid).push(fi);
+        ring.push(nid);
+      }
+      newFaces.push({ ...f, verts: ring });
+    });
+    const emap = buildEdgeMap(m);
+    for (const e of emap.values()) {
+      if (e.faces.length !== 2) continue;
+      const [f0, f1] = e.faces, vs0 = m.faces[f0].verts;
+      let uFirst = false;
+      for (let i = 0; i < vs0.length; i++) if (vs0[i] === e.u && vs0[(i + 1) % vs0.length] === e.v) uFirst = true;
+      const a0 = uFirst ? e.u : e.v, b0 = uFirst ? e.v : e.u;
+      newFaces.push({
+        verts: [fcMap.get(`${f0}:${b0}`), fcMap.get(`${f0}:${a0}`), fcMap.get(`${f1}:${a0}`), fcMap.get(`${f1}:${b0}`)],
+        layer: Math.max(m.faces[f0].layer || 0, m.faces[f1].layer || 0),
+        role: "bevel", material_slot: "chamfer_trim", recess_depth: 0
+      });
+    }
+    const vns = vertexNormals(m);
+    for (const [vid, fids] of vInc.entries()) {
+      if (fids.length < 3) continue;
+      const cids = fids.map((fi) => fcMap.get(`${fi}:${vid}`));
+      const ctr = m.vertices[vid].pos, vn = vns[vid];
+      const ref = Math.abs(vn[0]) < 0.85 ? [1, 0, 0] : [0, 1, 0];
+      const tx = vNorm(vCross(vn, ref)), ty = vCross(vn, tx);
+      cids.sort((a, b) => {
+        const da = vSub(newVerts[a].pos, ctr), db = vSub(newVerts[b].pos, ctr);
+        return Math.atan2(vDot(da, ty), vDot(da, tx)) - Math.atan2(vDot(db, ty), vDot(db, tx));
+      });
+      newFaces.push({ verts: cids, layer: m.vertices[vid].layer || 0, role: "bevel", material_slot: "chamfer_trim", recess_depth: 0 });
+    }
+    m.vertices = newVerts;
+    m.faces = newFaces;
+  }
+
+  function opLayerShell(m) {
+    const newL = maxLayer(m) + 1;
+    const topL = maxLayer(m);
+    const vns = vertexNormals(m);
+    let src = m.faces.filter((f) => (f.layer || 0) === topL && f.role !== "aperture_recess" && f.role !== "aperture_wall");
+    if (!src.length) src = m.faces.filter((f) => f.role !== "aperture_recess");
+    if (src.length > 28) {
+      src = src.map((f) => {
+        const n = faceNormal(m, f), c = faceCentroid(m, f);
+        return [0.6 * Math.max(0, n[2]) + 0.55 * Math.max(0, n[1]) + 0.35 * Math.abs(c[0]), f];
+      }).sort((a, b) => b[0] - a[0]).slice(0, 22).map((x) => x[1]);
+    }
+    const map = new Map();
+    const slot = newL >= 2 ? "canopy_glass" : "outer_shell";
+    const role = newL >= 2 ? "canopy" : "shell";
+    for (const f of src) {
+      for (const vid of f.verts) {
+        if (!map.has(vid)) {
+          map.set(vid, m.vertices.push({ pos: vAdd(m.vertices[vid].pos, vMul(vns[vid], 0.095)), layer: newL, tag: "shell" }) - 1);
+        }
+      }
+      m.faces.push({ verts: f.verts.map((vid) => map.get(vid)), layer: newL, role, material_slot: slot, recess_depth: 0 });
+    }
+  }
+
+  function opSubdivide(m) {
+    if (m.faces.length > 160) {
+      const bounds = meshBounds(m, 0);
+      const scored = m.faces.map((f, fi) => {
+        const c = faceCentroid(m, f);
+        return [faceArea(m, f) * (0.4 + vDist(c, projectToTarget(c, bounds, m.target_name))), fi];
+      }).sort((a, b) => b[0] - a[0]);
+      const chosen = new Set(scored.slice(0, 36).map((x) => x[1]));
+      const emid = new Map(), nf = [];
+      m.faces.forEach((f, fi) => {
+        if (!chosen.has(fi)) { nf.push(f); return; }
+        const vs = f.verts, fl = f.layer || 0;
+        const cid = m.vertices.push({ pos: faceCentroid(m, f), layer: fl, tag: "subdiv" }) - 1;
+        const mids = vs.map((a, i) => {
+          const b = vs[(i + 1) % vs.length], k = a < b ? `${a}:${b}` : `${b}:${a}`;
+          if (!emid.has(k)) emid.set(k, m.vertices.push({ pos: vLerp(m.vertices[a].pos, m.vertices[b].pos, 0.5), layer: fl, tag: "subdiv" }) - 1);
+          return emid.get(k);
+        });
+        for (let i = 0; i < vs.length; i++) nf.push({ ...f, verts: [vs[i], mids[i], cid, mids[(i - 1 + vs.length) % vs.length]] });
+      });
+      m.faces = nf;
+      return;
+    }
+    const emap = buildEdgeMap(m);
+    const fPts = m.faces.map((f) => faceCentroid(m, f));
+    const vFaces = m.vertices.map(() => []), vEdges = m.vertices.map(() => []);
+    m.faces.forEach((f, fi) => f.verts.forEach((v) => vFaces[v].push(fi)));
+    for (const e of emap.values()) { vEdges[e.u].push(e); vEdges[e.v].push(e); }
+    const ePts = new Map();
+    for (const [k, e] of emap.entries()) {
+      const pu = m.vertices[e.u].pos, pv = m.vertices[e.v].pos;
+      ePts.set(k, e.faces.length === 2 ? vMul(vAdd(vAdd(pu, pv), vAdd(fPts[e.faces[0]], fPts[e.faces[1]])), 0.25) : vLerp(pu, pv, 0.5));
+    }
+    const newVerts = m.vertices.map((v, vid) => {
+      const p = v.pos, incF = vFaces[vid], incE = vEdges[vid];
+      const bEdges = incE.filter((e) => e.faces.length === 1);
+      let np = p.slice();
+      if (v.tag === "inset" || v.tag === "inset_lip") np = p.slice();
+      else if (bEdges.length === 2) {
+        const n1 = bEdges[0].u === vid ? bEdges[0].v : bEdges[0].u;
+        const n2 = bEdges[1].u === vid ? bEdges[1].v : bEdges[1].u;
+        np = vAdd(vMul(p, 0.75), vMul(vAdd(m.vertices[n1].pos, m.vertices[n2].pos), 0.125));
+      } else if (incF.length >= 3 && incE.length === incF.length) {
+        const n = incF.length;
+        let af = [0, 0, 0], ar = [0, 0, 0];
+        for (const fi of incF) af = vAdd(af, fPts[fi]);
+        for (const e of incE) ar = vAdd(ar, vLerp(m.vertices[e.u].pos, m.vertices[e.v].pos, 0.5));
+        np = vMul(vAdd(vAdd(vMul(af, 1 / n), vMul(ar, 2 / n)), vMul(p, n - 3)), 1 / n);
+      }
+      return { pos: np, layer: v.layer || 0, tag: v.tag || "seed" };
+    });
+    const fpIds = fPts.map((fp, fi) => newVerts.push({ pos: fp, layer: m.faces[fi].layer || 0, tag: "subdiv" }) - 1);
+    const epIds = new Map();
+    for (const [k, e] of emap.entries()) {
+      epIds.set(k, newVerts.push({ pos: ePts.get(k), layer: Math.max(m.vertices[e.u].layer || 0, m.vertices[e.v].layer || 0), tag: "subdiv" }) - 1);
+    }
+    const nextFaces = [];
+    m.faces.forEach((f, fi) => {
+      const vs = f.verts, fp = fpIds[fi];
+      for (let i = 0; i < vs.length; i++) {
+        const vc = vs[i], vn = vs[(i + 1) % vs.length], vp = vs[(i - 1 + vs.length) % vs.length];
+        const en = epIds.get(vc < vn ? `${vc}:${vn}` : `${vn}:${vc}`);
+        const ep = epIds.get(vp < vc ? `${vp}:${vc}` : `${vc}:${vp}`);
+        nextFaces.push({ ...f, verts: [vc, en, fp, ep] });
+      }
+    });
+    m.vertices = newVerts;
+    m.faces = nextFaces;
+  }
+
+  // -------------------------------------------------------------------------
+  // 4 Live CAD Smart-Snapping Operators
+  // -------------------------------------------------------------------------
+  function applySnaps(m) {
+    const s = m.snap_state;
+    const strength = clamp(Number(s.snap_strength) || 0, 0, 1);
+    if (s.snap_to_real && strength > 1e-4) {
+      const bounds = meshBounds(m, 0);
+      const vns = vertexNormals(m);
+      const adj = m.vertices.map(() => []);
+      for (const e of buildEdgeMap(m).values()) { adj[e.u].push(e.v); adj[e.v].push(e.u); }
+      const nextPos = m.vertices.map((v, i) => {
+        let proj = projectToTarget(v.pos, bounds, m.target_name);
+        if ((v.layer || 0) > 0) proj = vAdd(proj, vMul(vns[i], 0.085 * v.layer));
+        else if (v.tag === "inset") proj = vSub(proj, vMul(vns[i], 0.175));
+        let b = vLerp(v.pos, proj, strength);
+        if (m.vertices.length >= 24 && adj[i].length && v.tag !== "inset" && v.tag !== "inset_lip") {
+          let avg = [0, 0, 0];
+          for (const nb of adj[i]) avg = vAdd(avg, m.vertices[nb].pos);
+          b = vLerp(b, vMul(avg, 1 / adj[i].length), 0.06 * strength);
+        }
+        return b;
+      });
+      nextPos.forEach((p, i) => { m.vertices[i].pos = p; });
+    }
+    if (s.snap_to_curve && strength > 1e-4) {
+      const adj = m.vertices.map(() => []);
+      for (const e of buildEdgeMap(m).values()) {
+        if ((m.vertices[e.u].layer || 0) === (m.vertices[e.v].layer || 0)) { adj[e.u].push(e.v); adj[e.v].push(e.u); }
+      }
+      let coords = m.vertices.map((v) => v.pos.slice());
+      for (const w of [0.42 * strength, -0.34 * strength]) {
+        coords = coords.map((p, i) => {
+          if (adj[i].length < 2 || m.vertices[i].tag === "inset" || m.vertices[i].tag === "inset_lip") return p;
+          let avg = [0, 0, 0];
+          for (const nb of adj[i]) avg = vAdd(avg, coords[nb]);
+          return vAdd(p, vMul(vSub(vMul(avg, 1 / adj[i].length), p), w));
+        });
+      }
+      coords.forEach((p, i) => { m.vertices[i].pos = p; });
+      const l0 = m.vertices.map((v, i) => [(v.layer || 0) === 0, i]).filter((x) => x[0]).map((x) => x[1]);
+      const guides = [];
+      if (l0.length >= 4) {
+        const [mn, mx] = meshBounds(m, 0);
+        const ym = 0.5 * (mn[1] + mx[1]), tol = Math.max(0.25, 0.30 * (mx[1] - mn[1]));
+        let ring = l0.filter((i) => Math.abs(m.vertices[i].pos[1] - ym) <= tol);
+        if (ring.length < 4) ring = l0.slice(0, 16);
+        ring.sort((a, b) => Math.atan2(m.vertices[a].pos[2], m.vertices[a].pos[0]) - Math.atan2(m.vertices[b].pos[2], m.vertices[b].pos[0]));
+        const pts = ring.slice(0, 16).map((i) => m.vertices[i].pos);
+        for (let k = 0; k < pts.length; k++) {
+          const p0 = pts[(k - 1 + pts.length) % pts.length], p1 = pts[k], p2 = pts[(k + 1) % pts.length], p3 = pts[(k + 2) % pts.length];
+          guides.push([p1, vAdd(p1, vMul(vSub(p2, p0), 1 / 6)), vSub(p2, vMul(vSub(p3, p1), 1 / 6)), p2]);
+        }
+      }
+      m.bezier_guides = guides;
+    } else {
+      m.bezier_guides = [];
+    }
+    if (s.snap_to_iso && strength > 1e-4) {
+      const axes = [[1,0,0],[0,1,0],[0,0,1],[0.7071,0,0.7071],[0.7071,0,-0.7071],[0.7071,0.7071,0],[0.7071,-0.7071,0],[0,0.7071,0.7071],[0,0.7071,-0.7071]];
+      const edges = [...buildEdgeMap(m).values()];
+      for (let it = 0; it < 3; it++) {
+        const d = m.vertices.map(() => [0, 0, 0]), cnt = m.vertices.map(() => 0);
+        for (const e of edges) {
+          const pu = m.vertices[e.u].pos, pv = m.vertices[e.v].pos, vec = vSub(pv, pu), len = vLen(vec);
+          if (len < 1e-5) continue;
+          const uv = vMul(vec, 1 / len);
+          let bestAx = axes[0], bestDot = -2, sign = 1;
+          for (const ax of axes) {
+            const dp = vDot(uv, ax);
+            if (Math.abs(dp) > bestDot) { bestDot = Math.abs(dp); bestAx = ax; sign = dp >= 0 ? 1 : -1; }
+          }
+          const tvec = vMul(bestAx, sign * len), mid = vLerp(pu, pv, 0.5);
+          const tu = vSub(mid, vMul(tvec, 0.5)), tv = vAdd(mid, vMul(tvec, 0.5));
+          for (let k = 0; k < 3; k++) { d[e.u][k] += tu[k] - pu[k]; d[e.v][k] += tv[k] - pv[k]; }
+          cnt[e.u]++; cnt[e.v]++;
+        }
+        const sw = 0.42 * strength;
+        m.vertices.forEach((v, i) => {
+          if (cnt[i]) for (let k = 0; k < 3; k++) v.pos[k] += (d[i][k] / cnt[i]) * sw;
+        });
+      }
+    }
+    if (s.snap_to_symmetry && strength > 1e-4) {
+      const symStr = Math.min(1, 0.35 + 0.65 * strength);
+      const asym = clamp(Number(s.asymmetry_break) || 0, 0, 0.20);
+      const ax = m.target_name === "mythic_fox_silhouette" ? 2 : 0;
+      const np = m.vertices.map((v) => v.pos.slice());
+      for (let i = 0; i < m.vertices.length; i++) {
+        const p = m.vertices[i].pos, li = m.vertices[i].layer || 0;
+        if (Math.abs(p[ax]) < 0.035) { np[i][ax] = p[ax] * (1 - symStr); continue; }
+        const mir = p.slice(); mir[ax] = -mir[ax];
+        let bj = -1, bd = 1e9;
+        for (let j = 0; j < m.vertices.length; j++) {
+          if (j === i || (m.vertices[j].layer || 0) !== li) continue;
+          const dist = vDist(mir, m.vertices[j].pos);
+          if (dist < bd) { bd = dist; bj = j; }
+        }
+        if (bj >= 0 && bd < 0.65) {
+          const pj = m.vertices[bj].pos;
+          const ideal = [0.5 * (mir[0] + pj[0]), 0.5 * (mir[1] + pj[1]), 0.5 * (mir[2] + pj[2])];
+          ideal[ax] = -ideal[ax];
+          np[i] = vLerp(p, ideal, symStr);
+        }
+      }
+      if (asym > 0.001) {
+        for (const p of np) {
+          if (p[ax] > 0.10) {
+            p[1] += asym * 0.24 * Math.sin(p[1] * 3.1 + p[2] * 2.4 + 0.6);
+            p[ax] += asym * 0.18 * (0.5 + 0.5 * Math.cos(p[1] * 2.3));
+          }
+        }
+      }
+      np.forEach((p, i) => { m.vertices[i].pos = p; });
+    }
+  }
+
+  function applyOp(m, opName) {
+    if (opName === "ADD_VERTEX") opAddVertex(m);
+    else if (opName === "ADD_EDGE_LOOP") opAddEdgeLoop(m);
+    else if (opName === "EXTRUDE_INSET") opExtrudeInset(m);
+    else if (opName === "BEVEL_CHAMFER") opBevelChamfer(m);
+    else if (opName === "LAYER_SHELL") opLayerShell(m);
+    else if (opName === "SUBDIVIDE_CURVATURE") opSubdivide(m);
+    applySnaps(m);
+    m.step += 1;
+    const met = evalConvergence(m);
+    m.history.push({ step: m.step, op: opName, verts: met.vertex_count, faces: met.face_count, chamfer: met.chamfer_distance, hausdorff: met.hausdorff_distance, errCut: met.error_reduction_pct });
+    return met;
+  }
+
+  // -------------------------------------------------------------------------
+  // Convergence Metrics & Style QA
+  // -------------------------------------------------------------------------
+  function projectIso2D(p, mode) {
+    const c = mode === "dimetric" ? 0.894427 : 0.8660254;
+    const s = mode === "dimetric" ? 0.447214 : 0.5;
+    return [(p[0] - p[2]) * c, p[1] + (p[0] + p[2]) * s * 0.5];
+  }
+
+  function evalConvergence(m) {
+    const pts = [];
+    const core = m.vertices.filter((v) => (v.layer || 0) === 0 && v.tag !== "inset");
+    (core.length >= 3 ? core : m.vertices).forEach((v) => pts.push(v.pos));
+    for (const f of m.faces) {
+      if ((f.layer || 0) === 0 && f.role !== "aperture_recess") {
+        pts.push(faceCentroid(m, f));
+        for (let i = 0; i < f.verts.length; i++) {
+          pts.push(vLerp(m.vertices[f.verts[i]].pos, m.vertices[f.verts[(i + 1) % f.verts.length]].pos, 0.5));
+        }
+      }
+    }
+    const sampled = pts.length > 220 ? Array.from({ length: 220 }, (_, i) => pts[Math.floor(i * pts.length / 220)]) : pts;
+    const tgt = getTargetCloud(m.target_name);
+    let s1 = 0, max1 = 0;
+    for (const p of sampled) {
+      let b = 1e9;
+      for (const q of tgt) {
+        const d = (p[0]-q[0])**2 + (p[1]-q[1])**2 + (p[2]-q[2])**2;
+        if (d < b) b = d;
+      }
+      const r = Math.sqrt(b); s1 += r; if (r > max1) max1 = r;
+    }
+    let s2 = 0, max2 = 0;
+    for (const q of tgt) {
+      let b = 1e9;
+      for (const p of sampled) {
+        const d = (p[0]-q[0])**2 + (p[1]-q[1])**2 + (p[2]-q[2])**2;
+        if (d < b) b = d;
+      }
+      const r = Math.sqrt(b); s2 += r; if (r > max2) max2 = r;
+    }
+    const chamfer = 0.5 * (s1 / Math.max(1, sampled.length) + s2 / Math.max(1, tgt.length));
+    const hausdorff = Math.max(max1, max2);
+    const ic = m.initial_chamfer || chamfer;
+    const errCut = ((ic - chamfer) / Math.max(1e-6, ic)) * 100;
+
+    const emap = buildEdgeMap(m);
+    const isoAngles = [0, 30, 90, 150, 180];
+    let aligned = 0, smAcc = 0, smCnt = 0;
+    for (const e of emap.values()) {
+      const a = projectIso2D(m.vertices[e.u].pos, m.snap_state.iso_mode);
+      const b = projectIso2D(m.vertices[e.v].pos, m.snap_state.iso_mode);
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      if (dx * dx + dy * dy < 1e-8) aligned++;
+      else {
+        const ang = (Math.abs(Math.atan2(dy, dx) * 180 / Math.PI)) % 180;
+        if (Math.min(...isoAngles.map((t) => Math.abs(ang - t))) <= 7.5) aligned++;
+      }
+      if (e.faces.length === 2) {
+        smAcc += 0.5 * (1 + clamp(vDot(faceNormal(m, m.faces[e.faces[0]]), faceNormal(m, m.faces[e.faces[1]])), -1, 1));
+        smCnt++;
+      }
+    }
+    const maxRecess = m.faces.reduce((mx, f) => Math.max(mx, f.recess_depth || 0), 0);
+    const tris = m.faces.reduce((acc, f) => acc + Math.max(1, f.verts.length - 2), 0);
+    const ax = m.target_name === "mythic_fox_silhouette" ? 2 : 0;
+    let symAcc = 0;
+    const stepV = Math.max(1, Math.floor(m.vertices.length / 48));
+    let symN = 0;
+    for (let i = 0; i < m.vertices.length; i += stepV) {
+      const mir = m.vertices[i].pos.slice(); mir[ax] = -mir[ax];
+      let bd = 1e9;
+      for (const o of m.vertices) { const d = vDist(mir, o.pos); if (d < bd) bd = d; }
+      symAcc += bd; symN++;
+    }
+    const [bmin, bmax] = meshBounds(m);
+    return {
+      vertex_count: m.vertices.length,
+      edge_count: emap.size,
+      face_count: m.faces.length,
+      triangle_count: tris,
+      layer_count: maxLayer(m) + 1,
+      chamfer_distance: chamfer,
+      hausdorff_distance: hausdorff,
+      error_reduction_pct: errCut,
+      max_recess_depth_m: maxRecess,
+      iso_alignment_pct: 100 * aligned / Math.max(1, emap.size),
+      curve_smoothness_g2: smCnt ? smAcc / smCnt : 0.5,
+      bilateral_symmetry: clamp(1 - (symAcc / Math.max(1, symN)) * 1.4, 0, 1),
+      dims: [bmax[0] - bmin[0], bmax[1] - bmin[1], bmax[2] - bmin[2]]
+    };
+  }
+
+  function evalStyleQA(styleId, met) {
+    const st = STYLE_BY_ID[styleId] || STYLES[0];
+    let score = 100;
+    const checks = [
+      { rule: "FACE_COMPLEXITY", ok: met.face_count >= st.minFaces, val: `${met.face_count}F`, tgt: `>= ${st.minFaces}F`, pen: 18 },
+      { rule: "AP-R08 RECESS", ok: met.max_recess_depth_m >= st.minRecess, val: `${met.max_recess_depth_m.toFixed(2)}m`, tgt: `>= ${st.minRecess.toFixed(2)}m`, pen: 16 },
+      { rule: "LAYER DEPTH", ok: met.layer_count >= st.minLayers, val: `${met.layer_count}L`, tgt: `>= ${st.minLayers}L`, pen: 18 },
+      { rule: "AR FRESNEL F90", ok: st.f90Cap <= 0.88, val: st.f90Cap.toFixed(2), tgt: "<= 0.88", pen: 20 }
+    ];
+    for (const c of checks) if (!c.ok) score -= c.pen;
+    return { status: checks.every((c) => c.ok) ? "PASS" : "ADVISORY", score: Math.max(0, score), checks, st };
+  }
+
+  // -------------------------------------------------------------------------
+  // Anti-Collapse Mutator (Client Fallback + Server Sync)
+  // -------------------------------------------------------------------------
+  function mintLocalVariants(baseMesh) {
+    const target = baseMesh.target_name;
+    const recipes = [
+      { label: "Aero Photoreal Shell", style_id: "photoreal_ar_cinema", seed: null, ops: ["ADD_EDGE_LOOP","SUBDIVIDE_CURVATURE","EXTRUDE_INSET","LAYER_SHELL"], sc: [1.05,1.18,0.86], snap: { snap_to_real:true, snap_to_curve:true, snap_to_iso:false, snap_to_symmetry:true, snap_strength:0.9, asymmetry_break:0.02 } },
+      { label: "Iso-30 Brutalist CAD", style_id: "cad_technical_iso", seed: "isometric_prism", ops: ["BEVEL_CHAMFER","EXTRUDE_INSET"], sc: [1.30,0.72,1.15], snap: { snap_to_real:false, snap_to_curve:false, snap_to_iso:true, snap_to_symmetry:true, snap_strength:0.92, asymmetry_break:0.0 } },
+      { label: "Cutaway Stratified Core", style_id: "blueprint_cutaway", seed: "box", ops: ["ADD_EDGE_LOOP","EXTRUDE_INSET","LAYER_SHELL","LAYER_SHELL","LAYER_SHELL"], sc: [0.85,1.25,1.20], snap: { snap_to_real:true, snap_to_curve:false, snap_to_iso:true, snap_to_symmetry:true, snap_strength:0.60, asymmetry_break:0.0 } },
+      { label: "Sumi Organic Sweep", style_id: "sumi_ink_editorial", seed: "pyramid", ops: ["ADD_EDGE_LOOP","SUBDIVIDE_CURVATURE","ADD_VERTEX"], sc: [0.68,1.52,0.58], snap: { snap_to_real:true, snap_to_curve:true, snap_to_iso:false, snap_to_symmetry:true, snap_strength:0.88, asymmetry_break:0.03 } },
+      { label: "Exploded Armored Assembly", style_id: "exploded_subassembly", seed: "cube", ops: ["BEVEL_CHAMFER","EXTRUDE_INSET","LAYER_SHELL","LAYER_SHELL","SUBDIVIDE_CURVATURE"], sc: [1.42,0.68,1.32], snap: { snap_to_real:false, snap_to_curve:false, snap_to_iso:true, snap_to_symmetry:true, snap_strength:0.78, asymmetry_break:0.20 } },
+      { label: "Cel-PBR Kinetic Relic", style_id: "stylized_cel_pbr", seed: "triangle", ops: ["EXTRUDE_INSET","EXTRUDE_INSET","BEVEL_CHAMFER","LAYER_SHELL"], sc: [1.55,0.70,0.60], snap: { snap_to_real:false, snap_to_curve:true, snap_to_iso:false, snap_to_symmetry:true, snap_strength:0.72, asymmetry_break:0.20 } }
+    ];
+    const vars = recipes.map((r, idx) => {
+      const vm = r.seed ? createSeedMesh(r.seed, target, state.refId) : cloneMesh(baseMesh);
+      vm.snap_state = { ...vm.snap_state, ...r.snap };
+      for (const op of r.ops) applyOp(vm, op);
+      vm.vertices.forEach((v) => { v.pos[0] *= r.sc[0]; v.pos[1] *= r.sc[1]; v.pos[2] *= r.sc[2]; });
+      const met = evalConvergence(vm);
+      const st = STYLE_BY_ID[r.style_id];
+      const total = Math.max(0.1, met.dims[0] + met.dims[1] + met.dims[2]);
+      const bev = vm.faces.filter((f) => f.role === "bevel").length / Math.max(1, vm.faces.length);
+      const rec = vm.faces.filter((f) => f.role === "aperture_recess" || f.role === "aperture_wall").length / Math.max(1, vm.faces.length);
+      const vec = [
+        met.dims[0]/total, met.dims[1]/total, met.dims[2]/total,
+        clamp(met.vertex_count/260,0,1), clamp(met.face_count/240,0,1), clamp((met.layer_count-1)/3,0,1),
+        clamp(bev,0,1), clamp(rec*2.5,0,1), clamp(met.iso_alignment_pct/100,0,1),
+        r.snap.snap_to_real?1:0, r.snap.snap_to_iso?1:0, clamp(r.snap.asymmetry_break/0.20,0,1),
+        ...st.vec
+      ];
+      return { id: `v_${idx}`, label: r.label, style_id: r.style_id, style_name: st.name, ops: r.ops, metrics: met, vec, mesh: vm };
+    });
+    let minD = Infinity, sumD = 0, cnt = 0;
+    for (let i = 0; i < vars.length; i++) {
+      for (let j = i + 1; j < vars.length; j++) {
+        let s = 0;
+        for (let k = 0; k < vars[i].vec.length; k++) s += (vars[i].vec[k] - vars[j].vec[k]) ** 2;
+        const d = Math.sqrt(s / vars[i].vec.length);
+        if (d < minD) minD = d;
+        sumD += d; cnt++;
+      }
+    }
+    return { variants: vars, min_pairwise_distance: minD, mean_pairwise_distance: sumD / Math.max(1, cnt), anti_collapse_pass: minD >= 0.40 };
+  }
+
+  // -------------------------------------------------------------------------
+  // 8-Style High-DPI 3D/Isometric Canvas Renderer
+  // -------------------------------------------------------------------------
+  function rot3D(p, yawDeg, pitchDeg) {
+    const cy = Math.cos(yawDeg * Math.PI / 180), sy = Math.sin(yawDeg * Math.PI / 180);
+    const cp = Math.cos(pitchDeg * Math.PI / 180), sp = Math.sin(pitchDeg * Math.PI / 180);
+    const x1 = p[0] * cy + p[2] * sy;
+    const z1 = -p[0] * sy + p[2] * cy;
+    const y2 = p[1] * cp - z1 * sp;
+    const z2 = p[1] * sp + z1 * cp;
+    return [x1, y2, z2];
+  }
+
+  function renderMeshToCanvas(canvas, mesh, styleId, cam, opts = {}) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.max(120, canvas.clientWidth || canvas.width);
+    const H = Math.max(120, canvas.clientHeight || canvas.height);
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    const st = STYLE_BY_ID[styleId] || STYLES[0];
+    const pal = st.pal;
+    const cx = W * 0.5, cy = H * 0.51;
+    const scale = Math.min(W, H) * 0.275 * (cam.zoom || 1.0);
+    const yaw = cam.yaw, pitch = cam.pitch;
+    const proj = (p) => {
+      const r = rot3D(p, yaw, pitch);
+      return [cx + r[0] * scale, cy - r[1] * scale, r[2]];
+    };
+
+    // 1. Style Background
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, pal.bgTop);
+    bg.addColorStop(1, pal.bgBot);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Style-specific backdrop atmosphere / grid
+    if (styleId === "photoreal_ar_cinema") {
+      const rad = ctx.createRadialGradient(cx, cy - scale * 0.2, scale * 0.1, cx, cy, scale * 2.1);
+      rad.addColorStop(0, "rgba(130, 175, 215, 0.16)");
+      rad.addColorStop(0.6, "rgba(45, 72, 102, 0.06)");
+      rad.addColorStop(1, "rgba(5, 9, 14, 0.55)");
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+      // Soft physical floor contact shadow ellipse
+      ctx.fillStyle = "rgba(3, 6, 10, 0.52)";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + scale * 1.18, scale * 0.95, scale * 0.22, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (styleId === "sumi_ink_editorial") {
+      // Subtle parchment horizontal paper fibers + vermilion hanko stamp
+      ctx.strokeStyle = "rgba(120, 102, 74, 0.10)";
+      ctx.lineWidth = 1;
+      for (let y = 8; y < H; y += 14) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y + ((y * 7) % 5) - 2); ctx.stroke();
+      }
+      if (!opts.mini) {
+        ctx.fillStyle = "#b8332a";
+        ctx.fillRect(W - 44, 18, 22, 22);
+        ctx.fillStyle = "#f4ecdc";
+        ctx.font = "bold 10px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("印", W - 33, 33);
+      }
+    } else {
+      // True 30-degree Isometric or Blueprint technical grid
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = styleId === "blueprint_cutaway" ? 0.75 : 0.65;
+      ctx.globalAlpha = styleId === "cad_technical_iso" || styleId === "blueprint_cutaway" ? 0.65 : 0.32;
+      const step = Math.max(24, scale * 0.42);
+      const slope = mesh.snap_state.iso_mode === "dimetric" ? 0.5 : Math.tan(Math.PI / 6);
+      for (let k = -10; k <= 10; k++) {
+        const yOff = k * step;
+        ctx.beginPath();
+        ctx.moveTo(0, cy + yOff + cx * slope);
+        ctx.lineTo(W, cy + yOff - (W - cx) * slope);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, cy + yOff - cx * slope);
+        ctx.lineTo(W, cy + yOff + (W - cx) * slope);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // 2. Optional Target Envelope Ghost Cloud
+    if (opts.showGhost && mesh.snap_state.snap_to_real && !opts.mini) {
+      const cloud = getTargetCloud(mesh.target_name);
+      ctx.fillStyle = styleId === "sumi_ink_editorial" ? "rgba(180,120,40,0.38)" : "rgba(76, 217, 140, 0.32)";
+      for (let i = 0; i < cloud.length; i += 2) {
+        const sp = proj(cloud[i]);
+        ctx.fillRect(sp[0] - 1.5, sp[1] - 1.5, 3, 3);
+      }
+    }
+
+    // 3. Optional Symmetry Mirror Datum Plane
+    if (mesh.snap_state.snap_to_symmetry && !opts.mini && (styleId === "cad_technical_iso" || styleId === "blueprint_cutaway")) {
+      const pTop = proj([0, 1.35, 0]), pBot = proj([0, -1.35, 0]);
+      ctx.save();
+      ctx.strokeStyle = "rgba(245, 176, 65, 0.45)";
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pTop[0], pTop[1]); ctx.lineTo(pBot[0], pBot[1]); ctx.stroke();
+      ctx.restore();
+    }
+
+    const lightDir = vNorm([0.46, 0.72, 0.52]);
+    const explode = styleId === "exploded_subassembly" ? 0.56 : (styleId === "blueprint_cutaway" ? 0.08 : 0.0);
+
+    // 4. Special Voxel SSVDAG Hybrid Core Pass (quantized 3D cubes for layer 0!)
+    if (styleId === "voxel_ssvdag_hybrid") {
+      const grid = 8.5;
+      const voxMap = new Map();
+      for (const f of mesh.faces) {
+        if ((f.layer || 0) !== 0) continue;
+        const c = faceCentroid(mesh, f);
+        const gx = Math.round(c[0] * grid) / grid;
+        const gy = Math.round(c[1] * grid) / grid;
+        const gz = Math.round(c[2] * grid) / grid;
+        const k = `${gx.toFixed(2)},${gy.toFixed(2)},${gz.toFixed(2)}`;
+        if (!voxMap.has(k)) voxMap.set(k, [gx, gy, gz]);
+      }
+      const voxList = [...voxMap.values()].map((c) => ({ c, z: rot3D(c, yaw, pitch)[2] })).sort((a, b) => a.z - b.z);
+      const hs = 0.54 / grid;
+      const cubeFaces = [
+        { idx: [[1,1,1],[-1,1,1],[-1,1,-1],[1,1,-1]], mult: 1.15 },
+        { idx: [[1,-1,1],[1,1,1],[1,1,-1],[1,-1,-1]], mult: 0.85 },
+        { idx: [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]], mult: 0.68 }
+      ];
+      for (const vx of voxList) {
+        for (const cf of cubeFaces) {
+          const pts = cf.idx.map(([ox, oy, oz]) => proj([vx.c[0] + ox * hs, vx.c[1] + oy * hs, vx.c[2] + oz * hs]));
+          ctx.beginPath();
+          pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+          ctx.closePath();
+          ctx.fillStyle = shadeHex(pal.fill, cf.mult);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(12, 22, 32, 0.72)";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 5. Build & Painter-Sort All Mesh Faces
+    const drawList = [];
+    for (const f of mesh.faces) {
+      if (f.verts.length < 3) continue;
+      const fl = f.layer || 0;
+      const role = f.role || "hull";
+      // In Voxel Hybrid, layer 0 core is rendered as voxels, while bevels/shells render smooth!
+      if (styleId === "voxel_ssvdag_hybrid" && fl === 0 && role === "hull") continue;
+
+      const n = faceNormal(mesh, f);
+      let ex = [0, 0, 0];
+      if (explode > 0.001) {
+        if (fl > 0) ex = [0, explode * 0.56 * fl, explode * 0.44 * fl];
+        else if (role === "aperture_recess" || role === "aperture_wall") ex = vMul(n, explode * 0.46);
+      }
+      // Blueprint cutaway clips front-right quadrant of outer shell to expose ribs & recess
+      if (styleId === "blueprint_cutaway" && fl > 0) {
+        const fc = faceCentroid(mesh, f);
+        if (fc[0] > 0.04 && fc[2] > -0.05) continue;
+      }
+
+      const rPts = f.verts.map((id) => proj(vAdd(mesh.vertices[id].pos, ex)));
+      const rN = rot3D(n, yaw, pitch);
+      const depth = rPts.reduce((acc, p) => acc + p[2], 0) / rPts.length;
+      const isBack = rN[2] < -0.06;
+
+      const ndl = clamp(vDot(n, lightDir), -1, 1);
+      const ndv = clamp(Math.abs(rN[2]), 0, 1);
+      // AR Fresnel capped strictly at F90 <= 0.88 (zero neon rim blowout!)
+      const fresnel = Math.min(st.f90Cap, Math.pow(1 - ndv, 3.0) * st.f90Cap);
+
+      let baseCol = pal.fill;
+      if (role === "aperture_recess") baseCol = pal.recess;
+      else if (fl > 0 || role === "shell" || role === "canopy") baseCol = pal.shell;
+      else if (role === "bevel" || role === "aperture_wall") baseCol = pal.sec;
+
+      let illum = 0.40 + 0.60 * Math.max(0, ndl);
+      let specAdd = 0;
+      if (styleId === "photoreal_ar_cinema") {
+        // AgX gentle shoulder rolloff + bounded AR Fresnel glaze
+        const lin = 0.30 + 0.72 * Math.max(0, ndl) + 0.14 * Math.max(0, -ndl);
+        illum = lin / (0.82 + 0.28 * lin);
+        specAdd = Math.round((role === "bevel" || role === "canopy" ? 36 : 16) * fresnel);
+      } else if (styleId === "stylized_cel_pbr") {
+        illum = ndl > 0.52 ? 1.12 : ndl > 0.08 ? 0.78 : 0.44;
+        specAdd = (ndl > 0.72 && (role === "bevel" || fl > 0)) ? 44 : 0;
+      } else if (styleId === "clay_sculpt_maquette") {
+        illum = 0.36 + 0.64 * Math.max(0, ndl * 0.82 + 0.18);
+        if (role === "aperture_recess") illum *= 0.68;
+      } else if (styleId === "cad_technical_iso" || styleId === "blueprint_cutaway") {
+        illum = 0.78 + 0.26 * Math.max(0, ndl);
+      } else if (styleId === "sumi_ink_editorial") {
+        illum = ndl > 0.32 ? 1.02 : ndl > -0.05 ? 0.76 : 0.50;
+      }
+
+      drawList.push({ rPts, depth, isBack, fill: shadeHex(baseCol, illum, specAdd), role, fl, ndl });
+    }
+
+    drawList.sort((a, b) => a.depth - b.depth);
+
+    // 5a. Hidden dashed rear lines for CAD Technical Iso / Blueprint / Exploded
+    const showHidden = styleId === "cad_technical_iso" || styleId === "blueprint_cutaway" || styleId === "exploded_subassembly";
+    if (showHidden) {
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = pal.stroke;
+      ctx.globalAlpha = 0.26;
+      ctx.lineWidth = 0.85;
+      for (const item of drawList) {
+        if (!item.isBack) continue;
+        ctx.beginPath();
+        item.rPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 5b. Solid Painter-Sorted Faces
+    for (const item of drawList) {
+      if (item.isBack && styleId !== "cad_technical_iso" && styleId !== "blueprint_cutaway") continue;
+      ctx.beginPath();
+      item.rPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])));
+      ctx.closePath();
+
+      let alpha = 0.96;
+      if (styleId === "blueprint_cutaway" && item.fl > 0) alpha = 0.34;
+      else if (styleId === "cad_technical_iso") alpha = item.isBack ? 0.14 : 0.82;
+      else if (item.role === "canopy") alpha = 0.76;
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = item.fill;
+      ctx.fill();
+
+      // Blueprint diagonal section hatching on exposed rib/aperture walls
+      if (styleId === "blueprint_cutaway" && (item.role === "aperture_wall" || item.role === "rib")) {
+        ctx.save();
+        ctx.clip();
+        ctx.strokeStyle = "rgba(92, 225, 230, 0.38)";
+        ctx.lineWidth = 0.8;
+        const xs = item.rPts.map((p) => p[0]), ys = item.rPts.map((p) => p[1]);
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        for (let d = x0 - (y1 - y0); d < x1 + (y1 - y0); d += 7) {
+          ctx.beginPath(); ctx.moveTo(d, y0); ctx.lineTo(d + (y1 - y0), y1); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      ctx.globalAlpha = styleId === "clay_sculpt_maquette" ? 0.28 : (styleId === "photoreal_ar_cinema" ? 0.32 : 0.92);
+      if (styleId === "sumi_ink_editorial") {
+        // Variable-weight calligraphic brush stroke + kintsugi gold bevels
+        ctx.strokeStyle = item.role === "bevel" ? pal.accent : pal.stroke;
+        ctx.lineWidth = item.role === "bevel" ? 1.7 : (item.ndl < 0.05 ? 2.8 : 1.05);
+      } else if (styleId === "stylized_cel_pbr") {
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = 1.9;
+      } else {
+        ctx.strokeStyle = item.fl > 0 && styleId === "exploded_subassembly" ? pal.accent : pal.stroke;
+        ctx.lineWidth = styleId === "cad_technical_iso" || styleId === "blueprint_cutaway" ? 1.15 : 0.85;
+      }
+      ctx.lineJoin = "round";
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // 6. Live Cubic Bezier G2 Curve Overlay when SNAP TO CURVE is active
+    if (mesh.bezier_guides && mesh.bezier_guides.length && !opts.mini) {
+      ctx.save();
+      ctx.strokeStyle = styleId === "sumi_ink_editorial" ? "#c6963a" : "#c084fc";
+      ctx.lineWidth = 2.0;
+      for (const seg of mesh.bezier_guides) {
+        const [p0, c1, c2, p3] = seg.map(proj);
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], p3[0], p3[1]);
+        ctx.stroke();
+        // Control handles
+        ctx.fillStyle = "#e9d5ff";
+        ctx.fillRect(p0[0] - 2.2, p0[1] - 2.2, 4.4, 4.4);
+      }
+      ctx.restore();
+    }
+
+    // 7. Live CAD Snap-to-Real Delta Vectors (CAD Technical Iso mode)
+    if (styleId === "cad_technical_iso" && mesh.snap_state.snap_to_real && !opts.mini) {
+      const bounds = meshBounds(mesh, 0);
+      ctx.save();
+      ctx.strokeStyle = "rgba(76, 217, 140, 0.72)";
+      ctx.lineWidth = 1.1;
+      const stride = Math.max(1, Math.floor(mesh.vertices.length / 26));
+      for (let i = 0; i < mesh.vertices.length; i += stride) {
+        const v = mesh.vertices[i];
+        if ((v.layer || 0) !== 0) continue;
+        const a = proj(v.pos);
+        const b = proj(projectToTarget(v.pos, bounds, mesh.target_name));
+        if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 4) {
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          ctx.fillStyle = "#4cd98c";
+          ctx.beginPath(); ctx.arc(b[0], b[1], 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 8. Exploded Sub-Assembly BOM Leader Lines & Callout Bubbles
+    if (styleId === "exploded_subassembly" && !opts.mini) {
+      const ml = maxLayer(mesh);
+      const axisBot = proj([0, -1.1, 0]);
+      const axisTop = proj([0, 1.2 + explode * 0.65 * Math.max(1, ml), explode * 0.5 * Math.max(1, ml)]);
+      ctx.save();
+      ctx.strokeStyle = pal.accent;
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(axisBot[0], axisBot[1]); ctx.lineTo(axisTop[0], axisTop[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      const labels = [
+        { p: proj([0.9, -0.3, 0]), txt: "01 CORE HULL (L0)" },
+        { p: proj([-0.85, 0.2, 0.6]), txt: "02 AP-R08 APERTURE" }
+      ];
+      if (ml >= 1) labels.push({ p: proj([0.6, 0.6 + explode * 0.56, explode * 0.44]), txt: "03 OUTER SHELL (L1)" });
+      if (ml >= 2) labels.push({ p: proj([0.5, 0.9 + explode * 1.12, explode * 0.88]), txt: "04 CANOPY SHROUD (L2)" });
+      ctx.font = "bold 10px monospace";
+      for (const lb of labels) {
+        const lx = lb.p[0] > cx ? lb.p[0] + 54 : lb.p[0] - 54;
+        const ly = lb.p[1] - 18;
+        ctx.strokeStyle = pal.accent;
+        ctx.beginPath(); ctx.moveTo(lb.p[0], lb.p[1]); ctx.lineTo(lx, ly); ctx.stroke();
+        ctx.fillStyle = "rgba(12, 20, 30, 0.88)";
+        const tw = ctx.measureText(lb.txt).width + 12;
+        const bx = lb.p[0] > cx ? lx : lx - tw;
+        ctx.fillRect(bx, ly - 10, tw, 18);
+        ctx.strokeRect(bx, ly - 10, tw, 18);
+        ctx.fillStyle = pal.callout;
+        ctx.textAlign = "left";
+        ctx.fillText(lb.txt, bx + 6, ly + 2);
+      }
+      ctx.restore();
+    }
+
+    // 9. Engineering Dimension Arrows (CAD Technical Iso & Blueprint)
+    if ((styleId === "cad_technical_iso" || styleId === "blueprint_cutaway" || mesh.snap_state.snap_to_iso) && !opts.mini) {
+      const [mn, mx] = meshBounds(mesh);
+      const wM = mx[0] - mn[0], hM = mx[1] - mn[1], dM = mx[2] - mn[2];
+      const yDim = cy + scale * 1.24;
+      const xL = cx - scale * 0.95, xR = cx + scale * 0.95;
+      ctx.save();
+      ctx.strokeStyle = pal.callout;
+      ctx.fillStyle = pal.callout;
+      ctx.globalAlpha = 0.82;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(xL, yDim); ctx.lineTo(xR, yDim); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xL, yDim - 5); ctx.lineTo(xL, yDim + 5); ctx.moveTo(xR, yDim - 5); ctx.lineTo(xR, yDim + 5); ctx.stroke();
+      ctx.font = "10.5px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(`W ${wM.toFixed(2)}m  ×  H ${hM.toFixed(2)}m  ×  D ${dM.toFixed(2)}m`, cx, yDim - 5);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  // -------------------------------------------------------------------------
+  // Convergence Sparkline Chart
+  // -------------------------------------------------------------------------
+  function renderSparkline(mesh) {
+    const c = document.getElementById("sparkCanvas");
+    const ctx = c.getContext("2d");
+    const W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#0a111b";
+    ctx.fillRect(0, 0, W, H);
+    const hist = mesh.history || [];
+    if (hist.length < 1) return;
+    const maxV = Math.max(0.15, ...hist.map((h) => Math.max(h.hausdorff || 0, h.chamfer || 0))) * 1.1;
+    // Grid lines
+    ctx.strokeStyle = "rgba(53,88,124,0.28)";
+    ctx.lineWidth = 1;
+    for (let k = 1; k <= 3; k++) {
+      const y = (H - 16) * (k / 4) + 6;
+      ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(W - 8, y); ctx.stroke();
+    }
+    const drawSeries = (key, color) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      hist.forEach((h, i) => {
+        const x = 10 + (W - 20) * (hist.length === 1 ? 0.5 : i / (hist.length - 1));
+        const y = H - 10 - (H - 20) * ((h[key] || 0) / maxV);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      const last = hist[hist.length - 1];
+      const lx = 10 + (W - 20) * (hist.length === 1 ? 0.5 : 1);
+      const ly = H - 10 - (H - 20) * ((last[key] || 0) / maxV);
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(lx, ly, 3, 0, Math.PI * 2); ctx.fill();
+    };
+    drawSeries("hausdorff", "#f5b041");
+    drawSeries("chamfer", "#5cc8ff");
+  }
+
+  // -------------------------------------------------------------------------
+  // Exporters (.OBJ & .SVG)
+  // -------------------------------------------------------------------------
+  function buildObjText(m) {
+    const lines = [
+      "# Teleion CAD-Morph Ideation Lab - Wavefront OBJ Export",
+      `# Seed: ${m.seed_name} | Target: ${m.target_name} | Step: ${m.step}`,
+      `o cad_morph_${m.seed_name}_to_${m.target_name}_step${m.step}`
+    ];
+    const vns = vertexNormals(m);
+    m.vertices.forEach((v) => lines.push(`v ${v.pos[0].toFixed(6)} ${v.pos[1].toFixed(6)} ${v.pos[2].toFixed(6)}`));
+    vns.forEach((n) => lines.push(`vn ${n[0].toFixed(6)} ${n[1].toFixed(6)} ${n[2].toFixed(6)}`));
+    m.faces.forEach((f) => {
+      if (f.verts.length >= 3) lines.push("f " + f.verts.map((id) => `${id + 1}//${id + 1}`).join(" "));
+    });
+    return lines.join("\n") + "\n";
+  }
+
+  function buildSvgText(m, styleId) {
+    const st = STYLE_BY_ID[styleId] || STYLES[1];
+    const pal = st.pal;
+    const W = 960, H = 640, cx = W * 0.5, cy = H * 0.48, sc = 165;
+    const light = vNorm([0.46, 0.72, 0.52]);
+    const explode = styleId === "exploded_subassembly" ? 0.55 : 0;
+    const polys = m.faces.map((f) => {
+      const n = faceNormal(m, f), fl = f.layer || 0;
+      const ex = explode > 0 && fl > 0 ? [0, explode * 0.55 * fl, explode * 0.44 * fl] : [0, 0, 0];
+      const rpts = f.verts.map((id) => rot3D(vAdd(m.vertices[id].pos, ex), state.cam.yaw, state.cam.pitch));
+      const rn = rot3D(n, state.cam.yaw, state.cam.pitch);
+      const depth = rpts.reduce((a, p) => a + p[2], 0) / rpts.length;
+      const ndl = clamp(vDot(n, light), -1, 1);
+      const col = f.role === "aperture_recess" ? pal.recess : (fl > 0 ? pal.shell : pal.fill);
+      const ptsStr = rpts.map((p) => `${(cx + p[0] * sc).toFixed(1)},${(cy - p[1] * sc).toFixed(1)}`).join(" ");
+      return { depth, back: rn[2] < -0.05, ptsStr, fill: shadeHex(col, 0.45 + 0.55 * Math.max(0, ndl)) };
+    }).sort((a, b) => a.depth - b.depth);
+    const body = polys.filter((p) => !p.back).map((p) => `<polygon points="${p.ptsStr}" fill="${p.fill}" stroke="${pal.stroke}" stroke-width="1.1" stroke-linejoin="round"/>`).join("\n  ");
+    const met = evalConvergence(m);
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n  <rect width="${W}" height="${H}" fill="${pal.bgTop}"/>\n  ${body}\n  <text x="24" y="${H - 22}" font-family="monospace" font-size="12" fill="${pal.callout}">TELEION CAD-MORPH // ${st.name.toUpperCase()} | ${m.seed_name.toUpperCase()} -&gt; ${m.target_name.toUpperCase()} | STEP ${m.step} | ${met.vertex_count}V/${met.face_count}F | CHAMFER ${met.chamfer_distance.toFixed(4)} (-${met.error_reduction_pct.toFixed(1)}%)</text>\n</svg>\n`;
+  }
+
+  function downloadText(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 250);
+  }
+
+  // -------------------------------------------------------------------------
+  // Application State & Interactive Wiring
+  // -------------------------------------------------------------------------
+  const state = {
+    serverConnected: false,
+    seedName: "cube",
+    targetName: "sr71_stealth_chine",
+    refId: "ref_sr71_cycles_moe",
+    styleId: "cad_technical_iso",
+    showGhost: true,
+    autoOrbit: false,
+    animTimer: null,
+    cam: { yaw: -35.264, pitch: 30.0, zoom: 1.0 },
+    snap: {
+      snap_to_real: true,
+      snap_to_curve: false,
+      snap_to_iso: false,
+      snap_to_symmetry: true,
+      snap_strength: 0.65,
+      asymmetry_break: 0.06,
+      iso_mode: "iso30"
+    },
+    mesh: null,
+    undoStack: []
+  };
+
+  const MORPH_12_RECIPE = [
+    ["ADD_EDGE_LOOP", { snap_to_real: true, snap_to_symmetry: true, snap_strength: 0.45 }],
+    ["ADD_EDGE_LOOP", { snap_to_real: true, snap_to_symmetry: true, snap_strength: 0.55 }],
+    ["ADD_EDGE_LOOP", { snap_to_real: true, snap_to_symmetry: true, snap_strength: 0.62 }],
+    ["EXTRUDE_INSET", { snap_to_real: true, snap_to_symmetry: true, snap_strength: 0.58 }],
+    ["BEVEL_CHAMFER", { snap_to_real: true, snap_to_symmetry: true, snap_strength: 0.62 }],
+    ["ADD_VERTEX", { snap_to_real: true, snap_to_curve: true, snap_strength: 0.68 }],
+    ["ADD_EDGE_LOOP", { snap_to_real: true, snap_to_curve: true, snap_strength: 0.72 }],
+    ["SUBDIVIDE_CURVATURE", { snap_to_real: true, snap_to_curve: true, snap_strength: 0.78 }],
+    ["ADD_VERTEX", { snap_to_real: true, snap_to_curve: true, snap_strength: 0.84 }],
+    ["LAYER_SHELL", { snap_to_real: true, snap_to_curve: true, snap_strength: 0.86 }],
+    ["ADD_EDGE_LOOP", { snap_to_real: true, snap_to_curve: true, snap_strength: 0.92 }],
+    ["ADD_VERTEX", { snap_to_real: true, snap_to_curve: true, snap_to_symmetry: true, snap_strength: 0.96, asymmetry_break: 0.04 }]
+  ];
+
+  function populateRefSelect() {
+    const sel = document.getElementById("refContourSelect");
+    sel.innerHTML = "";
+    dnaReferences.forEach((r) => {
+      const opt = document.createElement("option");
+      opt.value = r.id;
+      opt.textContent = `${r.label} (${r.id})`;
+      sel.appendChild(opt);
+    });
+    if (dnaReferences.length) {
+      state.refId = dnaReferences[0].id;
+      sel.value = state.refId;
+    }
+  }
+
+  function buildStyleStrip() {
+    const strip = document.getElementById("styleStrip");
+    strip.innerHTML = "";
+    STYLES.forEach((st, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "style-chip" + (st.id === state.styleId ? " active" : "");
+      btn.dataset.style = st.id;
+      btn.innerHTML = `<div class="swatch" style="background:${st.swatch};"></div><div class="sname">${idx + 1}. ${st.short}</div>`;
+      btn.title = `${st.name}: ${st.note}`;
+      btn.addEventListener("click", () => {
+        state.styleId = st.id;
+        document.querySelectorAll(".style-chip").forEach((el) => el.classList.toggle("active", el.dataset.style === st.id));
+        refreshUI();
+      });
+      strip.appendChild(btn);
+    });
+  }
+
+  function syncSnapControlsFromState() {
+    document.getElementById("chkSnapReal").checked = state.snap.snap_to_real;
+    document.getElementById("chkSnapCurve").checked = state.snap.snap_to_curve;
+    document.getElementById("chkSnapIso").checked = state.snap.snap_to_iso;
+    document.getElementById("chkSnapSym").checked = state.snap.snap_to_symmetry;
+    document.getElementById("isoModeSelect").value = state.snap.iso_mode;
+    document.getElementById("rngSnapStrength").value = state.snap.snap_strength;
+    document.getElementById("lblSnapStrength").textContent = Number(state.snap.snap_strength).toFixed(2);
+    document.getElementById("rngAsymBreak").value = state.snap.asymmetry_break;
+    document.getElementById("lblAsymBreak").textContent = `${Math.round(state.snap.asymmetry_break * 100)}%`;
+  }
+
+  function resetToSeed() {
+    stopAutoMorph();
+    state.undoStack = [];
+    state.mesh = createSeedMesh(state.seedName, state.targetName, state.refId);
+    state.mesh.snap_state = { ...state.snap };
+    refreshUI();
+  }
+
+  function pushUndo() {
+    state.undoStack.push(cloneMesh(state.mesh));
+    if (state.undoStack.length > 24) state.undoStack.shift();
+  }
+
+  function runOperator(opName) {
+    stopAutoMorph();
+    pushUndo();
+    state.mesh.snap_state = { ...state.snap };
+    applyOp(state.mesh, opName);
+    refreshUI();
+  }
+
+  function stopAutoMorph() {
+    if (state.animTimer) { clearInterval(state.animTimer); state.animTimer = null; }
+  }
+
+  function startAutoMorph12() {
+    stopAutoMorph();
+    state.undoStack = [];
+    state.mesh = createSeedMesh(state.seedName, state.targetName, state.refId);
+    let idx = 0;
+    refreshUI();
+    state.animTimer = setInterval(() => {
+      if (idx >= MORPH_12_RECIPE.length) {
+        stopAutoMorph();
+        return;
+      }
+      const [opName, overrides] = MORPH_12_RECIPE[idx];
+      state.snap = { ...state.snap, ...overrides };
+      syncSnapControlsFromState();
+      state.mesh.snap_state = { ...state.snap };
+      applyOp(state.mesh, opName);
+      idx++;
+      refreshUI();
+    }, 180);
+  }
+
+  function refreshUI() {
+    if (!state.mesh) return;
+    const met = evalConvergence(state.mesh);
+    const qa = evalStyleQA(state.styleId, met);
+    const st = STYLE_BY_ID[state.styleId];
+
+    // Render main canvas
+    renderMeshToCanvas(document.getElementById("mainCanvas"), state.mesh, state.styleId, state.cam, { showGhost: state.showGhost });
+    renderSparkline(state.mesh);
+
+    // HUD
+    document.getElementById("hudOverlay").innerHTML =
+      `<div><strong>${st.name.toUpperCase()}</strong> · <span class="hud-accent">STEP ${state.mesh.step}</span></div>` +
+      `<div>${state.mesh.seed_name.toUpperCase()} → ${state.mesh.target_name.toUpperCase()}</div>` +
+      `<div>${met.vertex_count}V · ${met.face_count}F · ${met.layer_count}L · Chamfer ${met.chamfer_distance.toFixed(4)} (<span class="hud-accent">-${met.error_reduction_pct.toFixed(1)}%</span>)</div>`;
+    document.getElementById("hudRight").textContent =
+      `Yaw ${state.cam.yaw.toFixed(0)}° · Pitch ${state.cam.pitch.toFixed(0)}° · Zoom ${state.cam.zoom.toFixed(2)}x · ${state.snap.iso_mode.toUpperCase()}`;
+
+    // Telemetry boxes
+    document.getElementById("lblStepBadge").textContent = `STEP ${state.mesh.step}`;
+    document.getElementById("stVerts").textContent = met.vertex_count;
+    document.getElementById("stFaces").textContent = `${met.face_count} / ${met.triangle_count}`;
+    document.getElementById("stChamfer").textContent = met.chamfer_distance.toFixed(4);
+    document.getElementById("stErrCut").textContent = `${met.error_reduction_pct >= 0 ? "-" : "+"}${Math.abs(met.error_reduction_pct).toFixed(1)}%`;
+    document.getElementById("stHaus").textContent = met.hausdorff_distance.toFixed(4);
+    document.getElementById("stLayers").textContent = met.layer_count;
+    document.getElementById("stRecess").textContent = `${met.max_recess_depth_m.toFixed(2)}m`;
+    document.getElementById("stRecess").className = "v " + (met.max_recess_depth_m >= 0.15 ? "green" : "amber");
+    document.getElementById("stIso").textContent = `${met.iso_alignment_pct.toFixed(0)}%`;
+    document.getElementById("stSmoothSym").textContent = `G² ${met.curve_smoothness_g2.toFixed(2)} · Sym ${met.bilateral_symmetry.toFixed(2)}`;
+
+    const apBadge = document.getElementById("apBadge");
+    if (met.max_recess_depth_m >= 0.15) {
+      apBadge.className = "pill ok";
+      apBadge.textContent = `AP-R08 PASS (${met.max_recess_depth_m.toFixed(2)}m)`;
+    } else {
+      apBadge.className = "pill warn";
+      apBadge.textContent = "AP-R08: ADD INSET >= 0.15m";
+    }
+
+    // Style QA Card
+    document.getElementById("qaScoreBadge").textContent = `${qa.status} ${qa.score}/100`;
+    document.getElementById("qaStyleHeader").textContent = `${st.name} (OKLab P90 <= ${st.chromaCap})`;
+    document.getElementById("qaChecksList").innerHTML = qa.checks.map((c) =>
+      `<div class="qa-check"><span>${c.rule}</span><span class="${c.ok ? "qa-pass" : "qa-warn"}">${c.val} (${c.tgt})</span></div>`
+    ).join("");
+    document.getElementById("qaNote").textContent = st.note;
+
+    // Operation Ledger
+    const ledger = document.getElementById("opLedger");
+    ledger.innerHTML = state.mesh.history.slice().reverse().map((h) =>
+      `<div class="ledger-row"><span><strong>S${h.step}</strong> ${h.op}</span><span style="color:var(--cyan);">${h.verts}V/${h.faces}F</span><span style="color:var(--amber);">${(h.chamfer || 0).toFixed(3)}</span></div>`
+    ).join("");
+  }
+
+  async function openAntiCollapseModal() {
+    const modal = document.getElementById("varModal");
+    const grid = document.getElementById("varGrid");
+    const summary = document.getElementById("varSummary");
+    modal.classList.add("open");
+    grid.innerHTML = `<div style="font-family:monospace;color:var(--cyan);padding:20px;">Minting 6 maximally separated multi-style variations...</div>`;
+
+    let result = null;
+    if (state.serverConnected) {
+      try {
+        const res = await fetch("/api/mutate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mesh: state.mesh, count: 6, min_distance: 0.40 })
+        });
+        if (res.ok) result = await res.json();
+      } catch (_err) {
+        result = null;
+      }
+    }
+    if (!result) result = mintLocalVariants(state.mesh);
+
+    summary.textContent = `PASS=${result.anti_collapse_pass} | 6 Distinct Multi-Style Variants | Min Pairwise Distance = ${Number(result.min_pairwise_distance).toFixed(4)} (>= 0.40) | Mean = ${Number(result.mean_pairwise_distance).toFixed(4)} — Click any card to load!`;
+    grid.innerHTML = "";
+    result.variants.forEach((v) => {
+      const card = document.createElement("div");
+      card.className = "var-card";
+      const cv = document.createElement("canvas");
+      cv.width = 340; cv.height = 180;
+      const meta = document.createElement("div");
+      meta.className = "var-meta";
+      meta.innerHTML = `<strong>${v.label}</strong><span style="color:var(--amber);">${v.style_name || v.style_id}</span>`;
+      const sub = document.createElement("div");
+      sub.className = "var-sub";
+      sub.textContent = `${v.metrics.vertex_count}V / ${v.metrics.face_count}F / ${v.metrics.layer_count}L · Chamfer ${Number(v.metrics.chamfer_distance).toFixed(3)}`;
+      card.appendChild(cv); card.appendChild(meta); card.appendChild(sub);
+      card.addEventListener("click", () => {
+        pushUndo();
+        state.mesh = cloneMesh(v.mesh);
+        state.styleId = v.style_id;
+        state.snap = { ...state.snap, ...(v.mesh.snap_state || {}) };
+        syncSnapControlsFromState();
+        document.querySelectorAll(".style-chip").forEach((el) => el.classList.toggle("active", el.dataset.style === state.styleId));
+        modal.classList.remove("open");
+        refreshUI();
+      });
+      grid.appendChild(card);
+      requestAnimationFrame(() => renderMeshToCanvas(cv, v.mesh, v.style_id, { yaw: -36, pitch: 26, zoom: 0.96 }, { mini: true }));
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Event Bindings & Server Probe
+  // -------------------------------------------------------------------------
+  function bindEvents() {
+    document.querySelectorAll("#seedButtons button, #btnRealContourSeed").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.seedName = btn.dataset.seed;
+        document.querySelectorAll("#seedButtons button, #btnRealContourSeed").forEach((b) => b.classList.toggle("active", b.dataset.seed === state.seedName));
+        resetToSeed();
+      });
+    });
+
+    document.getElementById("refContourSelect").addEventListener("change", (e) => {
+      state.refId = e.target.value;
+      if (state.seedName === "real_contour") resetToSeed();
+      if (state.targetName.startsWith("dna_ref:")) {
+        state.targetName = `dna_ref:${state.refId}`;
+        state.mesh.target_name = state.targetName;
+        applySnaps(state.mesh);
+        refreshUI();
+      }
+    });
+
+    document.querySelectorAll("#targetButtons button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.targetName = btn.dataset.target;
+        document.querySelectorAll("#targetButtons button").forEach((b) => b.classList.toggle("active", b.dataset.target === state.targetName));
+        document.getElementById("btnUseDnaTarget").classList.remove("active");
+        state.mesh.target_name = state.targetName;
+        const m0 = evalConvergence(state.mesh);
+        state.mesh.initial_chamfer = Math.max(state.mesh.initial_chamfer || m0.chamfer_distance, m0.chamfer_distance);
+        applySnaps(state.mesh);
+        refreshUI();
+      });
+    });
+
+    document.getElementById("btnUseDnaTarget").addEventListener("click", () => {
+      state.targetName = `dna_ref:${state.refId}`;
+      document.querySelectorAll("#targetButtons button").forEach((b) => b.classList.remove("active"));
+      document.getElementById("btnUseDnaTarget").classList.add("active");
+      state.mesh.target_name = state.targetName;
+      applySnaps(state.mesh);
+      refreshUI();
+    });
+
+    document.querySelectorAll(".op-btn").forEach((btn) => {
+      btn.addEventListener("click", () => runOperator(btn.dataset.op));
+    });
+
+    document.getElementById("btnAutoMorph").addEventListener("click", startAutoMorph12);
+    document.getElementById("btnPlayStepByStep").addEventListener("click", startAutoMorph12);
+    document.getElementById("btnReset").addEventListener("click", resetToSeed);
+    document.getElementById("btnUndo").addEventListener("click", () => {
+      stopAutoMorph();
+      if (state.undoStack.length) { state.mesh = state.undoStack.pop(); refreshUI(); }
+    });
+
+    const onSnapChange = () => {
+      state.snap.snap_to_real = document.getElementById("chkSnapReal").checked;
+      state.snap.snap_to_curve = document.getElementById("chkSnapCurve").checked;
+      state.snap.snap_to_iso = document.getElementById("chkSnapIso").checked;
+      state.snap.snap_to_symmetry = document.getElementById("chkSnapSym").checked;
+      state.snap.iso_mode = document.getElementById("isoModeSelect").value;
+      state.snap.snap_strength = parseFloat(document.getElementById("rngSnapStrength").value);
+      state.snap.asymmetry_break = parseFloat(document.getElementById("rngAsymBreak").value);
+      document.getElementById("lblSnapStrength").textContent = state.snap.snap_strength.toFixed(2);
+      document.getElementById("lblAsymBreak").textContent = `${Math.round(state.snap.asymmetry_break * 100)}%`;
+      state.mesh.snap_state = { ...state.snap };
+      applySnaps(state.mesh);
+      refreshUI();
+    };
+    ["chkSnapReal","chkSnapCurve","chkSnapIso","chkSnapSym","isoModeSelect","rngSnapStrength","rngAsymBreak"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", onSnapChange);
+    });
+    document.getElementById("btnApplySnapNow").addEventListener("click", () => { pushUndo(); onSnapChange(); });
+    document.getElementById("btnToggleTargetGhost").addEventListener("click", (e) => {
+      state.showGhost = !state.showGhost;
+      e.target.classList.toggle("active", state.showGhost);
+      refreshUI();
+    });
+
+    // Camera presets & Orbit
+    const presets = {
+      iso30: { yaw: -35.264, pitch: 30.0, zoom: 1.0 },
+      dimetric: { yaw: -42.0, pitch: 26.565, zoom: 1.0 },
+      hero: { yaw: -28.0, pitch: 18.0, zoom: 1.08 },
+      front: { yaw: 0.0, pitch: 0.0, zoom: 1.05 },
+      top: { yaw: 0.0, pitch: 86.0, zoom: 1.02 }
+    };
+    document.querySelectorAll("[data-cam]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cam = { ...presets[btn.dataset.cam] };
+        document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b === btn));
+        refreshUI();
+      });
+    });
+    document.getElementById("btnAutoOrbit").addEventListener("click", (e) => {
+      state.autoOrbit = !state.autoOrbit;
+      e.target.classList.toggle("active", state.autoOrbit);
+    });
+
+    const canvas = document.getElementById("mainCanvas");
+    let dragging = false, lastX = 0, lastY = 0;
+    canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      state.cam.yaw += (e.clientX - lastX) * 0.55;
+      state.cam.pitch = clamp(state.cam.pitch + (e.clientY - lastY) * 0.45, -88, 88);
+      lastX = e.clientX; lastY = e.clientY;
+      refreshUI();
+    });
+    canvas.addEventListener("pointerup", () => { dragging = false; });
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      state.cam.zoom = clamp(state.cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.45, 2.8);
+      refreshUI();
+    }, { passive: false });
+
+    // Variations & Exports
+    document.getElementById("btnMintVariants").addEventListener("click", openAntiCollapseModal);
+    document.getElementById("btnCloseVarModal").addEventListener("click", () => document.getElementById("varModal").classList.remove("open"));
+    document.getElementById("varModal").addEventListener("click", (e) => { if (e.target.id === "varModal") e.target.classList.remove("open"); });
+
+    document.getElementById("btnExportObj").addEventListener("click", async () => {
+      let objText = null;
+      if (state.serverConnected) {
+        try {
+          const r = await fetch("/api/export/obj", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mesh: state.mesh }) });
+          if (r.ok) objText = await r.text();
+        } catch (_e) { objText = null; }
+      }
+      downloadText(`cad_morph_${state.mesh.seed_name}_step${state.mesh.step}.obj`, objText || buildObjText(state.mesh), "text/plain");
+    });
+
+    document.getElementById("btnExportSvg").addEventListener("click", async () => {
+      let svgText = null;
+      if (state.serverConnected) {
+        try {
+          const r = await fetch("/api/export/svg", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mesh: state.mesh, style_id: state.styleId }) });
+          if (r.ok) svgText = await r.text();
+        } catch (_e) { svgText = null; }
+      }
+      downloadText(`cad_morph_${state.styleId}_step${state.mesh.step}.svg`, svgText || buildSvgText(state.mesh, state.styleId), "image/svg+xml");
+    });
+
+    window.addEventListener("resize", refreshUI);
+  }
+
+  async function probeLocalServer() {
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    try {
+      const h = await fetch("/api/health");
+      if (!h.ok) return;
+      const health = await h.json();
+      state.serverConnected = true;
+      const sb = document.getElementById("serverBadge");
+      sb.className = "pill ok";
+      sb.textContent = `PYTHON ENGINE LIVE · Q=${health.request_queue_size}`;
+
+      const r = await fetch("/api/references");
+      if (r.ok) {
+        const refData = await r.json();
+        if (Array.isArray(refData.references) && refData.references.length) {
+          dnaReferences = refData.references;
+          populateRefSelect();
+          const db = document.getElementById("dnaBadge");
+          db.className = "pill ok";
+          db.textContent = `DNA BANK: ${dnaReferences.length} LIVE CONTOURS`;
+        }
+      }
+    } catch (_err) {
+      state.serverConnected = false;
+    }
+  }
+
+  function animateLoop() {
+    if (state.autoOrbit && state.mesh) {
+      state.cam.yaw = (state.cam.yaw + 0.55) % 360;
+      refreshUI();
+    }
+    requestAnimationFrame(animateLoop);
+  }
+
+  // Boot
+  populateRefSelect();
+  buildStyleStrip();
+  bindEvents();
+  syncSnapControlsFromState();
+  resetToSeed();
+  probeLocalServer();
+  requestAnimationFrame(animateLoop);
+})();
+</script>
+</body>
+</html>

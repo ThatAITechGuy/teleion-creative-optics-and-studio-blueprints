@@ -1,0 +1,504 @@
+{
+  "ok": true,
+  "service": "teleion-labs-teams",
+  "schema_id": "teleion.teams_project_templates_additions.v1",
+  "target_endpoint": "https://teams.teleionlabs.com/templates.json",
+  "target_schema_id": "teleion.teams_project_templates.v2",
+  "target_array": "templates",
+  "updated_utc": "2026-12-31",
+  "rating_scale": {
+    "min": 0,
+    "max": 100,
+    "dimensions": [
+      "source_confidence",
+      "production_maturity",
+      "agent_usability",
+      "token_efficiency",
+      "visual_impact",
+      "reproducibility",
+      "license_freedom",
+      "maintenance_velocity",
+      "cost_savings",
+      "novelty_beyond_search"
+    ]
+  },
+  "additions_count": 6,
+  "templates": [
+    {
+      "id": "dynamic-knowledge-graph-weighting-lab",
+      "category": "ai-saas",
+      "badge": "Knowledge Graph · 7-Regime Wasm",
+      "title": "Dynamic Multi-Vector Knowledge Graph & 7-Regime Wasm Lab",
+      "summary": "Starter board for indexing an engineering or org corpus into 36D+4PCA dimensions, L8-L12 emergent edges, and a 0-import WebAssembly ranker.",
+      "timeline": "14-day architecture sprint",
+      "source_url": "https://index.teleionlabs.com/systems.json",
+      "recommended_feeds": [
+        "ai-memory-and-graphs",
+        "ai-agent-harnesses",
+        "blood-language-remixes"
+      ],
+      "ratings": {
+        "source_confidence": 97,
+        "production_maturity": 92,
+        "agent_usability": 96,
+        "token_efficiency": 96,
+        "visual_impact": 82,
+        "reproducibility": 98,
+        "license_freedom": 98,
+        "maintenance_velocity": 94,
+        "cost_savings": 95,
+        "novelty_beyond_search": 97,
+        "composite_score": 94
+      },
+      "assistant_prompt": "Follow https://index.teleionlabs.com/systems.json (sys-01). Build deterministic 36D+4PCA profiles, implement all 7 weighting regimes including Geometric-Veto and CRITIC x Entropy, compile a 0-import Wasm scorer, and prove 3-way bit-exact parity before moving cards to Done.",
+      "cards": [
+        {
+          "id": "dkg-1",
+          "col": "done",
+          "title": "Define base analog profile, emergent dims & 64D embedding contract",
+          "owner": "Shared",
+          "confidence": 95,
+          "note": "Lock portable schema keys and ensure zero PII or MLS restricted fields enter the graph."
+        },
+        {
+          "id": "dkg-2",
+          "col": "in_progress",
+          "title": "Build deterministic 36D+4PCA scorer and binary .vecbin matrix export",
+          "owner": "AI Assistant",
+          "confidence": 92,
+          "note": "Emit 16-byte header + little-endian float32 rows for direct Wasm memory streaming."
+        },
+        {
+          "id": "dkg-3",
+          "col": "ready",
+          "title": "Implement all 7 weighting regimes (Linear through Bayesian+PPR)",
+          "owner": "AI Assistant",
+          "confidence": 90,
+          "note": "Verify Geometric-Veto and Harmonic Bottleneck diverge cleanly on single-axis flaws."
+        },
+        {
+          "id": "dkg-4",
+          "col": "ready",
+          "title": "Compile 0-import Blood/Rust Wasm batch kernel under 45 KB",
+          "owner": "AI Assistant",
+          "confidence": 88,
+          "note": "Benchmark batch scoring across all rows and prove bit-exact native vs Wasm parity."
+        },
+        {
+          "id": "dkg-5",
+          "col": "backlog",
+          "title": "Generate L8-L12 emergent edges and safe AST custom formula sandbox",
+          "owner": "AI Assistant",
+          "confidence": 86,
+          "note": "Reject unsafe eval/imports and store additive v2 tables cleanly in SQLite WAL."
+        },
+        {
+          "id": "dkg-6",
+          "col": "backlog",
+          "title": "Run V1-V7 epistemic verification suite and publish offline browser demo",
+          "owner": "Shared",
+          "confidence": 91,
+          "note": "Verify zero external CDNs, HTTP 206 Range streaming, and 0 console errors."
+        },
+        {
+          "id": "dkg-7",
+          "col": "review",
+          "title": "Final sanitizer gate and public index registration",
+          "owner": "Person",
+          "confidence": 94,
+          "note": "Confirm 0 blocks / 0 warns under strict path sanitization before shipping."
+        }
+      ]
+    },
+    {
+      "id": "anti-collapse-spintax-eval-factory",
+      "category": "ai-saas",
+      "badge": "Prompt Evals · 12.37B+ Spintax",
+      "title": "Anti-Collapse Multilingual Spintax & V1-V7 Eval Factory",
+      "summary": "Repeatable prompt and benchmark diversification board defeating LLM template collapse across 60 epistemic lenses and 6 languages.",
+      "timeline": "10-day eval sprint",
+      "source_url": "https://index.teleionlabs.com/prompts.json",
+      "recommended_feeds": [
+        "ai-evals",
+        "ai-agent-harnesses",
+        "open-datasets"
+      ],
+      "ratings": {
+        "source_confidence": 98,
+        "production_maturity": 93,
+        "agent_usability": 97,
+        "token_efficiency": 96,
+        "visual_impact": 72,
+        "reproducibility": 99,
+        "license_freedom": 98,
+        "maintenance_velocity": 94,
+        "cost_savings": 94,
+        "novelty_beyond_search": 97,
+        "composite_score": 94
+      },
+      "assistant_prompt": "Load https://index.teleionlabs.com/prompts.json. Keep truth claims and citations inside protected spans, diversify across 10 lenses x 6 registers x 6 frames x 6 languages, and require V7 metrics (Distinct-2 >= 0.72, Jaccard >= 0.55, factual invariance == 1.0) on every batch.",
+      "cards": [
+        {
+          "id": "spn-1",
+          "col": "done",
+          "title": "Lock weighted nested spintax EBNF grammar and protected-span masker",
+          "owner": "AI Assistant",
+          "confidence": 96,
+          "note": "Protect code symbols, file names, metrics, and citations from synonym drift."
+        },
+        {
+          "id": "spn-2",
+          "col": "in_progress",
+          "title": "Author 10 epistemic lens banks across 6 cognitive registers & 6 frames",
+          "owner": "Shared",
+          "confidence": 90,
+          "note": "Balance engineering precision, adversarial falsification, and casual builder registers."
+        },
+        {
+          "id": "spn-3",
+          "col": "ready",
+          "title": "Add idiomatic multilingual spintax templates (en, es, fr, de, ja, tl)",
+          "owner": "AI Assistant",
+          "confidence": 88,
+          "note": "Include optional concise English glosses and test mixed_polyglot batches."
+        },
+        {
+          "id": "spn-4",
+          "col": "ready",
+          "title": "Wire UCB1 active learning, Boltzmann surprise, and red-team samplers",
+          "owner": "AI Assistant",
+          "confidence": 89,
+          "note": "Prevent mode lock by tracking lens visitation counts and information gain."
+        },
+        {
+          "id": "spn-5",
+          "col": "backlog",
+          "title": "Run V7 anti-collapse audit (Distinct-2, Jaccard distance, Shannon entropy)",
+          "owner": "AI Assistant",
+          "confidence": 94,
+          "note": "Fail closed if Distinct-2 < 0.72, Jaccard < 0.55, or factual invariance < 1.0."
+        },
+        {
+          "id": "spn-6",
+          "col": "backlog",
+          "title": "Export reusable JSON prompt pack and benchmark frontier model robustness",
+          "owner": "Shared",
+          "confidence": 90,
+          "note": "Compare pass rates between canonical and diversified multilingual prompts honestly."
+        }
+      ]
+    },
+    {
+      "id": "qd-variety-and-cad-morph-studio",
+      "category": "game-dev",
+      "badge": "3D Forge · MAP-Elites & CAD",
+      "title": "Quality-Diversity Asset Variety & CAD-Snap Multi-Style Studio",
+      "summary": "3D ideation and geometry progression board pairing 44.24B+ MAP-Elites + Repulsive-DPP genomes with 12-step CAD morphogenesis across 8 render styles.",
+      "timeline": "14-day 3D forge sprint",
+      "source_url": "https://index.teleionlabs.com/optics-standards.json",
+      "recommended_feeds": [
+        "speech-to-texture-3d",
+        "video-game-styles-and-art",
+        "threejs-browser-games"
+      ],
+      "ratings": {
+        "source_confidence": 97,
+        "production_maturity": 90,
+        "agent_usability": 95,
+        "token_efficiency": 94,
+        "visual_impact": 96,
+        "reproducibility": 97,
+        "license_freedom": 98,
+        "maintenance_velocity": 94,
+        "cost_savings": 95,
+        "novelty_beyond_search": 97,
+        "composite_score": 95
+      },
+      "assistant_prompt": "Combine MAP-Elites + Repulsive-DPP visual genome generation with CAD-Snap topological morphogenesis. Verify max pairwise cosine similarity <= 0.40, AP-R08 aperture recess >= 0.15m, and style-specific QA across all 8 render allowances.",
+      "cards": [
+        {
+          "id": "qdc-1",
+          "col": "done",
+          "title": "Extract portable Reference DNA (contours, OKLab palettes, motion curves)",
+          "owner": "AI Assistant",
+          "confidence": 94,
+          "note": "Keep all references relative, public-safe, and free of hardcoded paths."
+        },
+        {
+          "id": "qdc-2",
+          "col": "in_progress",
+          "title": "Generate 24-cell 8x8 MAP-Elites archive using Repulsive-DPP selection",
+          "owner": "AI Assistant",
+          "confidence": 91,
+          "note": "Enforce mean Hamming genome distance >= 0.75 and max pairwise cosine <= 0.40."
+        },
+        {
+          "id": "qdc-3",
+          "col": "ready",
+          "title": "Evolve cube/prism seeds via 12 CAD-Snap topological steps",
+          "owner": "Shared",
+          "confidence": 89,
+          "note": "Track Chamfer and Hausdorff error reduction plus AP-R08 recessed apertures."
+        },
+        {
+          "id": "qdc-4",
+          "col": "ready",
+          "title": "Critique pure geometry in Clay Sculpt Maquette & Blueprint Cutaway modes",
+          "owner": "Person",
+          "confidence": 92,
+          "note": "Verify >= 2 shell layers and bevel edge flow before applying hero PBR skins."
+        },
+        {
+          "id": "qdc-5",
+          "col": "backlog",
+          "title": "Audit all 8 multi-style render allowances (Photoreal AR to Sumi-Ink)",
+          "owner": "AI Assistant",
+          "confidence": 88,
+          "note": "Export OBJ geometry plus technical isometric SVG proof sheets."
+        },
+        {
+          "id": "qdc-6",
+          "col": "backlog",
+          "title": "Publish interactive preview drop to share.teleionlabs.com sandbox",
+          "owner": "Shared",
+          "confidence": 90,
+          "note": "Confirm zero external CDNs and clean mobile viewport scaling."
+        }
+      ]
+    },
+    {
+      "id": "cinema-ar-v3-optics-upgrade-sprint",
+      "category": "game-dev",
+      "badge": "3D Optics · AP-R17 AR v3",
+      "title": "Cinema Atmosphere AR v3 (AP-R17) & Pass 1-to-5 Photoreal Upgrade",
+      "summary": "Focused graphics-engineering sprint removing harsh white polygon rim glare (5.05% -> 0.00%) while installing AgX, HDRI, GTAO, and 3-macro QA.",
+      "timeline": "7-day optical polish sprint",
+      "source_url": "https://index.teleionlabs.com/optics-standards.json",
+      "recommended_feeds": [
+        "threejs-browser-games",
+        "solutions-slow-game-engines",
+        "video-game-styles-and-art"
+      ],
+      "ratings": {
+        "source_confidence": 99,
+        "production_maturity": 94,
+        "agent_usability": 96,
+        "token_efficiency": 94,
+        "visual_impact": 98,
+        "reproducibility": 98,
+        "license_freedom": 98,
+        "maintenance_velocity": 95,
+        "cost_savings": 96,
+        "novelty_beyond_search": 98,
+        "composite_score": 97
+      },
+      "assistant_prompt": "Follow https://index.teleionlabs.com/optics-standards.json strictly. Apply AP-R17 roughness-coupled F90 <= 0.88 clamping, Kaplanyan/Tokuyoshi specular AA, N.V edge feathering, and Mie fog, then verify 0.00% hot-edge clip across 3 macro crops before sign-off.",
+      "cards": [
+        {
+          "id": "ar3-1",
+          "col": "done",
+          "title": "Capture baseline renders and measure hot-edge & specular-245 clip",
+          "owner": "AI Assistant",
+          "confidence": 96,
+          "note": "Log baseline AR optics score, OKLab P90 chroma, and Shannon entropy."
+        },
+        {
+          "id": "ar3-2",
+          "col": "in_progress",
+          "title": "Install AP-R17 F90 clamp (<= 0.88) and Kaplanyan/Tokuyoshi specular AA",
+          "owner": "AI Assistant",
+          "confidence": 94,
+          "note": "Inject derivative roughness broadening inside fragment normal/roughness hooks."
+        },
+        {
+          "id": "ar3-3",
+          "col": "ready",
+          "title": "Layer N.V silhouette edge feathering & height-decay Mie atmosphere",
+          "owner": "AI Assistant",
+          "confidence": 91,
+          "note": "Tune Cinema Velvet, Golden Mie Haze, and Noir Stealth AR presets."
+        },
+        {
+          "id": "ar3-4",
+          "col": "ready",
+          "title": "Verify real 32-bit HDRI PMREM, GTAO contact shadows & OKLab P90 <= 0.15",
+          "owner": "Shared",
+          "confidence": 90,
+          "note": "Confirm zero floating objects and restrained bloom (strength <= 0.35)."
+        },
+        {
+          "id": "ar3-5",
+          "col": "backlog",
+          "title": "Inspect 3 mandatory macro crops (Core, Articulated Joint, Grazing Rim)",
+          "owner": "Person",
+          "confidence": 95,
+          "note": "Trigger atomic rollback automatically if any macro reveals blocky edges."
+        },
+        {
+          "id": "ar3-6",
+          "col": "backlog",
+          "title": "Export matched FFmpeg shoulder grade and side-by-side proof sheet",
+          "owner": "AI Assistant",
+          "confidence": 93,
+          "note": "Prove hot_edge_clip_ratio == 0.00% and AR optics score >= 90/100."
+        }
+      ]
+    },
+    {
+      "id": "rotating-12-agent-cleanroom-studio-os",
+      "category": "hackathons",
+      "badge": "Studio OS · 12 Agents · Clean-Room",
+      "title": "12-Agent Rotating Clean-Room Studio OS & Atomic Rollback Sprint",
+      "summary": "28-day multi-agent jam and hackathon operating board guaranteeing 0 self-reviews across 112 shifts, 132/132 directed pairs, and full AI disclosure.",
+      "timeline": "28-day clean-room sprint",
+      "source_url": "https://index.teleionlabs.com/game-design-blueprints.json",
+      "recommended_feeds": [
+        "hackathons",
+        "ai-agent-boards",
+        "ai-agent-harnesses"
+      ],
+      "ratings": {
+        "source_confidence": 98,
+        "production_maturity": 93,
+        "agent_usability": 96,
+        "token_efficiency": 95,
+        "visual_impact": 86,
+        "reproducibility": 99,
+        "license_freedom": 98,
+        "maintenance_velocity": 94,
+        "cost_savings": 95,
+        "novelty_beyond_search": 97,
+        "composite_score": 95
+      },
+      "assistant_prompt": "Enforce strict clean-room rules: zero pre-kickoff game code. Run the 12-agent 112-shift rotation (0 self-reviews, max 1 heavy renderer per shift), arbitrate every milestone via 6-agent Geometric-Veto council, and log every pass to the atomic rollback ledger.",
+      "cards": [
+        {
+          "id": "ros-1",
+          "col": "done",
+          "title": "Lock 12-agent roster and non-overlapping directory ownership leases",
+          "owner": "Person",
+          "confidence": 96,
+          "note": "Verify zero subtree overlap across builders, shader artists, audio, and QA."
+        },
+        {
+          "id": "ros-2",
+          "col": "in_progress",
+          "title": "Generate verified 28-day x 4-shift rotation (0 self-reviews, 132/132 pairs)",
+          "owner": "AI Assistant",
+          "confidence": 97,
+          "note": "Assert every shift holds <= 1 heavy renderer baton."
+        },
+        {
+          "id": "ros-3",
+          "col": "ready",
+          "title": "Stand up 6-agent Geometric-Veto council & Pass 1-to-5 rollback ledger",
+          "owner": "AI Assistant",
+          "confidence": 93,
+          "note": "Prove deliberate regression catches roll back cleanly to last green commit."
+        },
+        {
+          "id": "ros-4",
+          "col": "ready",
+          "title": "Verify clean-room kickoff repository timestamp & AI disclosure log",
+          "owner": "Person",
+          "confidence": 95,
+          "note": "Document every library, tool, and model transparently from Day 1."
+        },
+        {
+          "id": "ros-5",
+          "col": "backlog",
+          "title": "Run offline HTTP 206 screening-room milestone reviews every 72 hours",
+          "owner": "Shared",
+          "confidence": 90,
+          "note": "Capture playable builds, Frame-0 hooks, and 60 FPS profiler receipts."
+        },
+        {
+          "id": "ros-6",
+          "col": "backlog",
+          "title": "Execute final packaging audit (< 512 MiB Deflate ZIP) & clean-machine test",
+          "owner": "Person",
+          "confidence": 94,
+          "note": "Verify 30+ min playable arc, clear ending, and 60s trailer before upload."
+        }
+      ]
+    },
+    {
+      "id": "zero-dep-rust-blood-365-launch-ops",
+      "category": "growth",
+      "badge": "Infra & Launch · 365-Day Engine",
+      "title": "Zero-Dep Rust/Blood Security Gate & 365-Day Anti-Collapse Launch Ops",
+      "summary": "Compounding release operations board uniting native Rust + Blood 0.0.28 sanitization, disk/baton sentinels, -16/-14 LUFS cinema media, and 365 unique daily drops.",
+      "timeline": "Quarterly / 365-day cadence",
+      "source_url": "https://index.teleionlabs.com/systems.json",
+      "recommended_feeds": [
+        "security-and-sandboxing",
+        "developer-tooling",
+        "youtube-growth"
+      ],
+      "ratings": {
+        "source_confidence": 98,
+        "production_maturity": 93,
+        "agent_usability": 96,
+        "token_efficiency": 95,
+        "visual_impact": 88,
+        "reproducibility": 98,
+        "license_freedom": 98,
+        "maintenance_velocity": 95,
+        "cost_savings": 97,
+        "novelty_beyond_search": 96,
+        "composite_score": 95
+      },
+      "assistant_prompt": "Enforce host disk floor >= 10 GiB, single serialized cloud upload queue, dual Rust+Python strict-path sanitization, -16/-14 LUFS audio mastering, and 365/365 unique anti-collapse launch copy with zero cliches.",
+      "cards": [
+        {
+          "id": "ops365-1",
+          "col": "done",
+          "title": "Compile zero-dep Rust CLI & 39 KB 0-import Blood 0.0.28 policy Wasm",
+          "owner": "AI Assistant",
+          "confidence": 97,
+          "note": "Verify 0 warnings, 3-way bit-exact parity, and 43.4x sanitizer speedup."
+        },
+        {
+          "id": "ops365-2",
+          "col": "in_progress",
+          "title": "Enable host sentinel (10 GiB disk floor) and SHA-256 WAL swarm baton",
+          "owner": "Shared",
+          "confidence": 95,
+          "note": "Block heavy renders automatically if free SSD space falls below floor."
+        },
+        {
+          "id": "ops365-3",
+          "col": "ready",
+          "title": "Generate 365-day anti-collapse launch calendar with Distinct-n audit",
+          "owner": "AI Assistant",
+          "confidence": 93,
+          "note": "Verify 365/365 unique headlines, <= 280 char posts, and 0 cliche hits."
+        },
+        {
+          "id": "ops365-4",
+          "col": "ready",
+          "title": "Master showcase clips to yuv420p, -16/-14 LUFS & bilingual captions",
+          "owner": "AI Assistant",
+          "confidence": 92,
+          "note": "Use neural voice narration only; verify 0 clipping and Frame-0 readability."
+        },
+        {
+          "id": "ops365-5",
+          "col": "backlog",
+          "title": "Run dual sanitizer gate before every public GitHub, R2, and Intel drop",
+          "owner": "AI Assistant",
+          "confidence": 98,
+          "note": "Require 0 blocks, 0 warns, 0 home-path leaks, and 0 external CDNs."
+        },
+        {
+          "id": "ops365-6",
+          "col": "backlog",
+          "title": "Archive verified >100 MB masters through single serialized Drive queue",
+          "owner": "Person",
+          "confidence": 94,
+          "note": "Record SHA-256 round-trip receipts and never perform partial folder deletes."
+        }
+      ]
+    }
+  ]
+}

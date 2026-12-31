@@ -1,0 +1,16 @@
+# Cloudflare Worker configuration for index.teleionlabs.com
+# Deploy command (pin Wrangler log path + IPv4-first per Teleion ops gotcha rule):
+#   WRANGLER_LOG_PATH=/tmp/wrangler-logs NODE_OPTIONS=--dns-result-order=ipv4first \
+#     npx wrangler deploy --config ./index_teleionlabs_com/wrangler.toml
+
+name = "teleion-labs-index"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+workers_dev = false
+
+routes = [
+  { pattern = "index.teleionlabs.com/*", zone_name = "teleionlabs.com" }
+]
+
+[observability]
+enabled = true

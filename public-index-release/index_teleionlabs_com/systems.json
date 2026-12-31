@@ -1,0 +1,844 @@
+{
+  "ok": true,
+  "service": "teleion-labs-index",
+  "schema_id": "teleion.systems_blueprints.v1",
+  "release_version": "2.1.0",
+  "updated_utc": "2026-12-31",
+  "organization": "Teleion Labs Incorporated",
+  "summary": "Generalized, zero-PII architectural blueprints, mathematical equations, measured benchmarks, live HTTP-200 MIT GitHub repository URLs (17 repos), Wasm/Rust patterns, and agent recreation prompts for all 11 core Teleion Labs systems released alongside Master Index v2.1.",
+  "governance": {
+    "clean_room_compliant": true,
+    "zero_external_cdns": true,
+    "mls_compliance": "Enforces MLS Grid AI Use Addendum sections 1(d) and 3 (zero licensed listing persistence into retrieval graphs or vector stores).",
+    "doctrine": "Compounding open-source, Org Brain, and cinema/simulation infrastructure built to grow Teleion Labs."
+  },
+  "systems_count": 11,
+  "mit_repositories_count": 17,
+  "open_source_repositories": [
+    {
+      "slug": "teleion-omnigraph-v2",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-omnigraph-v2",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Zero-dep Rust multi-vector knowledge graph, 7 non-linear weighting regimes, 39.2 KB 0-import Blood 0.0.28 Wasm kernel & 12.37B+ multilingual anti-collapse spintax engine (V1-V7).",
+      "mapped_system_ids": [
+        "sys-01-omnigraph-dynamic-weighting",
+        "sys-02-anti-collapse-spintax-interrogator"
+      ]
+    },
+    {
+      "slug": "teleion-infra-core",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-infra-core",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Zero-dependency Rust 43.4x faster secret/PII/path sanitizer, macOS host sentinel, FIPS SHA-256 multi-agent swarm baton & 39.0 KB 0-import Blood 0.0.28 policy/auction Wasm kernel.",
+      "mapped_system_ids": [
+        "sys-07-rust-blood-infra-core",
+        "sys-06-12-agent-rotating-studio-os"
+      ]
+    },
+    {
+      "slug": "teleion-creative-optics-and-studio-blueprints",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-creative-optics-and-studio-blueprints",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Cinema Atmosphere AR v3 (AP-R17), 44.24B+ MAP-Elites+DPP Visual Genome Forge, CAD-Snap Morphogenesis, 12-Agent Rotating Studio OS, Public index.teleionlabs.com Worker & Clean-Room Game Blueprints.",
+      "mapped_system_ids": [
+        "sys-03-qd-map-elites-asset-variety-forge",
+        "sys-04-cinema-ar-atmosphere-v3",
+        "sys-05-cad-snap-morphogenesis",
+        "sys-06-12-agent-rotating-studio-os"
+      ]
+    },
+    {
+      "slug": "teleion-recursive-3d-realism-loop",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-recursive-3d-realism-loop",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Pure zero-crate Rust multi-bounce 3D PBR raytracer + Recursive Spatial Quadtree (4->16) + 7x12 Broyden Recurrent Cross-Flagship Transfer Learner + 3 Raytraced Flagships.",
+      "mapped_system_ids": [
+        "sys-09-recursive-recurrent-3d-realism-loop"
+      ]
+    },
+    {
+      "slug": "teleion-10mb-hyperreal-asset-lake",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-10mb-hyperreal-asset-lake",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Generalized 6.66 MiB Deflate ZIP Hyperreal WebGL2/Three.js + Blood Wasm Starter Kit (19.6x WebP ORM PBR compression, 2 CC0 Poly Haven HDRIs, 4 repacked CC0 GLBs 117K+ tris, 24-system Guide).",
+      "mapped_system_ids": [
+        "sys-10-10mb-hyperreal-asset-lake"
+      ]
+    },
+    {
+      "slug": "teleion-webaudio-foley-dsp",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-webaudio-foley-dsp",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "43.64 KB (44,689 B) zero-import Anomaly Blood 0.0.28 Wasm + WebAudio reactive physical Foley DSP kit (8 material generators, 561,760 bit-exact samples, 322x-630x real-time, <= -1.55 dBFS).",
+      "mapped_system_ids": [
+        "sys-11-blood-webaudio-foley-dsp"
+      ]
+    },
+    {
+      "slug": "teleion-game-asset-kit",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-game-asset-kit",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Six game props, 13 closed printable solids, and seven procedural sound effects, all self-made and MIT licensed.",
+      "mapped_system_ids": [
+        "sys-05-cad-snap-morphogenesis",
+        "sys-10-10mb-hyperreal-asset-lake",
+        "sys-11-blood-webaudio-foley-dsp"
+      ]
+    },
+    {
+      "slug": "teleion-rendering-systems",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-rendering-systems",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Eight graphics and physics systems for browser games with live demos: FFT ocean, cloth, fracture, flocking, 2D lighting, path tracing, plus free CC0 sci-fi models and sounds.",
+      "mapped_system_ids": [
+        "sys-08-physical-ai-aerospace-cinema-factory",
+        "sys-10-10mb-hyperreal-asset-lake"
+      ]
+    },
+    {
+      "slug": "teleion-blood-kernels",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-blood-kernels",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Spectral materials, watertight geometry, and deterministic image kernels compiled in zero-import WebAssembly.",
+      "mapped_system_ids": [
+        "sys-07-rust-blood-infra-core",
+        "sys-10-10mb-hyperreal-asset-lake",
+        "sys-11-blood-webaudio-foley-dsp"
+      ]
+    },
+    {
+      "slug": "teleion-physical-realism-lab",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-physical-realism-lab",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Render checker, thick-glass optics, and practical quantitative rules for making real-time 3D look photographic.",
+      "mapped_system_ids": [
+        "sys-04-cinema-ar-atmosphere-v3",
+        "sys-09-recursive-recurrent-3d-realism-loop"
+      ]
+    },
+    {
+      "slug": "teleion-shape-engines",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-shape-engines",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Grow 3D forms step by step, generate non-repeating design briefs, and export closed printable solids.",
+      "mapped_system_ids": [
+        "sys-03-qd-map-elites-asset-variety-forge",
+        "sys-05-cad-snap-morphogenesis"
+      ]
+    },
+    {
+      "slug": "teleion-blood-engine",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-blood-engine",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Small deterministic game engine and dual-backend 3D renderer in zero-import WebAssembly with an offline browser editor.",
+      "mapped_system_ids": [
+        "sys-07-rust-blood-infra-core",
+        "sys-11-blood-webaudio-foley-dsp"
+      ]
+    },
+    {
+      "slug": "teleion-hyperreal-engine",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-hyperreal-engine",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Hyperreal 3D engine modules: zero-import WebAssembly rasterizer and spectral path tracer, scene API, optics, realism scoring, and Rust film/mesh tools.",
+      "mapped_system_ids": [
+        "sys-04-cinema-ar-atmosphere-v3",
+        "sys-08-physical-ai-aerospace-cinema-factory"
+      ]
+    },
+    {
+      "slug": "teleion-realism-loops",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-realism-loops",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Watch a 3D render improve itself via a learning loop with photo-based critics, held-out views, and atomic rollback.",
+      "mapped_system_ids": [
+        "sys-09-recursive-recurrent-3d-realism-loop"
+      ]
+    },
+    {
+      "slug": "teleion-bit-remixer",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-bit-remixer",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Pick source-verified facts from Teleion Labs Intel, choose a remix strategy, and generate runnable prompts and toolchains.",
+      "mapped_system_ids": [
+        "sys-01-omnigraph-dynamic-weighting",
+        "sys-02-anti-collapse-spintax-interrogator"
+      ]
+    },
+    {
+      "slug": "teleion-quadtree-hyperrealism",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Adaptive Quadtree, 3D Contour-Vector QEF Octree, Bidirectional Ensembles, Anti-Shimmer Shaders, and 8-Stage Cinema Finishing offline WebGL2 studios.",
+      "mapped_system_ids": [
+        "sys-04-cinema-ar-atmosphere-v3",
+        "sys-08-physical-ai-aerospace-cinema-factory"
+      ]
+    },
+    {
+      "slug": "teleion-research-and-templates-hub",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub",
+      "license": "MIT",
+      "http_status": 200,
+      "summary": "Teleion Labs Open Showcase Hub, Combinatorial Variation Factory (24 Looks, 12 Biomes, 12 Audio, 6 Story), 10 Sanitized Agent Skills & OmniLayer Look Studio.",
+      "mapped_system_ids": [
+        "sys-02-anti-collapse-spintax-interrogator",
+        "sys-03-qd-map-elites-asset-variety-forge",
+        "sys-06-12-agent-rotating-studio-os",
+        "sys-08-physical-ai-aerospace-cinema-factory"
+      ]
+    }
+  ],
+  "systems": [
+    {
+      "id": "sys-01-omnigraph-dynamic-weighting",
+      "name": "Dynamic Multi-Vector Knowledge Graph & 7-Regime Weighting Engine",
+      "version": "2.1.0",
+      "category": "Knowledge Graphs & Vector Retrieval",
+      "maturity": 92,
+      "usability": 96,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-omnigraph-v2",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-bit-remixer"
+      ],
+      "summary": "Multi-layer knowledge graph combining 24 base craft/industry/audience dimensions, 12 emergent dimensions (d25..d36), 4 latent PCA axes, 64D dense L2-normalized vectors, L8-L12 emergent edges, and 7 non-linear aggregation regimes compiled to a 39.2 KB 0-import Anomaly Blood 0.0.28 WebAssembly kernel.",
+      "mathematical_foundations": {
+        "dimensional_space": "24 base analog dims (6 craft + 10 industry + 8 audience) + 12 emergent dims (d25..d36) + 4 latent PCA axes = 36D+4PCA unified profile, paired with 64D unit-norm semantic embeddings.",
+        "weighting_regimes_7": [
+          {
+            "id": "R0_LINEAR",
+            "name": "Linear Additive",
+            "equation": "S(x) = sum_i w_i * x_i"
+          },
+          {
+            "id": "R1_GEOMETRIC_VETO",
+            "name": "Geometric-Veto",
+            "equation": "S(x) = prod_i max(x_i, floor)^w_i (penalizes any single failing dimension)"
+          },
+          {
+            "id": "R2_HARMONIC",
+            "name": "Harmonic Bottleneck",
+            "equation": "S(x) = (sum_i w_i) / sum_i (w_i / max(x_i, eps))"
+          },
+          {
+            "id": "R3_POWER_LP",
+            "name": "Power Lp Generalized Mean",
+            "equation": "S_p(x) = (sum_i w_i * x_i^p)^(1/p), p in [-2, +3] interpolating veto <-> spike"
+          },
+          {
+            "id": "R4_SOFTMAX_ATTN",
+            "name": "Softmax Temperature Attention",
+            "equation": "S_tau(x) = sum_i (w_i * exp(x_i / tau) / Z) * x_i"
+          },
+          {
+            "id": "R5_CRITIC_ENTROPY",
+            "name": "CRITIC x Shannon Entropy Objective Weights",
+            "equation": "w_j proportional to sigma_j * sum_k (1 - r_jk) * (1 - H_j)"
+          },
+          {
+            "id": "R6_BAYESIAN_PPR",
+            "name": "Empirical-Bayes Shrinkage + Weighted PPR",
+            "equation": "S(x) = (n/(n+k))*x_obs + (k/(n+k))*mu_prior + alpha * PPR_weighted(G)"
+          }
+        ],
+        "emergent_edge_layers_L8_L12": [
+          "L8_COMPLEMENTARITY (cross-pillar synergy between distinct skill domains)",
+          "L9_CAUSAL_EVIDENCE_FLOW (empirical provenance and benchmark linkage)",
+          "L10_DYNAMIC_DIM_AFFINITY (cosine proximity across 16D emergent+PCA space)",
+          "L11_CONTRADICTION_OR_GAP (diagnostic coverage blind spots and score tension)",
+          "L12_STOCHASTIC_SERENDIPITY (Levy-flight long-tail remix discovery)"
+        ],
+        "safe_ast_sandbox": "Allowlisted arithmetic/math expression compiler (zero eval, zero attribute access) + 64D positive/negative semantic anchor concept projector."
+      },
+      "verified_benchmarks": {
+        "corpus_scale": "3,537 nodes x 36 dimensions (24,284 base L1-L7 edges + L8-L12 emergent layer)",
+        "wasm_footprint_bytes": 40099,
+        "wasm_footprint_kb": 39.2,
+        "wasm_imports": 0,
+        "arm64_native_batch_ms": "0.173 ms to 0.867 ms across all 3,537x36 rows (20-run average)",
+        "wasm32_browser_batch_ms": "0.190 ms to 1.469 ms across all 3,537x36 rows",
+        "parity_guarantee": "3-way bit-exact parity (ARM64 native dylib == freestanding Wasm32 == reference harness)",
+        "validation_status": "7/7 epistemic verification layers (V1-V7) PASS"
+      },
+      "architecture_patterns": [
+        "Stream compact little-endian float32 .vecbin matrices straight into Wasm linear memory via explicit allocator exports.",
+        "Separate immutable v1 graph storage from additive v2 dynamic dimension & emergent edge tables in SQLite WAL.",
+        "Always expose Geometric-Veto and Harmonic Bottleneck alongside Linear scoring so high average scores cannot mask fatal single-axis failures."
+      ],
+      "recreation_prompt": "Design a zero-dependency knowledge graph scorer over N items x 36 analog dimensions plus 64D unit embeddings. Implement all 7 weighting regimes (Linear, Geometric-Veto, Harmonic, Power-Lp, Softmax Attention, CRITIC x Shannon Entropy, and Empirical-Bayes + Weighted PPR), compile the fixed/floating kernel to 0-import WebAssembly with bit-exact native parity, and validate L8-L12 emergent edges plus AST-sandboxed custom formulas with automated self-tests.",
+      "public_adoption_guide": [
+        "1. Map your domain entities into a compact multi-dimensional profile (craft, reliability, domain affinity) plus unit-norm text/code embeddings.",
+        "2. Replace brittle single-score linear heuristics with Geometric-Veto for safety-critical gates and CRITIC x Entropy for objective uncalibrated discovery.",
+        "3. Ship the compiled 0-import Wasm scorer alongside static JSON/binary vectors so browsers and edge workers rank thousands of nodes in under 2 ms offline."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/prompts.json",
+        "https://teams.teleionlabs.com/agent-index.json"
+      ],
+      "intel_references": [
+        "b_3349dad4415f3b460011"
+      ]
+    },
+    {
+      "id": "sys-02-anti-collapse-spintax-interrogator",
+      "name": "Anti-Collapse Stochastic Interrogation & 12.37B+ Multilingual Spintax Engine",
+      "version": "2.1.0",
+      "category": "Prompt Engineering & Epistemic Evals",
+      "maturity": 93,
+      "usability": 97,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-omnigraph-v2",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-bit-remixer",
+        "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub"
+      ],
+      "summary": "Deterministic anti-collapse prompt and interrogation diversification engine combining 60 epistemic lenses across 10 domains, 6 cognitive registers, 6 syntactic frames, and 6 languages (en/es/fr/de/ja/tl) with protected token mutation and V1-V7 100% factual invariance verification.",
+      "mathematical_foundations": {
+        "combinatorial_space": "12.37B+ distinct grammatically valid surface realizations via weighted recursive spintax trees, domain synonym rings, and cross-frame transformations.",
+        "epistemic_coverage": "10 canonical epistemic lenses x 6 sub-facets = 60 distinct interrogation lenses.",
+        "sampling_regimes_4": [
+          "stratified_random (uniform domain coverage)",
+          "ucb1_active_learning (arg max mu_i + c * sqrt(ln(N) / n_i))",
+          "boltzmann_surprise (P(i) proportional to exp(surprise_i / tau))",
+          "adversarial_red_team (targets weakest confidence / highest contradiction edges)"
+        ],
+        "anti_collapse_metrics": {
+          "distinct_2_min": 0.72,
+          "mean_pairwise_jaccard_distance_min": 0.55,
+          "shannon_entropy_ratio_min": 0.8,
+          "factual_invariance_required": 1.0
+        }
+      },
+      "verified_benchmarks": {
+        "total_combinatorial_space": "12,370,000,000+ surface realizations",
+        "languages_supported": [
+          "en",
+          "es",
+          "fr",
+          "de",
+          "ja",
+          "tl",
+          "mixed_polyglot"
+        ],
+        "factual_invariance_score": "1.000 (100% exact preservation of citations, metrics, and answer claims)",
+        "verification_ladder": "V1-V7 7/7 PASS"
+      },
+      "architecture_patterns": [
+        "Protect code tokens, numeric metrics, file basenames, and citations with immutable span masks before running synonym or syntactic mutations.",
+        "Decouple epistemic truth payload (evidence, confidence, information gain) from surface linguistic rendering (lens, register, frame, language).",
+        "Run automated V7 diversity audits (Distinct-2, pairwise Jaccard distance, Shannon entropy ratio) before publishing any multi-item benchmark or content batch."
+      ],
+      "recreation_prompt": "Build a pure-stdlib weighted nested spintax parser and multilingual interrogation diversifier supporting 10 epistemic lenses, 6 cognitive registers, 6 syntactic frames, and 6 languages (en/es/fr/de/ja/tl). Add protected-span masking so metrics and citations never mutate, integrate UCB1 and Boltzmann surprise samplers, and enforce V7 anti-collapse gates (Distinct-2 >= 0.72, Jaccard distance >= 0.55, factual invariance == 1.0).",
+      "public_adoption_guide": [
+        "1. Author prompts and eval questions as weighted spintax templates instead of fixed strings to defeat LLM overfitting and repetitive phrasing.",
+        "2. Attach a factual-invariance unit test verifying that mutated prompts yield identical structured truth bindings.",
+        "3. Rotate across all 6 languages and 6 registers during red-team sweeps to expose brittle instruction following."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/prompts.json",
+        "https://teams.teleionlabs.com/muse-prompts.json"
+      ],
+      "intel_references": []
+    },
+    {
+      "id": "sys-03-qd-map-elites-asset-variety-forge",
+      "name": "Quality-Diversity (MAP-Elites + Repulsive-DPP) Multi-Reference Asset Variety Forge",
+      "version": "1.0.0",
+      "category": "Generative 3D & Design Exploration",
+      "maturity": 90,
+      "usability": 95,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-creative-optics-and-studio-blueprints",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-shape-engines",
+        "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub"
+      ],
+      "summary": "Physics-grounded 12-axis visual genome forge spanning 44.24B+ combinations that crossbreeds renders, technical drawings, motion descriptors, and dynamic dimensions inside an 8x8 MAP-Elites grid enforced by greedy MAP-inference Repulsive Determinantal Point Processes (DPP).",
+      "mathematical_foundations": {
+        "combinatorial_space": "10 x 8 x 10 x 10 x 5 x 6 x 6 x 6 x 8 x 5 x 16 x 8 = 44,236,800,000 (44.24B+) unique visual genomes.",
+        "repulsive_dpp_objective": "arg max_S log det(L_S), where L_ij = q_i * K(phi_i, phi_j) * q_j couples item quality q_i with RBF/cosine similarity kernel K.",
+        "map_elites_grid": "8 silhouette archetypes (S0 Swept Aero .. S7 Terraced Ziggurat) x 8 atmosphere/material regimes (A0 Stratosphere Ti .. A7 Studio Clay) = 64 collision-free behavioral niches.",
+        "optical_safety_bounds": "Enforces AP-R14 OKLab chroma P90 <= 0.15 and AP-R17 F90 <= 0.88 on every photoreal candidate genome."
+      },
+      "verified_benchmarks": {
+        "exact_genome_space": 44236800000,
+        "batch_generation_24_from_448_pool_ms": 1400.94,
+        "unique_genomes_ratio": "24/24 (100% unique MAP-Elites cells)",
+        "mean_pairwise_cosine_similarity": 0.0973,
+        "max_pairwise_cosine_similarity": 0.3522,
+        "mean_hamming_genome_distance": 0.8699,
+        "mean_quality_score": 86.81,
+        "max_oklab_chroma_p90": 0.0365
+      },
+      "architecture_patterns": [
+        "Extract modality-agnostic Reference DNA (normalized contour polylines, OKLab palettes, motion tempo curves) so drawings, renders, and videos crossbreed cleanly.",
+        "Use greedy Cholesky-style MAP-inference DPP over a large candidate pool (16x-20x batch size) instead of naive random sampling to guarantee geometric and visual spread.",
+        "Audit every batch with max pairwise cosine similarity and minimum Hamming distance before spending GPU cycles rendering assets."
+      ],
+      "recreation_prompt": "Implement a pure-Python Quality-Diversity visual specification engine with a 12-axis physics-grounded genome (44.24B+ combinations), an 8x8 MAP-Elites behavioral archive, and greedy MAP-inference Repulsive-DPP selection. Crossbreed silhouette contours, material palettes, and motion profiles while enforcing max pairwise cosine similarity <= 0.40 and OKLab chroma P90 <= 0.15.",
+      "public_adoption_guide": [
+        "1. Define your asset or level design space as orthogonal axes (silhouette, material patina, atmosphere, lens grammar, scale, weathering).",
+        "2. Extract lightweight JSON Reference DNA from real photos, CAD drawings, or motion plates.",
+        "3. Run MAP-Elites + Repulsive-DPP before 3D modeling or diffusion rendering so every generated concept fills a distinct niche."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/optics-standards.json",
+        "https://teams.teleionlabs.com/agent-index.json"
+      ],
+      "intel_references": [
+        "b_9e63566800802b021f32",
+        "b_2e2699d83b381855190b"
+      ]
+    },
+    {
+      "id": "sys-04-cinema-ar-atmosphere-v3",
+      "name": "Cinema Atmosphere, Anti-Reflection (AR) & Grazing Edge-Feathering Optics (AP-R17)",
+      "version": "3.0.0",
+      "category": "Real-Time 3D Optics & Shaders",
+      "maturity": 94,
+      "usability": 96,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-creative-optics-and-studio-blueprints",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-physical-realism-lab",
+        "https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism",
+        "https://github.com/ThatAITechGuy/teleion-hyperreal-engine"
+      ],
+      "summary": "Drop-in Three.js r180+ / WebGL2 shader and FFmpeg broadcast optical layer engineered to eliminate harsh white grazing-angle reflection clipping on 3D geometry while adding volumetric Mie depth haze, geometric specular AA, and warm filmic highlight shoulder roll-off.",
+      "mathematical_foundations": {
+        "ar_grazing_fresnel_clamp": "F90 = clamp(0.18 + 0.72 * pow(1.0 - roughness, 1.4), 0.18, 0.88)",
+        "specular_aa_kaplanyan_tokuyoshi": "sigma^2 = min(specAAVariance * (|dN/dx|^2 + |dN/dy|^2), specAAThreshold); roughness_aa = sqrt(clamp(r^2 + sigma^2, 0.0, 1.0))",
+        "grazing_edge_feathering": "rim_factor = smoothstep(0.0, featherEdge, saturate(dot(N, V))); attenuate harsh rim specular to rimSpecRetention (0.18-0.22) and blend ambient bounce.",
+        "volumetric_mie_atmosphere": "Henyey-Greenstein phase function g = 0.68 with exponential height falloff (0.062-0.075) and filmic shoulder knee 0.82 -> ceiling 0.93."
+      },
+      "verified_benchmarks": {
+        "plates_audited": 4,
+        "all_after_ap_r17_pass": true,
+        "avg_hot_edge_clip_pct_before": 5.054,
+        "avg_hot_edge_clip_pct_after": 0.0,
+        "avg_specular_clip_245_pct_before": 0.334,
+        "avg_specular_clip_245_pct_after": 0.0,
+        "avg_ar_optics_score_before": 53.63,
+        "avg_ar_optics_score_after": 96.09,
+        "avg_ar_optics_score_delta": 42.46
+      },
+      "architecture_patterns": [
+        "Inject roughness-coupled F90 clamping and derivative-based geometric specular AA directly into fragment PBR lighting hooks before tone mapping.",
+        "Pair GPU optical passes with a deterministic image critic measuring hot-edge clip ratio, grazing rim blowout, specular clip >245, and Shannon entropy.",
+        "Export matched FFmpeg filter_complex curves + warm halation graphs so offline rendered videos share identical highlight shoulders with real-time WebGL2."
+      ],
+      "recreation_prompt": "Write a drop-in Three.js / WebGL2 ShaderPass and material hook implementing AP-R17 Anti-Reflection optics: roughness-coupled F90 = clamp(0.18 + 0.72 * pow(1.0 - roughness, 1.4), 0.18, 0.88), Kaplanyan/Tokuyoshi derivative specular AA, N.V silhouette edge feathering, height-decay Mie atmosphere (g=0.68), and filmic highlight shoulder (knee 0.82, ceiling 0.93). Verify with an automated hot-edge pixel critic proving hot_edge_clip_ratio == 0.00%.",
+      "public_adoption_guide": [
+        "1. Audit existing 3D stills for bright white polygon rims (pixels simultaneously high Sobel edge gradient and luma > 235).",
+        "2. Enable AP-R17 F90 clamping and Kaplanyan/Tokuyoshi specular AA (default variance 0.36, threshold 0.22 for cinema velvet; Filament 0.15/0.20 baseline for general PBR).",
+        "3. Lock AgX or ACES 2.x tone mapping with OKLab chroma P90 <= 0.15 for photoreal scenes."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/optics-standards.json",
+        "https://teams.teleionlabs.com/agent-index.json"
+      ],
+      "intel_references": [
+        "b_15e09081035fc4eabc00",
+        "b_f5b12f310251c377f0f2",
+        "b_0e927e39e087bd806e0f"
+      ]
+    },
+    {
+      "id": "sys-05-cad-snap-morphogenesis",
+      "name": "CAD-Snap & Iterative Primitive-to-Hero Morphogenesis Engine",
+      "version": "1.0.0",
+      "category": "Procedural CAD & Multi-Style 3D",
+      "maturity": 91,
+      "usability": 95,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-creative-optics-and-studio-blueprints",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-shape-engines",
+        "https://github.com/ThatAITechGuy/teleion-game-asset-kit"
+      ],
+      "summary": "Pure-stdlib 2D/3D topological mesh progression engine evolving 7 primitive seeds (square, box, cube, triangle, pyramid, isometric prism, real contour) via 6 topological operators and 4 CAD smart-snap constraints across 8 distinct render style allowances.",
+      "mathematical_foundations": {
+        "topological_operators_6": [
+          "ADD_VERTEX (local silhouette inflection insertion)",
+          "ADD_EDGE_LOOP (parametric cross-section subdivision)",
+          "EXTRUDE_INSET (AP-R08 physical recessed apertures >= 0.15m)",
+          "BEVEL_CHAMFER (industrial edge breaking eliminating razor CGI corners)",
+          "LAYER_SHELL (multi-layer outer armor/housing & inner core assembly)",
+          "SUBDIVIDE_CURVATURE (curvature-weighted smooth form refinement)"
+        ],
+        "smart_snap_constraints_4": [
+          "SNAP_TO_REAL (aligns mesh vertices to extracted real-world reference contour DNA)",
+          "SNAP_TO_CURVE (smooth spline/catenary fairing along flow loops)",
+          "SNAP_TO_ISO (30-degree isometric CAD axis snapping for clean drafting)",
+          "SNAP_TO_SYMMETRY (bilateral/radial symmetry enforcement with controlled asymmetry break)"
+        ],
+        "convergence_metrics": "Symmetric Chamfer distance + bidirectional Hausdorff distance tracked across every topological step from Step 0 to Step 12."
+      },
+      "verified_benchmarks": {
+        "seed_count": 7,
+        "style_allowances_count": 8,
+        "step_0_to_step_12_cube_to_aerospace": {
+          "verts": "8 -> 402",
+          "faces": "6 -> 330",
+          "layers": "1 -> 2",
+          "chamfer_error_reduction_pct": 81.96,
+          "hausdorff_error_reduction_pct": 68.49,
+          "max_recess_depth_m": 0.18,
+          "ap_r08_compliant": true
+        },
+        "anti_collapse_mutator_min_distance": ">= 0.40 across 6 simultaneous CAD variants"
+      },
+      "architecture_patterns": [
+        "Record every topological operation as a replayable immutable step log so Pass 1-to-5 timelapses and atomic rollbacks are deterministic.",
+        "Bind style-specific QA rules (chroma ceiling, F90 cap, minimum recess depth, layer count) per render allowance instead of forcing photoreal rules onto blueprint or cel-shaded ideation.",
+        "Export both clean Wavefront OBJ meshes and publication-grade technical isometric SVG sheets directly from the same mesh graph."
+      ],
+      "recreation_prompt": "Create a zero-dependency 3D mesh morphogenesis engine starting from primitive seeds (square, cube, prism, real contour) with 6 topological operators (ADD_VERTEX, ADD_EDGE_LOOP, EXTRUDE_INSET >= 0.15m, BEVEL_CHAMFER, LAYER_SHELL, SUBDIVIDE_CURVATURE), 4 CAD snap modes (SNAP_TO_REAL, CURVE, ISO 30-deg, SYMMETRY), Chamfer/Hausdorff convergence tracking, and 8 render style allowances with style-specific QA gates.",
+      "public_adoption_guide": [
+        "1. Use CAD-Snap Morphogenesis to prove geometric progression from simple forms to articulated recessed sub-assemblies before texturing.",
+        "2. Switch between the 8 Render Allowances (Photoreal AR Cinema, CAD Technical Iso, Blueprint Cutaway, Stylized Cel-PBR, Clay Maquette, Voxel SSVDAG Hybrid, Sumi-Ink Editorial, Exploded Sub-Assembly) during early design reviews.",
+        "3. Enforce AP-R08 physical aperture recess depth (>= 0.15m) automatically on all architectural and hero mechanical meshes."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/optics-standards.json",
+        "https://teams.teleionlabs.com/templates.json"
+      ],
+      "intel_references": [
+        "b_0e927e39e087bd806e0f",
+        "b_2b21977601606a4ee283"
+      ]
+    },
+    {
+      "id": "sys-06-12-agent-rotating-studio-os",
+      "name": "12-Agent Rotating Studio OS & Pass 1-to-5 Atomic Rollback Ratchet",
+      "version": "1.0.0",
+      "category": "Multi-Agent Orchestration & Studio Ops",
+      "maturity": 93,
+      "usability": 96,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-creative-optics-and-studio-blueprints",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-infra-core",
+        "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub"
+      ],
+      "summary": "Clean-room multi-agent studio operating system coordinating 12 specialized agent roles across 28 days (112 shifts) with mathematically guaranteed zero self-reviews, complete 132/132 directed author-reviewer pair coverage, non-overlapping directory leases, single heavy-renderer baton, and Geometric-Veto atomic rollback.",
+      "mathematical_foundations": {
+        "rotation_invariants": {
+          "agents": 12,
+          "total_days": 28,
+          "shifts_per_day": 4,
+          "total_shifts": 112,
+          "self_reviews": 0,
+          "directed_author_reviewer_pairs_covered": "132 / 132 (100% of complete directed graph K_12)",
+          "max_heavy_renderers_per_shift": 1
+        },
+        "council_arbitration": "6-agent critique council comparing Linear mean vs. Geometric-Veto vs. Harmonic Bottleneck; any single safety, clean-room, or visual veto triggers automatic atomic rollback to last verified green checkpoint.",
+        "ratchet_loop": "Measure -> Critique -> Mutate -> Verify -> Rollback-on-Regression across Pass 1 through Pass 5 with append-only JSONL telemetry."
+      },
+      "verified_benchmarks": {
+        "self_review_violations": 0,
+        "directed_pair_coverage_pct": 100.0,
+        "directory_lease_conflicts": 0,
+        "renderer_baton_violations": 0,
+        "atomic_rollback_demo": "Pass 3 deliberate regression caught by Geometric-Veto council and rolled back cleanly before Pass 4-5 convergence."
+      },
+      "architecture_patterns": [
+        "Assign non-overlapping directory ownership leases per shift so parallel agents never clobber shared files.",
+        "Separate builders from independent reviewers via deterministic derangement schedules covering every directed pair (i -> j, i != j).",
+        "Stream screening-room media over zero-copy HTTP 206 Partial Content Range endpoints with strict allowlisted paths."
+      ],
+      "recreation_prompt": "Build a clean-room 12-agent studio scheduler generating a 28-day x 4-shift (112-shift) rotation with 0 self-reviews, 132/132 directed author-reviewer pair coverage, non-overlapping directory leases, max 1 heavy renderer per shift, and a 6-agent Geometric-Veto council that executes Pass 1-to-5 atomic rollbacks whenever a quality metric regresses.",
+      "public_adoption_guide": [
+        "1. Use the 12-agent rotation invariants for any sprint (game jam, hackathon, SaaS launch, or research benchmark) to prevent rubber-stamped self-reviews.",
+        "2. Enforce the 1-heavy-renderer baton on local workstations so video/3D encoders never starve RAM or thermal budgets.",
+        "3. Export an automated AI disclosure and audit ledger from day 1 for transparent jam, grant, and enterprise submissions."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/game-design-blueprints.json",
+        "https://teams.teleionlabs.com/templates.json"
+      ],
+      "intel_references": [
+        "b_976fc024d8e2de9f42a3"
+      ]
+    },
+    {
+      "id": "sys-07-rust-blood-infra-core",
+      "name": "Zero-Dependency Rust & Anomaly Blood 0.0.28 Infrastructure Core",
+      "version": "1.0.0",
+      "category": "Systems Security & Deterministic Kernels",
+      "maturity": 94,
+      "usability": 96,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-infra-core",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-blood-kernels",
+        "https://github.com/ThatAITechGuy/teleion-blood-engine"
+      ],
+      "summary": "Offline-first production infrastructure pairing a 0-external-crate native Rust CLI (43.4x faster privacy/secret sanitizer, host health sentinel, FIPS SHA-256 hash-chained swarm baton WAL) with an Anomaly Blood 0.0.28 security policy & task-auction kernel compiled to both ARM64 dylib and 39.0 KB 0-import WebAssembly.",
+      "mathematical_foundations": {
+        "blood_policy_scoring": "Deterministic integer-only 0..=10000 risk scorer over 7 evidence channels (home paths, API keys, PEM keys, MLS private fields, external CDNs, banned speech tools, unsafe delete patterns) + 64-bit FNV-1a audit checksum.",
+        "swarm_auction_arbiter": "Up to 256 tasks scored with deterministic priority auction hard-enforcing disk_free >= 10.0 GiB (hard abort < 5.0 GiB), active_heavy_renderers < 1, non-overlapping directory leases, and DAG dependency satisfaction.",
+        "tamper_evident_wal": "FIPS 180-4 / IETF RFC 6234 SHA-256 hash-chained append-only WAL with atomic O_EXCL lockfiles."
+      },
+      "verified_benchmarks": {
+        "sanitizer_speedup_vs_python": "43.4x faster wall-clock scan on identical multi-repo corpus",
+        "rust_external_crates": 0,
+        "rust_compiler_warnings": 0,
+        "blood_wasm_bytes": 39970,
+        "blood_wasm_kb": 39.0,
+        "blood_wasm_imports": 0,
+        "policy_batch_arm64_us": 7.11,
+        "swarm_256_select_arm64_us": 3.46,
+        "policy_batch_wasm32_us": 12.18,
+        "swarm_256_select_wasm32_us": 4.84,
+        "parity_status": "PASS_3WAY_BIT_EXACT (ARM64 Native == Wasm32 == Python Reference)"
+      },
+      "architecture_patterns": [
+        "Bridge native Rust CLIs into compiled Blood dylibs via POSIX dlopen/dlsym with a bit-exact pure-Rust fallback so tooling stays portable everywhere.",
+        "Isolate compiler build stores inside project-local state folders so multi-agent builds never contend on global caches.",
+        "Enforce disk floor, renderer baton, and directory leases at the OS lockfile + WAL layer rather than relying on LLM prompt obedience alone."
+      ],
+      "recreation_prompt": "Build a zero-external-crate Rust security and orchestration CLI implementing (1) a multi-threaded secret/PII/home-path/CDN sanitizer, (2) a host disk/swap/renderer sentinel enforcing a 10 GiB disk floor, and (3) a FIPS SHA-256 hash-chained WAL + O_EXCL swarm baton. Pair with a 0-import Anomaly Blood 0.0.28 WebAssembly policy and 256-task auction kernel verified for 3-way bit-exact parity.",
+      "public_adoption_guide": [
+        "1. Run the dual sanitizer gate (native Rust + Python verifier) with --strict-paths before every public commit, R2 drop, or Intel submission.",
+        "2. Deploy the 39.0 KB 0-import policy Wasm module inside CI runners or edge workers for sub-15 microsecond deterministic compliance verdicts.",
+        "3. Use the SHA-256 WAL swarm baton whenever multiple autonomous agents share one workstation."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/index.json",
+        "https://teams.teleionlabs.com/agent-index.json"
+      ],
+      "intel_references": [
+        "b_b6d4b4e42708a3d6c1a7",
+        "b_819c557d1e2b19420e5c",
+        "b_a2469914bb0bf7c5c92f"
+      ]
+    },
+    {
+      "id": "sys-08-physical-ai-aerospace-cinema-factory",
+      "name": "Physical AI, Aerospace Kinematics & Broadcast Voiced/Captioned Cinema Factory",
+      "version": "1.0.0",
+      "category": "Physical AI, Cinema & Distribution",
+      "maturity": 90,
+      "usability": 94,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-rendering-systems",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-quadtree-hyperrealism",
+        "https://github.com/ThatAITechGuy/teleion-hyperreal-engine",
+        "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub"
+      ],
+      "summary": "Unified physical simulation and media shipping factory combining 6-DOF inverse kinematics, symplectic crystal lattice physics, Pass 1-to-5 aerospace hyperrealism, neural broadcast narration at -16/-14 LUFS with bilingual word-highlighted captions, and a 365-day anti-collapse launch calendar.",
+      "mathematical_foundations": {
+        "robotics_kinematics": "6-DOF damped least-squares / analytical inverse kinematics with joint torque envelopes and collision safety margins.",
+        "symplectic_physics": "Energy-conserving Velocity Verlet / symplectic Euler integrators preventing drift in crystal lattice and rigid-body simulations.",
+        "broadcast_audio_mastering": "True-peak <= -1.5 dBTP, integrated loudness -16.0 LUFS (long-form documentary/cinema) / -14.0 LUFS (short-form social), yuv420p H.264/AAC +faststart, strictly banning robotic OS speech synthesis.",
+        "launch_calendar_anti_collapse": "365/365 unique headlines, 365/365 unique posts <= 280 chars, 0 cliché hits, balanced across 4 strategic pillars and synonym rings."
+      },
+      "verified_benchmarks": {
+        "calendar_days_generated": 365,
+        "unique_headlines": "365 / 365",
+        "unique_short_posts": "365 / 365 (min 179, avg 251, max 280 chars)",
+        "cliche_hits": 0,
+        "home_path_leaks": 0,
+        "audio_mastering_spec": "-16.0 / -14.0 LUFS, -1.5 dBTP, 0% clipping",
+        "caption_coverage": "Bilingual word-level timestamped .ASS/.VTT/.SRT burn-in"
+      },
+      "architecture_patterns": [
+        "Bind every visual beat in Frame 0 (0-5s) to measurable motion and narrative hook so clips read cleanly even on silent autoplay feeds.",
+        "Separate simulation truth (6-DOF kinematics, symplectic state) from rendering (Pass 1-to-5 PBR + AP-R17 optics) and narration/caption burn-in.",
+        "Audit full-year content calendars with Distinct-n, cliché filters, and length bounds before scheduling a single post."
+      ],
+      "recreation_prompt": "Design an end-to-end physical simulation and broadcast media pipeline combining 6-DOF kinematics, symplectic physics, Pass 1-to-5 visual escalation, neural narration mastered to -16/-14 LUFS (strictly banning robotic OS speech synthesis), bilingual word-highlighted .ASS/.VTT captions, and a 365-day anti-collapse release calendar generator with automated diversity audits.",
+      "public_adoption_guide": [
+        "1. Master all technical demos and devlogs to yuv420p, 1:1 SAR, +faststart, and -16/-14 LUFS so Safari, mobile, and YouTube never reject or dim playback.",
+        "2. Use open-weight neural narration models paired with word-level timestamped captions rather than legacy robotic speech engines.",
+        "3. Generate multi-quarter release calendars programmatically with anti-collapse audits to sustain daily shipping without repetitive copy."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/prompts.json",
+        "https://index.teleionlabs.com/optics-standards.json"
+      ],
+      "intel_references": [
+        "b_bb0763d0e49265d3a893",
+        "b_f17c1a1f84a15fbc37d8",
+        "b_08268cd7620196622076"
+      ]
+    },
+    {
+      "id": "sys-09-recursive-recurrent-3d-realism-loop",
+      "name": "Recursive + Recurrent Multi-Faceted 3D Realism Learning Engine",
+      "version": "1.0.0",
+      "category": "Zero-Crate Rust PBR Raytracing & Self-Improving 3D",
+      "maturity": 94,
+      "usability": 96,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-recursive-3d-realism-loop",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-realism-loops",
+        "https://github.com/ThatAITechGuy/teleion-physical-realism-lab"
+      ],
+      "summary": "Zero-crate pure-Rust multi-bounce Cook-Torrance GGX PBR raytracer paired with a spatial quadtree (4->16 tiles) defect localizer, 7-facet Geometric-Veto atomic rollback council, and a 7x12 Broyden recurrent sensitivity Jacobian learner transferring physical realism priors across 3 raytraced flagships and 9 zoomed 2x2 SSAA macro cameras.",
+      "mathematical_foundations": {
+        "raytracer_core": "Pure std-only Rust multi-bounce Cook-Torrance GGX PBR, Smith height-correlated shadowing, raytraced penumbra soft shadows, 6-step raytraced contact AO, volumetric Mie fog + shadow-marched sunbeams, Kaplanyan specular AA, AP-R17 F90 <= 0.88 clamp, AgX/Kodak 2383 shoulder, RFC 2083 PNG encoder, and Radix-2 2D FFT analyzer.",
+        "spatial_quadtree_focus": "Recursive 4 -> 16 tile spatial subdivision zooming into the worst Depth-1 quadrant to isolate the exact (tx, ty) defect leaf and dominant failing facet per pass.",
+        "facets_7_and_geometric_veto": "7 pixel-level facets (silhouette detail, 2D FFT 1/f^beta slope, 256-bin Shannon entropy, AP-R17 AR optics glare, OKLab P90 <= 0.15 anti-cartoon chroma, raytraced contact AO + Mie atmosphere, and 3-macro close-up fidelity) gated by Geometric-Veto atomic rollback.",
+        "broyden_recurrent_transfer": "Online 7x12 Broyden Jacobian update J_{t+1} = J_t + ((dF - J_t * dtheta) * dtheta^T) / ||dtheta||^2 carrying hidden sensitivity memory h_t across F1 -> F2 -> F3 flagships."
+      },
+      "verified_benchmarks": {
+        "rust_external_crates": 0,
+        "rust_compiler_warnings": 0,
+        "f1_aerospace_mach3_jet": "Geo-Veto 40.50 -> 87.10 (Linear 87.51), P2-P6 Mean AUC 83.45, 1 verified rollback",
+        "f2_orrery_transfer_vs_cold": "Pass-2 Geo-Veto 80.97 vs 76.34 (+4.62), 4 -> 2 passes-to-80, Pass-6 85.60 (+1.16), P2-P6 AUC 84.03 (+2.91)",
+        "f3_biomech_transfer_vs_cold": "Pass-2 Geo-Veto 86.53 vs 79.80 (+6.73), 5 -> 2 passes-to-85 (3 -> 2 passes-to-80), Pass-6 88.26 (+1.82), P2-P6 AUC 87.74 (+3.98)",
+        "verified_atomic_rollbacks": "6/6 caught across 5 trajectories (all 5 Pass-4 F90=0.996 adversarial glare probes + 1 organic Pass-6 guard)",
+        "converged_physical_diagnostics": "Shannon entropy 6.73-6.89 bits/byte, 1/f^beta 1.75-2.09, OKLab P90 0.035-0.077 <= 0.15, F90 = 0.760 <= 0.88, 3-macro scores 84.8-88.8/100"
+      },
+      "architecture_patterns": [
+        "Run Cold-Start and Recurrent-Transfer ablations from the exact same unoptimized Pass-1 genome so transfer gains are empirically auditable.",
+        "Inject an authentic adversarial high-glare probe (F90 = 0.996, SpecAA = 0.0) on Pass 4 to continuously prove Geometric-Veto atomic rollback restores both theta and hidden state h_t.",
+        "Inspect 3 zoomed 2x2 SSAA macro cameras alongside hero plates on every pass so surface seam, joint, and cockpit defects cannot hide at wide distance."
+      ],
+      "recreation_prompt": "Build a zero-crate pure-Rust multi-bounce GGX PBR raytracer with Radix-2 2D FFT spectral analysis, 7 pixel-level realism facets, recursive 4->16 spatial quadtree defect localization, Geometric-Veto atomic rollback on Pass-4 adversarial glare probes, and a 7x12 Broyden recurrent sensitivity learner validated via Cold-Start vs Recurrent-Transfer ablations across 3 distinct 3D flagships.",
+      "public_adoption_guide": [
+        "1. Compile realism-rt-rs/src/main.rs with rustc --edition 2021 -C opt-level=3 -C lto=thin -D warnings (zero external crates).",
+        "2. Run ./realism-rt-rs/target/release/teleion-realism-rt-rs run-all --root . --width 520 --height 325 to reproduce all 36 ledger records and 6 verified atomic rollbacks.",
+        "3. Inspect renders/*_pass1_to_pass6_and_3macros.png and launch serve_realism_loop.py for offline darkroom proof comparison."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/optics-standards.json",
+        "https://index.teleionlabs.com/remix-recipes.json"
+      ],
+      "intel_references": [
+        "b_15e09081035fc4eabc00",
+        "b_0e927e39e087bd806e0f"
+      ]
+    },
+    {
+      "id": "sys-10-10mb-hyperreal-asset-lake",
+      "name": "10 MB Hyperreal Offline Asset Lake & WebP ORM Compression Foundry",
+      "version": "1.0.0",
+      "category": "Offline WebGL2 / Three.js Asset Pipelines & CC0 Compression",
+      "maturity": 93,
+      "usability": 97,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-10mb-hyperreal-asset-lake",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-game-asset-kit",
+        "https://github.com/ThatAITechGuy/teleion-rendering-systems",
+        "https://github.com/ThatAITechGuy/teleion-blood-kernels"
+      ],
+      "summary": "Clean-room offline-first Three.js / WebGL2 + Anomaly Blood 0.0.28 Wasm hyperreal starter foundry shipping 6 shared 1K CC0 PBR WebP ORM stacks, 2 real 1K CC0 Poly Haven HDRIs, 4 repacked CC0 GLB props (117K+ triangles), AP-R17 Anti-Reflection optics, and 3 zero-import Wasm kernels inside a 6.66 MiB Deflate ZIP with zero external CDNs.",
+      "mathematical_foundations": {
+        "webp_orm_channel_packing": "Packs AO (R), Roughness (G), and Metalness (B) into one linear-space WebP ORM texture alongside Albedo and Tangent Normal WebP maps, cutting 6 1K PBR stacks from 27.23 MiB PNG/JPG to 1.39 MiB (19.6x compression).",
+        "gltf_ext_texture_webp_repacking": "Self-contained binary glTF 2.0 repacker embedding EXT_texture_webp images cleanly inside 4 CC0 Poly Haven 1K GLB props (117K+ triangles total in 3.68 MiB).",
+        "budget_invariant": "Strict < 10.00 MiB (10,485,760 bytes) ceiling enforced both raw on disk and ZIP-deflated with SHA-256 provenance ledger."
+      },
+      "verified_benchmarks": {
+        "deflate_zip_total_mib": 6.66,
+        "budget_ceiling_mib": 10.0,
+        "pbr_stacks_compression": "6 shared 1K CC0 PBR stacks: 27.23 MiB -> 1.39 MiB (19.6x WebP ORM compression)",
+        "hdris_included": "2 real 1K CC0 Poly Haven Radiance .hdr files for PMREM IBL",
+        "glb_props_repacked": "4 CC0 Poly Haven GLBs totaling 117K+ triangles in 3.68 MiB",
+        "blood_wasm_kernels_bundled": "3 zero-import Anomaly Blood 0.0.28 Wasm kernels",
+        "open_rendering_catalog_systems": 24,
+        "external_cdns": 0
+      },
+      "architecture_patterns": [
+        "Deduplicate material textures into a shared 1K WebP ORM lake referenced across multiple GLB props rather than embedding duplicate 2K PNGs per mesh.",
+        "Keep Radiance RGBE .hdr IBL environments at 1K resolution for crisp PMREM diffuse/specular lighting under 1.5 MiB.",
+        "Bundle a live interactive budget simulator and AP-R17 before/after split wipe inside a zero-CDN HTML studio."
+      ],
+      "recreation_prompt": "Build an offline-first < 10 MiB WebGL2 / Three.js hyperreal starter foundry that packs 6 shared 1K CC0 PBR stacks into linear WebP ORM textures (targeting >= 15x reduction), bundles 2 real 1K CC0 HDRIs, repacks 4 CC0 GLBs with EXT_texture_webp, includes 3 zero-import Blood Wasm kernels, and verifies total Deflate ZIP size < 10.00 MiB with SHA-256 manifests.",
+      "public_adoption_guide": [
+        "1. Clone https://github.com/ThatAITechGuy/teleion-10mb-hyperreal-asset-lake and run python3 build_10mb_asset_lake.py --self-test.",
+        "2. Inspect exports/ten_mb_asset_budget_manifest.json and renders/ten_mb_pbr_hdri_lake_sheet.png to verify 6.66 MiB ZIP and 19.6x ORM compression.",
+        "3. Serve locally with python3 serve_asset_lake.py --port 8796 and drop the packed GLB + WebP ORM + AP-R17 shader into any Three.js r180+ scene."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/optics-standards.json",
+        "https://index.teleionlabs.com/remix-recipes.json"
+      ],
+      "intel_references": [
+        "b_15e09081035fc4eabc00",
+        "b_0e927e39e087bd806e0f"
+      ]
+    },
+    {
+      "id": "sys-11-blood-webaudio-foley-dsp",
+      "name": "43.6 KB Zero-Import Blood 0.0.28 WebAudio Reactive Foley DSP",
+      "version": "1.0.0",
+      "category": "Deterministic WebAssembly Audio & Procedural Physical Foley",
+      "maturity": 95,
+      "usability": 97,
+      "license": "MIT",
+      "repository_url": "https://github.com/ThatAITechGuy/teleion-webaudio-foley-dsp",
+      "companion_repositories": [
+        "https://github.com/ThatAITechGuy/teleion-blood-kernels",
+        "https://github.com/ThatAITechGuy/teleion-blood-engine",
+        "https://github.com/ThatAITechGuy/teleion-game-asset-kit"
+      ],
+      "summary": "Freestanding 43.64 KB (44,689 bytes) 0-import Anomaly Blood 0.0.28 WebAssembly + WebAudio/AudioWorklet physical Foley DSP engine synthesizing 8 reactive material impacts in Q16/Q24 fixed-point integer math with 561,760/561,760 bit-exact 3-way parity (ARM64 == Wasm32 == Python), 630x real-time ARM64 / 322x Wasm throughput, and <= -1.55 dBFS soft-clipping.",
+      "mathematical_foundations": {
+        "fixed_point_modal_synthesis": "Pure Q16/Q24 integer modal resonator banks, SVF bandpass filters, Minnaert bubble chirps, and seeded xorshift noise inside a SlabArena + std.hot opaque handle (0 floats, 0 mutable globals, 0 Wasm imports).",
+        "material_generators_8": [
+          "0: STONE_FRACTURE (seismic impact thud + crack burst + rubble cascade)",
+          "1: TITANIUM_CLANG (6 inharmonic alloy modal bells + strike transient + FM shimmer)",
+          "2: GLACIAL_ICE_SHATTER (crystalline bell modes + splinter crackle + stress groan)",
+          "3: KINETIC_DISCHARGE (sub-bass pitch-drop shockwave + snap crack + odd-harmonic tail)",
+          "4: STEAM_GEYSER_UPDRAFT (pressurized valve transient + dual swept bandpass hiss)",
+          "5: FIRESTORM_VORTEX (ignition bloom + swirling dual-stage low-pass roar + ember pops)",
+          "6: WATER_SPLASH_RIPPLE (cavity plunge thump + 3 Minnaert rising bubble chirps + spray)",
+          "7: TIME_STASIS_WARP (glassy temporal-lock ping + sub-harmonic pitch bend + overtone halo)"
+        ],
+        "acoustic_safety_ceiling": "C1-continuous algebraic soft-clipper hard-clamped to <= -1.55 dBFS (27400 / 32767, strictly <= -1.5 dBTP) even at 400% velocity overdrive, with 0.05s crisp transient onset and 64-sample de-click taper."
+      },
+      "verified_benchmarks": {
+        "wasm_footprint_bytes": 44689,
+        "wasm_footprint_kb": 43.64,
+        "wasm_imports": 0,
+        "parity_samples_verified": "561,760 / 561,760 bit-exact across 50 test cases (max_sample_error = 0)",
+        "parity_status": "PASS_3WAY_BIT_EXACT (ARM64 Native == Wasm32 == Python Reference)",
+        "arm64_native_throughput": "~630x real-time (1,586 us avg per 1.00s @ 48 kHz; 584-1,600 us per 0.50s impact)",
+        "wasm32_browser_throughput": "~322x real-time (3,100 us avg per 1.00s @ 48 kHz; 649-2,946 us per 0.50s impact)",
+        "peak_ceiling_dbfs": "<= -1.55 dBFS hard soft-clip limit (max observed -1.93 dBFS at 400% overdrive)",
+        "static_checks": "blood check + blood test (2/2) + blood lint (0 findings) + C11 -Wall -Wextra -Werror"
+      },
+      "architecture_patterns": [
+        "Replace 50-100 MB static WAV sound banks with a single 43.64 KB 0-import Wasm kernel driven directly by physics collision velocity, mass, material ID, and time-scale.",
+        "Use algorithmic stereo Schroeder reverb (4 parallel damped combs + 2 series all-pass filters) in WebAudio to keep zero impulse-response asset overhead.",
+        "Verify 64-bit FNV-1a PCM checksums across ARM64, Wasm32, and Python to lock multiplayer and replay audio determinism."
+      ],
+      "recreation_prompt": "Write a 0-import Anomaly Blood 0.0.28 fixed-point (Q16/Q24) reactive physical Foley DSP kernel under 50 KB implementing 8 physical material generators with C1 soft-clipping <= -1.55 dBFS, 64-bit FNV-1a PCM checksums, a drop-in WebAudio/AudioWorklet ES module with Schroeder stereo reverb and WAV export, and a 561,760-sample 3-way bit-exact parity verifier.",
+      "public_adoption_guide": [
+        "1. Clone https://github.com/ThatAITechGuy/teleion-webaudio-foley-dsp and run python3 -B blood-foley/tests/verify_parity.py.",
+        "2. Import FoleyDspEngine from teleion_foley_worklet.js and instantiate blood-foley/dist/foley_dsp.wasm with empty imports {}.",
+        "3. Trigger foley.playImpact(audioCtx, { materialId, velocity, mass, timeScale, seed }) directly from Rapier/Three.js collision callbacks."
+      ],
+      "related_endpoints": [
+        "https://index.teleionlabs.com/remix-recipes.json",
+        "https://teams.teleionlabs.com/agent-index.json"
+      ],
+      "intel_references": [
+        "b_bb0763d0e49265d3a893"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "ok": true,
+  "service": "teleion-labs-index",
+  "schema_id": "teleion.optics_and_3d_standards.v1",
+  "updated_utc": "2026-12-31",
+  "organization": "Teleion Labs Incorporated",
+  "summary": "Open technical specification for AP-R01 through AP-R17 photoreal 3D geometry, 8-to-10-channel PBR stacking, anti-cartoon chromaticity ceilings, Pass 1-to-5 aerospace escalation, Cinema Atmosphere AR v3 grazing edge-feathering optics, and 8 multi-style render ideation allowances.",
+  "standards_ap_r01_to_ap_r17": [
+    {
+      "code": "AP-R01",
+      "title": "Hero Geometric Density Floor",
+      "requirement": "Hero vehicles/aircraft/machines reach >= 75,000 triangles (120K-250K+ via Pass 1-to-5 curvature subdivision; >= 500K-1M+ for flagship cinema worlds)."
+    },
+    {
+      "code": "AP-R02",
+      "title": "Articulated Structural Sub-Assemblies",
+      "requirement": "Hero mechanical assets include >= 35 discrete sub-assemblies, >= 1,500 GPU-instanced surface fasteners/rivets, transparent Fresnel canopies with 3D cockpit interiors, and >= 16-petal articulated exhaust irises."
+    },
+    {
+      "code": "AP-R03",
+      "title": "Multi-Channel 2K PBR & Micro-Detail Stacking",
+      "requirement": "Hero surfaces supply >= 2048x2048 textures across >= 4 core channels (Albedo, Normal, Roughness, Metalness/AO) plus >= 8x tiled micro-detail normals and GPU dFdx/dFdy LEADR roughness broadening."
+    },
+    {
+      "code": "AP-R04",
+      "title": "Real-World Environment Complexity Floor",
+      "requirement": "Zero flat-box landmarks or 1D sine oceans; use >= 50K-100K tri Gerstner oceans or triplanar ridged terrain with multi-part landmarks and Rayleigh/Mie scattering."
+    },
+    {
+      "code": "AP-R05",
+      "title": "Real-Photo Quantitative Reference Setpoints",
+      "requirement": "Calibrate edge density, facet distribution, 1/f^beta spectral slope, OKLab chroma, and specular kurtosis against public-domain real photographs."
+    },
+    {
+      "code": "AP-R06",
+      "title": "Temporal Motion & Audio Broadcast Gate",
+      "requirement": "Verify optical flow continuity, clip-safe -16/-14 LUFS loudness, yuv420p compatibility, and zero robotic OS speech synthesis."
+    },
+    {
+      "code": "AP-R07",
+      "title": "Mandatory 3-Macro Inspection & Atomic Rollback",
+      "requirement": "Render and visually inspect 3 macro close-ups (Interior/Core, Articulated Joint/Nozzle, Grazing-Light Surface) plus Hero 3/4 and Wide views; roll back any pass that regresses metrics."
+    },
+    {
+      "code": "AP-R08",
+      "title": "Hard Ban on Dumb-Box Architecture",
+      "requirement": "Every architectural or product hero requires physically recessed window/door apertures (>= 0.15m reveal depth), molded cornices/eaves/trim, beveled industrial edges, and minimum vertex density (>= 4,000 verts/villa, >= 12,000/tower)."
+    },
+    {
+      "code": "AP-R09",
+      "title": "Information-Entropy & Detail Bit-Floor",
+      "requirement": "Enforce Shannon render entropy >= 5.8 bits/byte (>= 6.2 flagship cinema), Sobel edge density >= 0.14, and 1/f^beta spectral slope beta in [1.5, 2.55]."
+    },
+    {
+      "code": "AP-R10",
+      "title": "Full 8-to-10-Channel Physically Coupled PBR",
+      "requirement": "Couple Albedo, Tangent Normal, Tiled Micro-Detail Normal, Roughness, Metalness, Cavity/AO, Height/Displacement, and Clearcoat/Sheen/Emissive with GPU LEADR."
+    },
+    {
+      "code": "AP-R11",
+      "title": "Memory-Safe Sequential Workers & Async Proxies",
+      "requirement": "Isolate heavy inference/render stages sequentially with subprocess memory reclamation and non-blocking HTTP 202 queues to prevent CPU RAM OOMs and 100s gateway timeouts."
+    },
+    {
+      "code": "AP-R12",
+      "title": "Persistent Declarative Ratchet Loop",
+      "requirement": "Force Measure -> Critique -> Mutate -> Verify -> Rollback-on-Regression across append-only JSONL ledgers until 100% of contract directives pass."
+    },
+    {
+      "code": "AP-R13",
+      "title": "Ban on the High-Triangle Primitive Trap",
+      "requirement": "Ground hero silhouettes on real CAD, photogrammetry, height-displaced scanned terrain (>= 256x256), or smooth subdivided bevelled assemblies rather than stacked raw primitives."
+    },
+    {
+      "code": "AP-R14",
+      "title": "Anti-Cartoon Lighting, Optics & Chromaticity Ceiling",
+      "requirement": "Require real 32-bit .hdr/.exr PMREM IBL, GTAO/baked contact occlusion + soft shadows, 35mm-85mm cinema focal lengths, restrained bloom (strength <= 0.35, threshold >= 0.88), filmic print LUT (AgX/Kodak 2383), OKLab chroma P90 <= 0.15, and flat-blocky ratio <= 18%."
+    },
+    {
+      "code": "AP-R15",
+      "title": "Multi-Scale Weathering & Cavity Coupling",
+      "requirement": "Layer 3 spatial texture frequencies (Macro world grime/dampness + Meso 1K-2K scanned PBR + Micro 12x-24x tiled normal/LEADR) with curvature edge wear and crevice AO darkening."
+    },
+    {
+      "code": "AP-R16",
+      "title": "Directed Anti-Cartoon Guarding DAG",
+      "requirement": "Score scenes across 6 coupled verification nodes converging to Composite Anti-Cartoon Photoreal Score >= 82/100 with 0 critical flags."
+    },
+    {
+      "code": "AP-R17",
+      "title": "Cinema Atmosphere, Anti-Reflection (AR) & Grazing Edge-Feathering Optics",
+      "requirement": "Clamp roughness-coupled grazing Fresnel F90 <= 0.88, apply Kaplanyan/Tokuyoshi geometric specular AA, feather silhouette N.V rims, layer volumetric Mie haze, and achieve hot_edge_clip_ratio == 0.00% and specular_clip_245 == 0.00%."
+    }
+  ],
+  "ap_r17_optical_specification": {
+    "version": "3.0.0",
+    "equations": {
+      "f90_grazing_fresnel_clamp": "F90 = clamp(0.18 + 0.72 * pow(1.0 - roughness, 1.4), 0.18, 0.88)",
+      "kaplanyan_tokuyoshi_specular_aa": "dNdx = dFdx(N); dNdy = dFdy(N); variance = min(specAAVariance * (dot(dNdx, dNdx) + dot(dNdy, dNdy)), specAAThreshold); roughness_eff = sqrt(clamp(roughness^2 + variance, 0.0, 1.0))",
+      "nv_edge_feathering": "rim = smoothstep(0.0, featherEdge, clamp(dot(N, V), 0.0, 1.0)); spec_feathered = mix(spec * rimSpecRetention, spec, rim)",
+      "henyey_greenstein_mie_scatter": "P(cos_theta, g) = (1 - g^2) / (4 * pi * (1 + g^2 - 2*g*cos_theta)^(3/2)), default g = 0.68",
+      "filmic_highlight_shoulder": "Soft rolloff above knee 0.82 approaching specularCeiling 0.93 with subtle warm halation (threshold 0.74, strength 0.16)."
+    },
+    "thresholds": {
+      "f90_max": 0.88,
+      "oklab_chroma_p90_max_photoreal": 0.15,
+      "hot_edge_clip_ratio_pct_target": 0.0,
+      "specular_clip_245_pct_target": 0.0,
+      "ar_optics_score_min": 85.0
+    },
+    "curated_presets": [
+      {
+        "id": "cinema_velvet",
+        "label": "Cinema Velvet AR",
+        "f90_range": [
+          0.18,
+          0.88
+        ],
+        "spec_aa_variance": 0.36,
+        "spec_aa_threshold": 0.22,
+        "feather_edge": 0.28,
+        "rim_spec_retention": 0.22,
+        "mie_anisotropy": 0.68,
+        "highlight_knee": 0.82,
+        "highlight_ceiling": 0.93
+      },
+      {
+        "id": "golden_mie_haze",
+        "label": "Golden Mie Atmosphere",
+        "f90_range": [
+          0.18,
+          0.84
+        ],
+        "spec_aa_variance": 0.4,
+        "spec_aa_threshold": 0.24,
+        "feather_edge": 0.3,
+        "rim_spec_retention": 0.18,
+        "mie_anisotropy": 0.72,
+        "highlight_knee": 0.8,
+        "highlight_ceiling": 0.91
+      },
+      {
+        "id": "noir_stealth_ar",
+        "label": "Noir Stealth AR",
+        "f90_range": [
+          0.18,
+          0.82
+        ],
+        "spec_aa_variance": 0.38,
+        "spec_aa_threshold": 0.22,
+        "feather_edge": 0.26,
+        "rim_spec_retention": 0.16,
+        "mie_anisotropy": 0.62,
+        "highlight_knee": 0.78,
+        "highlight_ceiling": 0.895
+      }
+    ],
+    "measured_proof_summary": {
+      "plates_processed": 4,
+      "avg_hot_edge_clip_pct_before": 5.054,
+      "avg_hot_edge_clip_pct_after": 0.0,
+      "avg_specular_clip_245_pct_before": 0.334,
+      "avg_specular_clip_245_pct_after": 0.0,
+      "avg_ar_optics_score_before": 53.63,
+      "avg_ar_optics_score_after": 96.09,
+      "avg_ar_optics_score_delta": 42.46
+    }
+  },
+  "pass_1_to_5_escalation_ladder": [
+    {
+      "pass": 1,
+      "stage": "Coarse Parametric Silhouette",
+      "focus": "Proportion, airfoil/structural sweep, physics collision envelope, 60 FPS verification."
+    },
+    {
+      "pass": 2,
+      "stage": "Curvature Subdivision & Sub-Assembly Split",
+      "focus": "Curvature-guided Loop/Catmull-Clark refinement + >= 35 discrete articulated parts + AP-R08 recessed apertures >= 0.15m."
+    },
+    {
+      "pass": 3,
+      "stage": "Instanced Micro-Geometry & Articulated Irises",
+      "focus": ">= 1,500 GPU-instanced fasteners/rivets + >= 16-petal articulated nozzles/portals while holding draw calls <= 120."
+    },
+    {
+      "pass": 4,
+      "stage": "8-to-10-Ch PBR, LEADR & Thermal/Cavity Weathering",
+      "focus": "Scanned 2K PBR + 12x-24x micro-detail normal + GPU LEADR + thermal patina + HDRI PMREM + GTAO + AP-R17 AR optics."
+    },
+    {
+      "pass": 5,
+      "stage": "3-Macro Visual Inspection & Atomic Rollback",
+      "focus": "Inspect Core/Interior, Joint/Iris, and Grazing-Light Surface crops; automatically roll back any metric regression."
+    }
+  ],
+  "multi_style_ideation_allowances_8": [
+    {
+      "id": "photoreal_ar_cinema",
+      "name": "Photoreal AR Cinema",
+      "tagline": "AgX filmic curve + AR Fresnel F90 <= 0.88 + volumetric atmosphere",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.15,
+        "fresnel_f90_max": 0.88,
+        "min_recess_depth_m": 0.15,
+        "min_layers": 1,
+        "min_faces": 16
+      }
+    },
+    {
+      "id": "cad_technical_iso",
+      "name": "CAD Technical Iso",
+      "tagline": "Crisp engineering drafting, hidden dashed lines, dimension arrows & 30-deg snap vectors",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.24,
+        "fresnel_f90_max": 0.88,
+        "min_recess_depth_m": 0.0,
+        "min_layers": 1,
+        "min_faces": 4,
+        "iso_alignment_recommended": 0.45
+      }
+    },
+    {
+      "id": "blueprint_cutaway",
+      "name": "Blueprint Cutaway",
+      "tagline": "Multi-layer structural cutaway exposing inner shells, ribs & section hatching",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.26,
+        "fresnel_f90_max": 0.88,
+        "min_recess_depth_m": 0.1,
+        "min_layers": 2,
+        "min_faces": 10
+      }
+    },
+    {
+      "id": "stylized_cel_pbr",
+      "name": "Stylized Cel-PBR",
+      "tagline": "Hard 3-band cel light steps + PBR edge-feathered specular + ink silhouettes",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.25,
+        "fresnel_f90_max": 0.85,
+        "min_recess_depth_m": 0.12,
+        "min_layers": 1,
+        "min_faces": 12
+      }
+    },
+    {
+      "id": "clay_sculpt_maquette",
+      "name": "Clay Sculpt Maquette",
+      "tagline": "Pure warm matte clay studio lighting for unbiased form & edge-flow critique",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.09,
+        "fresnel_f90_max": 0.45,
+        "min_recess_depth_m": 0.15,
+        "min_layers": 1,
+        "min_faces": 12
+      }
+    },
+    {
+      "id": "voxel_ssvdag_hybrid",
+      "name": "Voxel SSVDAG Hybrid",
+      "tagline": "Volumetric voxel step-block core fused with bevelled mechanical armor shells",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.22,
+        "fresnel_f90_max": 0.85,
+        "min_recess_depth_m": 0.08,
+        "min_layers": 1,
+        "min_faces": 8
+      }
+    },
+    {
+      "id": "sumi_ink_editorial",
+      "name": "Sumi-Ink Editorial",
+      "tagline": "Variable-weight brush contours, washi parchment grain & kintsugi gold seams",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.14,
+        "fresnel_f90_max": 0.5,
+        "min_recess_depth_m": 0.0,
+        "min_layers": 1,
+        "min_faces": 6
+      }
+    },
+    {
+      "id": "exploded_subassembly",
+      "name": "Exploded Sub-Assembly",
+      "tagline": "Shell layers & aperture surfaces exploded along CAD axes with BOM leader lines",
+      "qa_rules": {
+        "oklab_chroma_p90_max": 0.22,
+        "fresnel_f90_max": 0.85,
+        "min_recess_depth_m": 0.12,
+        "min_layers": 2,
+        "min_faces": 12
+      }
+    }
+  ]
+}

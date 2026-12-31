@@ -1,0 +1,560 @@
+{
+  "ok": true,
+  "service": "teleion-labs-index",
+  "schema_id": "teleion.remix_recipes.v1",
+  "release_version": "2.1.0",
+  "updated_utc": "2026-12-31",
+  "organization": "Teleion Labs Incorporated",
+  "summary": "10 zero-placeholder, runnable multi-step typed pipeline remix chains (5 Developer/3D/Wasm/Agent chains + 5 Non-Engineer SMB & Cross-Team workflows with bilingual es/tl summaries), measured MB/ms/$/mo savings, and live intel.teleionlabs.com graph edge kinds.",
+  "edge_kinds_supported": [
+    "transforms_to",
+    "replaces_cheaper",
+    "compiles_to",
+    "scaffolds",
+    "compatible_with"
+  ],
+  "recipes_count": 10,
+  "audience_breakdown": {
+    "developer": 5,
+    "smb_non_engineer": 5
+  },
+  "recipes": [
+    {
+      "id": "remix-01-10mb-hyperreal-browser-game-pack",
+      "title": "10 MB Hyperreal Browser Game Pack",
+      "audience": "developer",
+      "edge_chain": [
+        {
+          "from": "Poly Haven CC0 1K/2K PNG PBR",
+          "kind": "transforms_to",
+          "to": "WebP ORM 19.6x Shared Texture Lake"
+        },
+        {
+          "from": "CC0 glTF/GLB Props",
+          "kind": "transforms_to",
+          "to": "EXT_texture_webp Repacked GLB (117K+ tris, 3.68 MiB)"
+        },
+        {
+          "from": "10 MB Offline Asset Lake",
+          "kind": "compatible_with",
+          "to": "Three.js r180+ AP-R17 AR Atmosphere v3"
+        },
+        {
+          "from": "6.66 MiB Deflate ZIP Starter",
+          "kind": "scaffolds",
+          "to": "Zero-CDN Playable WebGL2 Sandbox on share.teleionlabs.com"
+        }
+      ],
+      "input_types": [
+        "image/png",
+        "image/jpeg",
+        "image/vnd.radiance",
+        "model/gltf-binary"
+      ],
+      "output_types": [
+        "image/webp",
+        "model/gltf-binary",
+        "application/zip",
+        "text/html"
+      ],
+      "measured_savings": {
+        "summary": "27.23 MiB -> 1.39 MiB across 6 shared 1K PBR stacks (19.6x compression); complete starter kit ships in 6.66 MiB Deflate ZIP (< 10 MiB) with 0 external CDNs and hot-edge glare cut 5.05% -> 0.00%.",
+        "size_saved_mb": 25.84,
+        "latency_delta_ms": -420,
+        "monthly_cost_saved_usd": 49
+      },
+      "steps": [
+        "1. Clone teleion-10mb-hyperreal-asset-lake and discover or fetch CC0 Poly Haven 1K PBR stacks, 2 Radiance .hdr IBLs, and 4 CC0 GLB meshes.",
+        "2. Run pack_pbr_to_webp_orm() and the binary glTF EXT_texture_webp repacker via build_10mb_asset_lake.py --self-test to compress 27.23 MiB -> 1.39 MiB (6.66 MiB total ZIP).",
+        "3. Attach AP-R17 roughness-coupled F90 <= 0.88 clamping and Kaplanyan/Tokuyoshi specular AA from teleion-creative-optics-and-studio-blueprints.",
+        "4. Launch serve_asset_lake.py locally or publish the single < 10 MiB zero-CDN drop to share.teleionlabs.com."
+      ],
+      "runnable_command": "git clone --depth 1 https://github.com/ThatAITechGuy/teleion-10mb-hyperreal-asset-lake.git && cd teleion-10mb-hyperreal-asset-lake && python3 build_10mb_asset_lake.py --self-test && python3 serve_asset_lake.py --self-test",
+      "source_urls": [
+        "https://github.com/ThatAITechGuy/teleion-10mb-hyperreal-asset-lake",
+        "https://github.com/ThatAITechGuy/teleion-creative-optics-and-studio-blueprints",
+        "https://index.teleionlabs.com/optics-standards.json",
+        "https://share.teleionlabs.com/"
+      ],
+      "bilingual_summary": {
+        "es": "Empaqueta texturas PBR CC0 a WebP ORM (19.6x menos peso) y modelos GLB con optica AP-R17 en un kit web offline de solo 6.66 MiB sin CDNs externos.",
+        "tl": "I-compress ang mga CC0 PBR texture sa WebP ORM (19.6x mas maliit) at GLB props na may AP-R17 optics sa isang 6.66 MiB offline WebGL2 kit na walang external CDN."
+      }
+    },
+    {
+      "id": "remix-02-43kb-blood-webaudio-foley-pipeline",
+      "title": "43.6 KB Deterministic WebAudio Foley Pipeline",
+      "audience": "developer",
+      "edge_chain": [
+        {
+          "from": "Anomaly Blood 0.0.28 Q16/Q24 DSP Source",
+          "kind": "compiles_to",
+          "to": "43.64 KB (44,689 B) 0-Import Wasm32 Kernel"
+        },
+        {
+          "from": "foley_dsp.wasm",
+          "kind": "compatible_with",
+          "to": "WebAudio AudioWorklet + Schroeder Stereo Reverb"
+        },
+        {
+          "from": "43.64 KB Procedural Physical Foley",
+          "kind": "replaces_cheaper",
+          "to": "80 MB Static Uncompressed WAV Sound Packs"
+        }
+      ],
+      "input_types": [
+        "text/x-blood",
+        "application/json"
+      ],
+      "output_types": [
+        "application/wasm",
+        "audio/wav",
+        "application/javascript"
+      ],
+      "measured_savings": {
+        "summary": "Replaces ~80 MB static WAV sound banks with a 43.64 KB (44,689 B) 0-import Wasm kernel (1,877x smaller), running at 630x real-time ARM64 / 322x Wasm with 561,760/561,760 bit-exact samples and <= -1.55 dBFS ceiling.",
+        "size_saved_mb": 79.96,
+        "latency_delta_ms": -180,
+        "monthly_cost_saved_usd": 35
+      },
+      "steps": [
+        "1. Clone teleion-webaudio-foley-dsp and verify the prebuilt 44,689 B 0-import Wasm kernel or rebuild from pure Anomaly Blood 0.0.28.",
+        "2. Run verify_parity.py to confirm 561,760/561,760 bit-exact parity across ARM64 native, Wasm32, and Python reference with peak <= -1.55 dBFS.",
+        "3. Import FoleyDspEngine from teleion_foley_worklet.js and wire collision velocity, mass, time-scale, and material ID (0..7) straight into playImpact()."
+      ],
+      "runnable_command": "git clone --depth 1 https://github.com/ThatAITechGuy/teleion-webaudio-foley-dsp.git && cd teleion-webaudio-foley-dsp && python3 -B blood-foley/tests/verify_parity.py && python3 -B serve_foley_studio.py --self-test",
+      "source_urls": [
+        "https://github.com/ThatAITechGuy/teleion-webaudio-foley-dsp",
+        "https://github.com/ThatAITechGuy/teleion-blood-kernels",
+        "https://index.teleionlabs.com/systems.json"
+      ],
+      "bilingual_summary": {
+        "es": "Reemplaza paquetes WAV de 80 MB por un kernel Wasm Blood de 43.6 KB sin importaciones con 8 materiales fisicos, paridad bit a bit y limite seguro de -1.55 dBFS.",
+        "tl": "Palitan ang 80 MB na static WAV pack ng 43.6 KB na 0-import Blood Wasm DSP kernel na may 8 material impact generator, bit-exact parity, at ligtas na -1.55 dBFS peak."
+      }
+    },
+    {
+      "id": "remix-03-recursive-recurrent-3d-realism-upgrade",
+      "title": "Recursive + Recurrent 3D Realism Auto-Upgrade",
+      "audience": "developer",
+      "edge_chain": [
+        {
+          "from": "Raw Pass-1 3D Scene Genome",
+          "kind": "transforms_to",
+          "to": "Zero-Crate Rust GGX PBR Render + 4->16 Spatial Quadtree"
+        },
+        {
+          "from": "7-Facet Pixel Critic (FFT + OKLab + AP-R17)",
+          "kind": "compatible_with",
+          "to": "Geometric-Veto Atomic Rollback Council"
+        },
+        {
+          "from": "7x12 Broyden Recurrent Jacobian h_t",
+          "kind": "transforms_to",
+          "to": "Cross-Flagship Accelerated Photoreal Convergence"
+        }
+      ],
+      "input_types": [
+        "application/json",
+        "text/x-rust"
+      ],
+      "output_types": [
+        "image/png",
+        "application/x-ndjson",
+        "text/html"
+      ],
+      "measured_savings": {
+        "summary": "Cuts passes-to-80 from 4 -> 2 on Flagship 2 (+4.62 Pass-2 Geo-Veto) and passes-to-85 from 5 -> 2 on Flagship 3 (+6.73 Pass-2 Geo-Veto) while catching 6/6 regressions automatically with 0 external crates.",
+        "size_saved_mb": 120.0,
+        "latency_delta_ms": -6500,
+        "monthly_cost_saved_usd": 120
+      },
+      "steps": [
+        "1. Compile realism-rt-rs/src/main.rs into teleion-realism-rt-rs with rustc -O -D warnings (0 external crates, 0 warnings).",
+        "2. Execute self-test and run-all across all 3 raytraced flagships + 9 zoomed 2x2 SSAA macro cameras to learn the 7x12 Broyden Jacobian.",
+        "3. Verify all 6 Geometric-Veto atomic rollbacks in data/recurrent_realism_ledger.jsonl and inspect the 4 composed PNG proof sheets."
+      ],
+      "runnable_command": "git clone --depth 1 https://github.com/ThatAITechGuy/teleion-recursive-3d-realism-loop.git && cd teleion-recursive-3d-realism-loop && rustc --edition 2021 -C opt-level=3 -C lto=thin -D warnings realism-rt-rs/src/main.rs -o ./teleion-realism-rt-rs && ./teleion-realism-rt-rs self-test",
+      "source_urls": [
+        "https://github.com/ThatAITechGuy/teleion-recursive-3d-realism-loop",
+        "https://github.com/ThatAITechGuy/teleion-realism-loops",
+        "https://github.com/ThatAITechGuy/teleion-physical-realism-lab",
+        "https://index.teleionlabs.com/optics-standards.json"
+      ],
+      "bilingual_summary": {
+        "es": "Eleva escenas 3D automaticamente con raytracing Rust sin dependencias, cuadricula espacial 4->16, reversion atomica Geometric-Veto y transferencia recurrente Broyden 7x12.",
+        "tl": "Awtomatikong pinapaganda ang 3D renders gamit ang zero-crate Rust raytracer, 4->16 spatial quadtree, Geometric-Veto rollback, at 7x12 Broyden recurrent transfer learning."
+      }
+    },
+    {
+      "id": "remix-04-zero-bloat-pre-push-secret-policy-gate",
+      "title": "Zero-Bloat Pre-Push Secret & Policy Gate",
+      "audience": "developer",
+      "edge_chain": [
+        {
+          "from": "Local Git Repository",
+          "kind": "transforms_to",
+          "to": "133 ms Zero-Crate Rust Multi-Thread Secret/Path/CDN Scan"
+        },
+        {
+          "from": "7-Channel Scan Evidence",
+          "kind": "compiles_to",
+          "to": "39.0 KB 0-Import Blood Wasm Policy & 256-Task Auction Verdict"
+        },
+        {
+          "from": "Zero-Crate Rust + Blood Policy Gate",
+          "kind": "replaces_cheaper",
+          "to": "SaaS Cloud Secret Scanners ($49-$200/mo)"
+        },
+        {
+          "from": "PASS (0 BLOCK / 0 WARN) Receipt",
+          "kind": "scaffolds",
+          "to": "Safe Public GitHub & git.teleionlabs.com Push"
+        }
+      ],
+      "input_types": [
+        "inode/directory",
+        "text/plain"
+      ],
+      "output_types": [
+        "application/json",
+        "application/wasm"
+      ],
+      "measured_savings": {
+        "summary": "43.4x faster than pure-Python scanning (~133 ms multi-repo scan), 39.0 KB 0-import policy Wasm (7.11 us ARM64 / 12.18 us Wasm), replacing $49-$200/mo cloud secret-scanning seats.",
+        "size_saved_mb": 45.0,
+        "latency_delta_ms": -5600,
+        "monthly_cost_saved_usd": 99
+      },
+      "steps": [
+        "1. Clone teleion-infra-core and build the zero-crate Rust CLI via ./teleion-infra-rs/build_rs.sh.",
+        "2. Verify 3-way bit-exact parity of the 39.0 KB Blood 0.0.28 policy/auction Wasm kernel via blood-policy/tests/verify_parity.py.",
+        "3. Run teleion-infra-rs sanitize . --strict-paths --json and sentinel --json before every public git push or artifact drop."
+      ],
+      "runnable_command": "git clone --depth 1 https://github.com/ThatAITechGuy/teleion-infra-core.git && cd teleion-infra-core && ./teleion-infra-rs/build_rs.sh && ./teleion-infra-rs/target/release/teleion-infra-rs self-test --json && ./teleion-infra-rs/target/release/teleion-infra-rs sanitize . --strict-paths --json",
+      "source_urls": [
+        "https://github.com/ThatAITechGuy/teleion-infra-core",
+        "https://index.teleionlabs.com/systems.json",
+        "https://git.teleionlabs.com/_pages"
+      ],
+      "bilingual_summary": {
+        "es": "Audita secretos, rutas privadas y CDNs externos en ~133 ms con Rust sin dependencias y un kernel Wasm de 39 KB antes de publicar cualquier repositorio.",
+        "tl": "I-scan ang mga secret, home path, at external CDN sa loob ng ~133 ms gamit ang zero-dep Rust at 39 KB Blood Wasm bago mag-push sa pampublikong GitHub."
+      }
+    },
+    {
+      "id": "remix-05-anti-collapse-multivector-discovery",
+      "title": "Anti-Collapse Multi-Vector Knowledge Discovery",
+      "audience": "developer",
+      "edge_chain": [
+        {
+          "from": "Local Markdown/JSON Knowledge Corpus",
+          "kind": "transforms_to",
+          "to": "36D+4PCA OmniGraph + 64D L2-Norm Vectors (.vecbin)"
+        },
+        {
+          "from": ".vecbin Matrix",
+          "kind": "compatible_with",
+          "to": "39.2 KB 0-Import Blood Wasm 7-Regime Scorer (< 1.5 ms)"
+        },
+        {
+          "from": "Ranked L8-L12 Emergent Edges",
+          "kind": "transforms_to",
+          "to": "12.37B+ Multilingual V7 Spintax Interrogation Prompts"
+        }
+      ],
+      "input_types": [
+        "application/json",
+        "text/markdown"
+      ],
+      "output_types": [
+        "application/octet-stream",
+        "application/json",
+        "application/wasm"
+      ],
+      "measured_savings": {
+        "summary": "Scores 3,537 x 36D nodes in 0.173-0.867 ms ARM64 / 0.190-1.469 ms Wasm inside a 39.2 KB 0-import binary with 1.000 factual invariance across 6 languages, eliminating hosted vector DB fees.",
+        "size_saved_mb": 310.0,
+        "latency_delta_ms": -85,
+        "monthly_cost_saved_usd": 70
+      },
+      "steps": [
+        "1. Clone teleion-omnigraph-v2 and verify the 7-regime Blood Wasm scorer (Linear, Geometric-Veto, Harmonic, Power-Lp, Softmax, CRITIC x Entropy, Bayesian+PPR).",
+        "2. Index your corpus into 36D+4PCA profiles and L8-L12 emergent edges without hosted vector cloud lock-in.",
+        "3. Run the 12.37B+ multilingual spintax interrogator with V7 anti-collapse checks (Distinct-2 >= 0.72, Jaccard >= 0.55, factual invariance == 1.0)."
+      ],
+      "runnable_command": "git clone --depth 1 https://github.com/ThatAITechGuy/teleion-omnigraph-v2.git && cd teleion-omnigraph-v2 && curl -fsS https://index.teleionlabs.com/prompts.json | python3 -c \"import json,sys; d=json.load(sys.stdin); print('lenses:', len(d['epistemic_lenses_10']), 'langs:', len(d['languages_6']))\"",
+      "source_urls": [
+        "https://github.com/ThatAITechGuy/teleion-omnigraph-v2",
+        "https://github.com/ThatAITechGuy/teleion-bit-remixer",
+        "https://index.teleionlabs.com/prompts.json",
+        "https://index.teleionlabs.com/systems.json"
+      ],
+      "bilingual_summary": {
+        "es": "Combina grafos 36D+4PCA, puntuacion Wasm de 7 regimenes en menos de 1.5 ms y spintax multilingue V7 para descubrir conocimiento sin colapso repetitivo ni bases vectoriales costosas.",
+        "tl": "Pagsamahin ang 36D+4PCA OmniGraph, 39.2 KB 7-regime Wasm scorer (< 1.5 ms), at multilingual V7 spintax upang makahanap ng sagot nang walang mamahaling cloud vector DB."
+      }
+    },
+    {
+      "id": "remix-06-local-contractor-eddm-mail-blitz",
+      "title": "Local Contractor Zero-Permit Direct Mail Blitz (SMB)",
+      "audience": "smb_non_engineer",
+      "edge_chain": [
+        {
+          "from": "Neighborhood ZIP Carrier Routes",
+          "kind": "transforms_to",
+          "to": "USPS EDDM Retail Flat Mailer (~$0.26/piece, zero permit)"
+        },
+        {
+          "from": "EDDM Campaign + Bilingual ES/EN Flat-Rate Menu",
+          "kind": "replaces_cheaper",
+          "to": "Direct-Mail Agency Retainers ($1,500-$3,000/mo)"
+        },
+        {
+          "from": "Inbound Call & Unclosed Quote List",
+          "kind": "scaffolds",
+          "to": "Dead-Estimate Revival Kanban on teams.teleionlabs.com"
+        }
+      ],
+      "input_types": [
+        "text/csv",
+        "application/json"
+      ],
+      "output_types": [
+        "application/pdf",
+        "application/json",
+        "text/markdown"
+      ],
+      "measured_savings": {
+        "summary": "Cuts neighborhood direct-mail spend to ~$0.26/flat via USPS EDDM Retail (no mailing permit, no address list purchase) saving ~$1,200/mo vs agency retainers while reviving stale quotes in 1 afternoon.",
+        "size_saved_mb": 0.5,
+        "latency_delta_ms": 0,
+        "monthly_cost_saved_usd": 1200
+      },
+      "steps": [
+        "1. Pull the Local Brick-and-Mortar & EDDM starter board from teams.teleionlabs.com/templates.json and pick 2-3 carrier routes near active job sites.",
+        "2. Build a 1-page bilingual English/Spanish Good-Better-Best flat-rate service menu with clear up-front pricing and QR callback link.",
+        "3. Bundle 200-500 flats for USPS EDDM Retail drop-off (~$0.26/flat) and log every unanswered estimate from the past 90 days into the Dead-Estimate Revival Kanban column for 3-touch follow-up."
+      ],
+      "runnable_command": "curl -fsSL https://teams.teleionlabs.com/templates.json | python3 -c \"import json,sys; t=json.load(sys.stdin)['templates']; print('\\n'.join(x['id'] + ': ' + x['title'] for x in t if 'local' in x['id'] or 'eddm' in json.dumps(x).lower()))\"",
+      "source_urls": [
+        "https://teams.teleionlabs.com/templates.json",
+        "https://intel.teleionlabs.com/work.txt",
+        "https://feeds.teleionlabs.com/topics"
+      ],
+      "bilingual_summary": {
+        "es": "Envia postales locales por ruta postal con USPS EDDM (~$0.26 por pieza sin permiso) junto a un menu bilingue de precios fijos y un tablero Kanban para revivir cotizaciones pendientes.",
+        "tl": "Magpadala ng lokal na postcard gamit ang USPS EDDM Retail (~$0.26 bawat piraso, walang permit) na may malinaw na flat-rate menu at Kanban board para balikan ang mga lumang quote."
+      }
+    },
+    {
+      "id": "remix-07-truck-cab-voice-estimate-change-order-shield",
+      "title": "5:30 PM Truck-Cab Voice-to-Estimate & Change-Order Shield (SMB)",
+      "audience": "smb_non_engineer",
+      "edge_chain": [
+        {
+          "from": "2-Minute Jobsite Voice Note",
+          "kind": "transforms_to",
+          "to": "Plain-English Line-Item Scope & Exclusions"
+        },
+        {
+          "from": "Parts + Labor Cost Inputs",
+          "kind": "transforms_to",
+          "to": "Markup-vs-Margin Floor Check (Protects >= 35% Gross Margin)"
+        },
+        {
+          "from": "Approved Scope + Change-Order Clause",
+          "kind": "scaffolds",
+          "to": "Bilingual ES/TL Crew Truck SOP Checklist"
+        }
+      ],
+      "input_types": [
+        "audio/wav",
+        "text/plain"
+      ],
+      "output_types": [
+        "text/markdown",
+        "application/json"
+      ],
+      "measured_savings": {
+        "summary": "Turns 45 minutes of evening paperwork into a 5-minute truck-cab review, preventing common markup-vs-margin math leaks (50% markup = 33.3% margin, not 50%) worth $450-$1,500/mo on field trade jobs.",
+        "size_saved_mb": 2.0,
+        "latency_delta_ms": -2400000,
+        "monthly_cost_saved_usd": 650
+      },
+      "steps": [
+        "1. Record a 2-minute plain-English jobsite walkdown noting materials, crew hours, access constraints, and explicit exclusions.",
+        "2. Run the markup-vs-margin floor check (Price = Cost / (1 - TargetMargin)) so a 40% gross-margin target never accidentally gets priced at 40% markup (28.6% margin).",
+        "3. Attach a 1-sentence written change-order trigger ('Any hidden rot, code upgrade, or extra fixture requires signed price approval before work proceeds') and print the ES/TL crew checklist for the truck binder."
+      ],
+      "runnable_command": "python3 -c \"cost,margin=1400.0,0.40; price=cost/(1.0-margin); wrong=cost*(1.0+margin); print(f'Cost: ${cost:.2f} | True {int(margin*100)}% Margin Price: ${price:.2f} | Markup Trap: ${wrong:.2f} (leak: ${price-wrong:.2f})')\"",
+      "source_urls": [
+        "https://intel.teleionlabs.com/work.txt",
+        "https://teams.teleionlabs.com/templates.json",
+        "https://index.teleionlabs.com/prompts.json"
+      ],
+      "bilingual_summary": {
+        "es": "Convierte notas de voz de obra en presupuestos claros en 5 minutos, verifica margen real frente a recargo para evitar perdidas y genera listas bilingues ES/TL de ordenes de cambio.",
+        "tl": "Gawing malinaw na quote sa loob ng 5 minuto ang voice note galing sa site, i-check ang tamang gross margin laban sa markup trap, at maglabas ng bilingual ES/TL crew checklist."
+      }
+    },
+    {
+      "id": "remix-08-faceless-smb-promo-reel-neural-audio",
+      "title": "Faceless Small-Business Promo Reel with Open Neural Audio (SMB)",
+      "audience": "smb_non_engineer",
+      "edge_chain": [
+        {
+          "from": "Smartphone Product Photo + CC0 Poly Haven HDRI",
+          "kind": "transforms_to",
+          "to": "9:16 Ken Burns Showcase Clip (Frame-0 Hook)"
+        },
+        {
+          "from": "Open Neural Voice (Kokoro-82M) + Faster-Whisper",
+          "kind": "replaces_cheaper",
+          "to": "Paid Stock Voiceover & SaaS Reel Editors ($49-$149/mo)"
+        },
+        {
+          "from": "Word-Highlighted .ASS/.VTT Captions + -14 LUFS Master",
+          "kind": "compatible_with",
+          "to": "YouTube Shorts, Reels & TikTok Mobile Autoplay"
+        }
+      ],
+      "input_types": [
+        "image/jpeg",
+        "text/plain"
+      ],
+      "output_types": [
+        "video/mp4",
+        "text/vtt",
+        "audio/aac"
+      ],
+      "measured_savings": {
+        "summary": "Replaces $49-$149/mo cloud video/voice subscriptions with local open neural voice (Kokoro-82M), Faster-Whisper word-level captions, and FFmpeg -14 LUFS yuv420p mastering (zero robotic speech engines).",
+        "size_saved_mb": 18.0,
+        "latency_delta_ms": -1200,
+        "monthly_cost_saved_usd": 95
+      },
+      "steps": [
+        "1. Pull a Frame-0 (0-5s) visual hook template from index.teleionlabs.com/prompts.json so viewers see the finished result immediately on mute.",
+        "2. Generate natural narration using open-weight neural voice (Kokoro-82M or Chatterbox) and extract exact word timestamps via Faster-Whisper.",
+        "3. Master a 1080x1920 9:16 H.264 yuv420p +faststart clip normalized to -14.0 LUFS / -1.5 dBTP true peak with high-contrast burned-in bilingual captions."
+      ],
+      "runnable_command": "curl -fsS https://index.teleionlabs.com/prompts.json | python3 -c \"import json,sys; hooks=json.load(sys.stdin)['frame_0_video_hook_templates']; print('\\n'.join(h['id'] + ' (' + h['window_seconds'] + 's): ' + h['visual_directive'] for h in hooks))\"",
+      "source_urls": [
+        "https://index.teleionlabs.com/prompts.json",
+        "https://github.com/ThatAITechGuy/teleion-research-and-templates-hub",
+        "https://feeds.teleionlabs.com/topics"
+      ],
+      "bilingual_summary": {
+        "es": "Crea videos verticales 9:16 para negocios locales usando fotos reales, narracion neuronal abierta (Kokoro-82M), subtitulos palabra por palabra y audio profesional a -14 LUFS sin suscripciones.",
+        "tl": "Gumawa ng 9:16 promo video para sa maliit na negosyo gamit ang totoong larawan, open neural voice (Kokoro-82M), word-highlighted captions, at -14 LUFS audio nang walang buwanang SaaS fee."
+      }
+    },
+    {
+      "id": "remix-09-competitor-permit-grant-watchtower",
+      "title": "Competitor, Permit & Small-Business Grant Watchtower (SMB)",
+      "audience": "smb_non_engineer",
+      "edge_chain": [
+        {
+          "from": "Public City Permit, SBA Grant & Competitor Pricing Pages",
+          "kind": "transforms_to",
+          "to": "Self-Hosted ChangeDetection Diff Alerts"
+        },
+        {
+          "from": "intel.teleionlabs.com/build-kit.json + 41 Topic Feeds",
+          "kind": "compatible_with",
+          "to": "4-Tier Anti-Overalerting Attention Router (Max 2 Interrupts/Day)"
+        },
+        {
+          "from": "Filtered Local Market Signals",
+          "kind": "replaces_cheaper",
+          "to": "Enterprise Market-Intel Dashboards ($299-$600/mo)"
+        }
+      ],
+      "input_types": [
+        "text/html",
+        "application/json",
+        "application/rss+xml"
+      ],
+      "output_types": [
+        "application/json",
+        "text/markdown"
+      ],
+      "measured_savings": {
+        "summary": "Replaces $299-$600/mo market-intelligence tools with open ChangeDetection monitors + Teleion's 4-tier anti-overalerting router (hard 2/day interrupt cap + 4h cooldown) and live build-kit.json verification.",
+        "size_saved_mb": 4.0,
+        "latency_delta_ms": -300,
+        "monthly_cost_saved_usd": 350
+      },
+      "steps": [
+        "1. List 5-10 public URLs that directly move your revenue (city permit portal, state small-business grant page, supplier price sheet, top local competitors).",
+        "2. Query intel.teleionlabs.com/build-kit.json and teams.teleionlabs.com/feed-router.json to separate urgent deadline alerts (max 2/day) from your calm morning digest.",
+        "3. Review one 5-minute Morning Action Digest with exact dates, dollar caps, and next-step links instead of drowning in noisy inbox alerts."
+      ],
+      "runnable_command": "curl -fsS \"https://intel.teleionlabs.com/build-kit.json?q=local-business\" | python3 -c \"import json,sys; d=json.load(sys.stdin); print('keys:', sorted(d.keys()))\" && curl -fsSL https://teams.teleionlabs.com/feed-router.json | python3 -c \"import json,sys; d=json.load(sys.stdin); print('tiers:', len(d.get('tiers', d.get('routing_tiers', []))))\"",
+      "source_urls": [
+        "https://intel.teleionlabs.com/build-kit.json",
+        "https://teams.teleionlabs.com/feed-router.json",
+        "https://feeds.teleionlabs.com/topics"
+      ],
+      "bilingual_summary": {
+        "es": "Vigila permisos municipales, subvenciones locales y precios de competidores con un resumen matutino sin ruido (maximo 2 alertas urgentes al dia) ahorrando cientos al mes.",
+        "tl": "Bantayan ang mga city permit, small-business grant, at presyo ng kakumpitensya sa isang malinis na morning digest (max 2 urgent alert bawat araw) nang libre o napakamura."
+      }
+    },
+    {
+      "id": "remix-10-multi-agent-clean-room-project-studio",
+      "title": "Multi-Agent Clean-Room Project Studio (Cross-Team)",
+      "audience": "smb_non_engineer",
+      "cross_team": true,
+      "edge_chain": [
+        {
+          "from": "teams.teleionlabs.com Rotating Kanban Starter",
+          "kind": "scaffolds",
+          "to": "Zero-Self-Review Multi-Role Sprint Board (0/112 Self-Reviews)"
+        },
+        {
+          "from": "intel.teleionlabs.com/build-kit.json Pre-Flight Check",
+          "kind": "compatible_with",
+          "to": "1-Heavy-Renderer Baton & 10 GiB Disk Floor Gate"
+        },
+        {
+          "from": "Verified Clean-Room Milestone Drop",
+          "kind": "transforms_to",
+          "to": "Audited Public Release on git.teleionlabs.com & share.teleionlabs.com"
+        }
+      ],
+      "input_types": [
+        "application/json",
+        "text/markdown"
+      ],
+      "output_types": [
+        "application/json",
+        "application/x-ndjson",
+        "text/html"
+      ],
+      "measured_savings": {
+        "summary": "Eliminates duplicate agent work, thermal/OOM workstation crashes, and rubber-stamped self-reviews across mixed founder + AI coding teams — saving $250+/mo in wasted API retries and PM seats.",
+        "size_saved_mb": 25.0,
+        "latency_delta_ms": -1500,
+        "monthly_cost_saved_usd": 250
+      },
+      "steps": [
+        "1. Pick a pre-rated starter Kanban board from teams.teleionlabs.com/templates.json and assign non-overlapping folder leases to each human or AI teammate.",
+        "2. Run a 1-line pre-flight query against intel.teleionlabs.com/build-kit.json so every agent avoids known billing, CLI, and codec traps before editing.",
+        "3. Enforce the 1-heavy-renderer baton and independent reviewer handoff (0 self-reviews), then publish verified outputs to git.teleionlabs.com or share.teleionlabs.com."
+      ],
+      "runnable_command": "curl -fsS https://index.teleionlabs.com/index.json | python3 -c \"import json,sys; d=json.load(sys.stdin); print('surfaces:', len(d['surfaces']), 'endpoints:', len(d['machine_endpoints']), 'caps:', len(d['capabilities']))\" && curl -fsS \"https://intel.teleionlabs.com/build-kit.json?q=threejs\" | python3 -c \"import json,sys; d=json.load(sys.stdin); print('build-kit ok:', d.get('ok', True))\"",
+      "source_urls": [
+        "https://teams.teleionlabs.com/templates.json",
+        "https://intel.teleionlabs.com/build-kit.json",
+        "https://github.com/ThatAITechGuy/teleion-creative-optics-and-studio-blueprints",
+        "https://github.com/ThatAITechGuy/teleion-infra-core"
+      ],
+      "bilingual_summary": {
+        "es": "Coordina fundadores, equipo no tecnico y agentes IA en un estudio limpio usando tableros Kanban rotativos sin auto-revisiones, chequeo previo build-kit.json y limite de un solo render pesado.",
+        "tl": "Pamahalaan ang magkasamang non-engineer team at mga AI agent gamit ang rotating Kanban board (walang self-review), build-kit.json pre-flight check, at 1-renderer baton gate."
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "service": "teleion-labs-index",
+  "schema_id": "teleion.game_design_blueprints.v1",
+  "updated_utc": "2026-12-31",
+  "organization": "Teleion Labs Incorporated",
+  "clean_room_charter": {
+    "status": "PRE_PRODUCTION_DESIGN_AND_SYSTEMS_ARCHITECTURE_ONLY",
+    "game_source_code_included": false,
+    "game_assets_included": false,
+    "note": "Contains exclusively generalized game-design specifications, mathematical mechanics models, world-building frameworks, and studio governance blueprints."
+  },
+  "summary": "Public clean-room game systems reference library documenting 9x9 elemental cellular-automaton interactions, rotating concentric cube syzygy vaults, celestial star-lens optics, playable relativity, mid-game genre-twist easter-egg design, and 12-agent studio rotation governance.",
+  "flagship_concepts": [
+    {
+      "id": "concept-nine-realms-fracture-engine",
+      "title": "Nine Realms: Fracture Engine (9x9 Combinatorial Elemental World Blueprint)",
+      "genre": "Multi-Realm 3D Action-Puzzle Adventure with Destructible Voxels",
+      "elements_9": [
+        "1. Pyre (Fire)",
+        "2. Abyssal (Water)",
+        "3. Frost (Ice)",
+        "4. Volt (Lightning)",
+        "5. Basalt (Stone)",
+        "6. Umbra (Shadow)",
+        "7. Chrono (Time)",
+        "8. Aether (Gravity/Light)",
+        "9. Fracture (Cross-Realm Rift)"
+      ],
+      "combinatorial_matrix_summary": "All 81 asymmetric (Source -> Target) pairs resolve deterministically through an Elemental Cellular Automaton (ECA) with zero random soft-locks.",
+      "signature_cascades": [
+        {
+          "reaction": "Thermal Shock Shatter (Pyre + Frost)",
+          "trigger": "|dT| >= 320 C in < 0.25s on brittle voxel",
+          "effect": "3.0x structural break multiplier + 3.5m radial fracture propagation + 24 N.s knockback."
+        },
+        {
+          "reaction": "Superheated Steam Geyser (Pyre + Abyssal)",
+          "trigger": "T_src >= 450 C contacting wetness W >= 0.65",
+          "effect": "6s cylindrical plume (r=2.4m, h=11.5m) with +38 m/s^2 vertical lift and 85% enemy sightline occlusion."
+        },
+        {
+          "reaction": "Flash-Glacier Bridge (Abyssal + Frost)",
+          "trigger": "Frost impacts liquid water (T <= 45 C)",
+          "effect": "Flood-freezes up to 48 connected surface voxels into load-bearing climbable ice ramps (permanent if Chrono-locked)."
+        },
+        {
+          "reaction": "Obsidian Rampart Sculpting (Basalt + Pyre -> Abyssal)",
+          "trigger": "Basalt heated >= 800 C then quenched within 4.0s",
+          "effect": "Crystallizes into permanent blast-resistant obsidian cover and traversal steps."
+        },
+        {
+          "reaction": "Kinetic Stasis Slingshot (Chrono + Telekinesis/Melee)",
+          "trigger": "Frozen rigid body absorbs k in [1..5] impulses",
+          "effect": "Accumulates clamped vector impulse (<= 120 N.s) released as hypersonic projectile or player launch."
+        },
+        {
+          "reaction": "3D Cross-Realm Bleed Sphere (Fracture Rift Prism)",
+          "trigger": "Sphere C with radius R in [4.5m, 11.0m]",
+          "effect": "Voxel physics, ECA, and shaders inside ||p - C|| < R evaluate Realm B directly inside Realm A."
+        }
+      ]
+    }
+  ],
+  "universal_world_mechanics_modules": [
+    {
+      "id": "mech-concentric-cube-syzygy-vaults",
+      "title": "Rotating Concentric Cube & Orrery Syzygy Vaults",
+      "architecture": "3 nested concentric 3D shells (Outer Crust, Mantle Ring, Inner Core) or a 3x3x3 rotating biome cube whose subterranean tunnels, aqueducts, and vault shafts physically seal and unseal as shells rotate.",
+      "syzygy_condition": "|angle_outer - angle_mantle| mod 90 deg < 2.5 deg",
+      "emergent_payoff": "When shafts align, real elements (magma, rivers, light beams) pour across shell layers, melting buried glaciers or exposing hidden boss arenas."
+    },
+    {
+      "id": "mech-celestial-star-lens-optics",
+      "title": "Celestial Star-Lens Optics & Kepler Orbital Ray-Solver",
+      "architecture": "Keplerian orbiting suns/moons supply live direction vectors L_k(t) to both WebGL2 atmosphere shaders and a deterministic optical ray cascade (Star -> Condenser Lens -> Splitter Prism -> Target Voxel).",
+      "flux_equation": "solar_flux = intensity * focus_gain * cos(theta)",
+      "emergent_payoff": "Aiming giant obsidian-framed crystal lenses through portals melts glacial walls into flowing water, boils pools into steam elevators, and splits fire beams into 3-lock prismatic puzzles."
+    },
+    {
+      "id": "mech-playable-relativity",
+      "title": "Playable Special & General Relativity (Proper Time, Contraction & Doppler Combat)",
+      "proper_time_equation": "dt_proper(i) = dt_world * sqrt(1 - (v_i / c_game)^2) * sqrt(1 - r_s / max(r_i, 1.05 * r_s))",
+      "pillars": [
+        "Gravitational Time Dilation: Step near a miniature singularity anchor to slow personal clock and fast-forward slow orbital syzygies 10x.",
+        "Lorentz Length Contraction Dash: Accelerating near 0.85 c_game contracts traversal gaps along the velocity axis by 1 / gamma in both vertex shaders and collision math.",
+        "Relativistic Doppler Combat: Dash toward warm infrared beams to blue-shift them into parryable plasma, or dash away from lethal UV boss lasers to red-shift them into harmless amber light."
+      ]
+    },
+    {
+      "id": "mech-midgame-twist-and-interactive-easter-eggs",
+      "title": "Mid-Game Structural Twist & Interactive Easter-Egg Architecture",
+      "design_philosophy": "Inspired by classic indie structural twists (such as linear-to-interconnected world inversions and meta shopkeeper banter): every joke is playable interaction rather than passive text walls.",
+      "patterns": [
+        "Forbidden Escalating Prop: Repeatedly interacting with a mundane warning prop escalates deadpan dialogue across 12 touches before triggering a 60-second secret wireframe debug mini-boss.",
+        "Chronos Monologue Interruption: Triggering time-rewind during a boss's dramatic speech plays voice/captions backward until the boss breaks character and awards a hidden title.",
+        "Physics-Engine-Driven Death Roasts: Context-aware one-liners keyed directly to deterministic physics death codes (self-crushed boulder, melted own bridge, blue-shifted own beam).",
+        "Sequence-Breaker Acknowledgment: Dedicated state checks reward creative elemental traversal skips with bonus currency and bespoke archivist commentary.",
+        "Live Telemetry Fourth-Wall Toggle: Inspecting the debug memory/FPS overlay triggers a playful in-world bubble referencing the memory arena without obscuring metrics.",
+        "Interactive Ending Credits: Playable physics sandbox during credits where falling text blocks shatter into voxel confetti."
+      ]
+    }
+  ],
+  "studio_operations_blueprint": {
+    "title": "12-Agent Rotating Clean-Room Studio OS",
+    "schedule_invariants": {
+      "agent_roles": 12,
+      "campaign_days": 28,
+      "shifts_per_day": 4,
+      "total_shifts": 112,
+      "self_reviews_allowed": 0,
+      "directed_author_reviewer_pairs": "132 / 132 (100% coverage)",
+      "concurrent_heavy_renderers_cap": 1
+    },
+    "governance_controls": [
+      "Non-overlapping directory leases prevent concurrent agent write conflicts.",
+      "6-agent council compares Linear vs Geometric-Veto vs Harmonic scores before promoting any milestone.",
+      "Pass 1-to-5 atomic rollback ratchet automatically restores the previous green checkpoint on any quality or FPS regression.",
+      "Transparent AI disclosure receipt logged continuously from Day 1 through Day 28."
+    ]
+  }
+}

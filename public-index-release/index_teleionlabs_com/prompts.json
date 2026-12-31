@@ -1,0 +1,264 @@
+{
+  "ok": true,
+  "service": "teleion-labs-index",
+  "schema_id": "teleion.prompts_and_spintax_library.v1",
+  "updated_utc": "2026-12-31",
+  "organization": "Teleion Labs Incorporated",
+  "summary": "Public, zero-PII prompt architecture library covering weighted nested spintax grammar (12.37B+ realizations), 10 canonical epistemic lenses (60 sub-facets), 6 cognitive registers, 6 syntactic frames, 6 languages, 4 stochastic sampling regimes, V1-V7 anti-collapse verification gates, and cinema Frame-0 video hook templates.",
+  "weighted_nested_spintax_grammar": {
+    "ebnf": "Template := (Literal | Choice)* ; Choice := '{' Option ('|' Option)+ '}' ; Option := Template (':' PositiveWeight)?",
+    "example_template": "{Audit:3|Interrogate:2|Stress-test:2} {the primary mechanism:3|the core invariant:2} of `{{ENTITY}}` under {strict latency budgets:3|adversarial failure conditions:2|cross-domain reuse:2}.",
+    "combinatorial_space_estimate": "12.37B+ distinct grammatical surface realizations across 60 lenses x 6 registers x 6 syntactic frames x 6 languages x protected synonym rings.",
+    "protected_token_rules": [
+      "Never mutate quoted code symbols, backticked identifiers, file basenames, numeric measurements, units, SHA hashes, or URLs.",
+      "Preserve capitalization (lower, Title, UPPER), hyphenated compound structure, and English indefinite article agreement (a/an).",
+      "Keep evidence citations, quantitative metrics, and truth claims 100% invariant across all linguistic mutations."
+    ]
+  },
+  "epistemic_lenses_10": [
+    {
+      "id": "Core_Identity_And_Mechanism",
+      "sub_facets": 6,
+      "goal": "Isolate the exact load-bearing algorithm, data structure, or physical law that makes a system work.",
+      "spintax_template": "{Trace:3|Deconstruct:2|Pinpoint:2} the {load-bearing mechanism:3|irreducible core algorithm:2} inside `{{SUBJECT}}` and {separate:2|distinguish:2} empirical behavior from marketing assumptions."
+    },
+    {
+      "id": "Reuse_And_Composability",
+      "sub_facets": 6,
+      "goal": "Identify clean ABI/JSON/CLI seams enabling zero-rewrite integration into external projects.",
+      "spintax_template": "{Specify:3|Map out:2} the {cleanest integration seam:3|minimal zero-dependency interface:2} for embedding `{{SUBJECT}}` into an external pipeline without hidden global state."
+    },
+    {
+      "id": "Cross_Industry_Transfer",
+      "sub_facets": 6,
+      "goal": "Transfer a validated technique from one vertical (e.g. aerospace optics) to another (e.g. games, robotics, or civic GIS).",
+      "spintax_template": "{Transfer:3|Adapt:2} the verified principles of `{{SUBJECT}}` from its native domain into {robotics simulation:2|interactive 3D worlds:2|enterprise ops:2} while noting what constraints change."
+    },
+    {
+      "id": "Audience_And_Showcase_Fit",
+      "sub_facets": 6,
+      "goal": "Verify whether a real viewer, developer, or operator understands the value within 5 seconds.",
+      "spintax_template": "{Evaluate:3|Test:2} how quickly a {systems engineer:2|technical director:2|first-time user:3} grasps `{{SUBJECT}}` within the first 5 seconds without auxiliary explanation."
+    },
+    {
+      "id": "Red_Team_Adversarial_Stress",
+      "sub_facets": 6,
+      "goal": "Find edge cases, pathological inputs, OOM traps, security leaks, and numerical instabilities.",
+      "spintax_template": "{Attack:3|Falsify:2|Red-team:3} `{{SUBJECT}}` with {adversarial boundary inputs:3|disk-full/OOM conditions:2|path-traversal probes:2} and list the first invariant that breaks."
+    },
+    {
+      "id": "Counterfactual_Mutation",
+      "sub_facets": 6,
+      "goal": "Test what happens when a key assumption, weight regime, or hardware budget is inverted.",
+      "spintax_template": "Suppose {constraint X doubles:2|the dominant heuristic is inverted:3|available RAM drops by 75%:2} — how must `{{SUBJECT}}` mutate to preserve output quality?"
+    },
+    {
+      "id": "Economic_And_IP_Leverage",
+      "sub_facets": 6,
+      "goal": "Quantify compute cost reduction, licensing freedom (MIT/Apache/CC0), and durable compounding value.",
+      "spintax_template": "{Quantify:3|Audit:2} the {compute-cost savings:3|license cleanliness:2|compounding operational leverage:2} of `{{SUBJECT}}` compared to proprietary cloud alternatives."
+    },
+    {
+      "id": "Graph_Neighborhood_Synergy",
+      "sub_facets": 6,
+      "goal": "Discover non-obvious complementary modules connected via shared schemas or L8-L12 edges.",
+      "spintax_template": "{Identify:3|Surface:2} the highest-leverage complementary module that pairs with `{{SUBJECT}}` across a {shared binary/JSON contract:3|cross-pillar workflow seam:2}."
+    },
+    {
+      "id": "Temporal_Freshness_And_Drift",
+      "sub_facets": 6,
+      "goal": "Detect stale API flags, breaking upstream releases, deprecations, and date-conflation risks.",
+      "spintax_template": "{Check:3|Audit:2} which assumptions inside `{{SUBJECT}}` are vulnerable to {upstream version drift:3|breaking CLI changes:2|stale date conflation:2} and bind every fact to its exact date."
+    },
+    {
+      "id": "Verification_And_Proof_Audit",
+      "sub_facets": 6,
+      "goal": "Require runnable tests, exact denominators, negative controls, and reproducible hashes.",
+      "spintax_template": "{Demand:2|Design:3} a {deterministic self-test:3|3-way parity check:2|matched negative control:2} that proves `{{SUBJECT}}` works without hand-waving."
+    }
+  ],
+  "cognitive_registers_6": [
+    {
+      "id": "engineering_precision",
+      "desc": "Exact invariants, complexity bounds, byte sizes, and reproducible commands."
+    },
+    {
+      "id": "socratic_adversarial",
+      "desc": "Probing falsification questions challenging unstated assumptions."
+    },
+    {
+      "id": "executive_product",
+      "desc": "Outcome-focused framing centered on user value, shipping speed, and unit economics."
+    },
+    {
+      "id": "creative_director",
+      "desc": "Visual craft, silhouette readability, lighting atmosphere, and audience hook impact."
+    },
+    {
+      "id": "research_scientist",
+      "desc": "Hypotheses, ablations, matched controls, statistical spread, and primary citations."
+    },
+    {
+      "id": "casual_builder",
+      "desc": "Direct, jargon-free shop-floor instructions for solo devs and indie teams."
+    }
+  ],
+  "syntactic_frames_6": [
+    {
+      "id": "direct_interrogative",
+      "pattern": "Direct concrete question targeting one measurable property."
+    },
+    {
+      "id": "inverted_falsification",
+      "pattern": "What single failure mode would immediately invalidate this claim?"
+    },
+    {
+      "id": "comparative_contrast",
+      "pattern": "Contrast architecture A against baseline B under identical hardware constraints."
+    },
+    {
+      "id": "constraint_budget",
+      "pattern": "Given hard limits (RAM, latency, file size, LUFS), how does the design hold?"
+    },
+    {
+      "id": "first_principles_why",
+      "pattern": "Derive why this boundary condition is necessary from physical or mathematical laws."
+    },
+    {
+      "id": "checklist_audit",
+      "pattern": "Emit a pass/fail verification checklist with exact numeric thresholds."
+    }
+  ],
+  "languages_6": [
+    {
+      "code": "en",
+      "name": "English",
+      "script": "Latin"
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "script": "Latin"
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "script": "Latin"
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "script": "Latin"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "script": "Kanji/Kana"
+    },
+    {
+      "code": "tl",
+      "name": "Tagalog",
+      "script": "Latin"
+    }
+  ],
+  "stochastic_sampling_regimes_4": [
+    {
+      "id": "stratified_random",
+      "equation": "Sample uniformly across all 10 epistemic lenses and 6 registers without replacement per epoch.",
+      "best_for": "Broad baseline audits and balanced dataset construction."
+    },
+    {
+      "id": "ucb1_active_learning",
+      "equation": "score(i) = mean_info_gain(i) + c * sqrt(ln(N) / max(1, visits(i)))",
+      "best_for": "Prioritizing under-explored lenses that yield high information gain."
+    },
+    {
+      "id": "boltzmann_surprise",
+      "equation": "P(i) = exp(surprise(i) / tau) / sum_j exp(surprise(j) / tau)",
+      "best_for": "Surfacing unexpected cross-domain remixes and anomalous failure clusters."
+    },
+    {
+      "id": "adversarial_red_team",
+      "equation": "Prioritize items with highest variance, lowest confidence, or active L11 contradiction edges.",
+      "best_for": "Pre-launch hardening, security gates, and judge stress-testing."
+    }
+  ],
+  "anti_collapse_v1_to_v7_gates": [
+    {
+      "layer": "V1",
+      "name": "Schema & Deterministic Parity Gate",
+      "rule": "100% required fields present; native == Wasm == reference bit-exact outputs."
+    },
+    {
+      "layer": "V2",
+      "name": "Weighting Regime Discrimination Gate",
+      "rule": "Non-linear regimes (Geometric-Veto, Harmonic, CRITIC x Entropy) produce distinct, justified rankings when bottlenecks exist."
+    },
+    {
+      "layer": "V3",
+      "name": "Dynamic AST & Concept Projector Sandbox Gate",
+      "rule": "Zero unsafe builtins/imports; bounded 0..100 outputs across full corpus."
+    },
+    {
+      "layer": "V4",
+      "name": "Emergent Edge Integrity Gate (L8-L12)",
+      "rule": "Every generated edge cites valid endpoints, normalized strength 0..100, and structured rationale."
+    },
+    {
+      "layer": "V5",
+      "name": "Stochastic Coverage & Convergence Gate",
+      "rule": "UCB1 and Boltzmann samplers cover all 10 lenses without mode lock."
+    },
+    {
+      "layer": "V6",
+      "name": "Privacy, Zero-Home-Leak & Clean-Room Hygiene Gate",
+      "rule": "0 local user paths, 0 secrets, 0 external CDNs, 0 private vault leaks."
+    },
+    {
+      "layer": "V7",
+      "name": "Anti-Collapse Linguistic Diversity & Factual Invariance Gate",
+      "rule": "distinct_2 >= 0.72, mean_pairwise_jaccard_distance >= 0.55, shannon_entropy_ratio >= 0.80, factual_invariance_score == 1.000.",
+      "thresholds": {
+        "distinct_2_min": 0.72,
+        "mean_pairwise_jaccard_distance_min": 0.55,
+        "shannon_entropy_ratio_min": 0.8,
+        "factual_invariance_score": 1.0
+      }
+    }
+  ],
+  "frame_0_video_hook_templates": [
+    {
+      "id": "hook-before-after-optics",
+      "window_seconds": "0.0 - 5.0",
+      "visual_directive": "Frame 0 opens on a high-contrast wipe bisecting raw harsh-glare CGI (5.05% hot-edge clip) against AP-R17 cinema velvet optics (0.00% clip) with live telemetry counters.",
+      "spoken_template": "{Watch:2|Look at:2} that white polygon rim vanish in one shader pass — zero blown edges, zero extra triangles.",
+      "audio_and_caption_spec": "Natural neural narration mastered to -16 LUFS (long-form) or -14 LUFS (short-form), -1.5 dBTP true peak, word-highlighted bilingual .ASS/.VTT captions, zero robotic OS speech synthesis."
+    },
+    {
+      "id": "hook-pass1-to-pass5-morph",
+      "window_seconds": "0.0 - 5.0",
+      "visual_directive": "Frame 0 shows a single cube morphing step-by-step across 5 passes into a recessed, riveted aerospace silhouette with real-time vertex and Chamfer error counters.",
+      "spoken_template": "Every hyperreal hero starts as an 8-vertex cube — here is the exact 5-pass geometric ratchet that removes 82% of shape error.",
+      "audio_and_caption_spec": "Matched mechanical foley transient at 0.2s, -14 LUFS short-form master, yuv420p +faststart."
+    },
+    {
+      "id": "hook-benchmark-receipt",
+      "window_seconds": "0.0 - 5.0",
+      "visual_directive": "Frame 0 displays a live terminal split-screen racing a 39 KB 0-import WebAssembly kernel against a bloated legacy runtime with real wall-clock milliseconds.",
+      "spoken_template": "Thirty-nine kilobytes, zero imports, forty-three times faster — here is how we replaced an entire security stack with deterministic native math.",
+      "audio_and_caption_spec": "Clean studio voice, -16 LUFS, 1:1 SAR, crisp high-contrast kinetic captions."
+    }
+  ],
+  "generalized_system_prompts": [
+    {
+      "id": "sysprompt-verified-builder",
+      "title": "Evidence-Grounded Zero-Dependency Builder Prompt",
+      "prompt": "Operate strictly from primary sources, verified measurements, and reproducible tests. Before writing code, check live schemas and standing guardrails. Use zero external CDNs for offline artifacts, zero hardcoded local home paths, and keep every numerical claim paired with its exact denominator and test command. End every milestone with syntax checks, self-tests, and a privacy/secret scan returning 0 blocks and 0 warnings."
+    },
+    {
+      "id": "sysprompt-geometric-veto-reviewer",
+      "title": "Independent Geometric-Veto Critic Prompt",
+      "prompt": "Review this artifact as an independent critic who did not author it. Score 0 to 100 across correctness, schema fidelity, reproducibility, visual/signal craft, security/privacy hygiene, and maintainability. Compute both the linear average and the Geometric-Veto score; issue an automatic REJECT with prescriptive patch instructions if any single safety, privacy, or schema dimension falls below 80."
+    }
+  ]
+}
